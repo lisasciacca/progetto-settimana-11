@@ -19,11 +19,6 @@
   margin-bottom: 1.5rem;
 }
 
-.logo-halo,
-.logo-core {
-  fill: var(--color-accent);
-}
-
 .logo-halo-outer {
   opacity: 0.18;
 }
@@ -43,7 +38,10 @@
 }
 
 .logo-name-accent {
-  color: var(--color-accent);
+  color: transparent;
+  background-image: var(--gradient-accent);
+  background-clip: text;
+  -webkit-background-clip: text;
 }
 
 .sidebar-nav {
@@ -159,7 +157,7 @@
 }
 
 .sidebar-badge {
-  background-color: var(--color-accent);
+  background: var(--gradient-accent);
   color: var(--color-background);
 }
 
@@ -218,7 +216,7 @@
   border: none;
   border-radius: 50%;
   font-size: 1.25rem;
-  background-color: var(--color-accent);
+  background: var(--gradient-accent);
   color: var(--color-background);
   cursor: pointer;
 }
@@ -253,7 +251,8 @@
 .player .form-range::-webkit-slider-runnable-track {
   background: linear-gradient(
     to right,
-    var(--color-accent) var(--range-progress, 0%),
+    var(--gradient-start),
+    var(--gradient-end) var(--range-progress, 0%),
     var(--color-background) var(--range-progress, 0%)
   );
 }
@@ -265,7 +264,7 @@
 .player .form-range::-moz-range-progress {
   height: 0.5rem;
   border-radius: 1rem;
-  background-color: var(--color-accent);
+  background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
 }
 
 .player .form-range::-webkit-slider-thumb:active {
@@ -423,7 +422,7 @@
 
 .filter-chip-active,
 .filter-chip-active:hover {
-  background-color: var(--color-accent);
+  background: var(--gradient-accent);
   color: var(--color-background);
 }
 
@@ -557,7 +556,7 @@
   width: 0.2rem;
   height: 100%;
   border-radius: 0.1rem;
-  background-color: var(--color-accent);
+  background: var(--gradient-accent);
   transform-origin: bottom;
   animation: playing-bar-bounce 0.9s ease-in-out infinite;
 }
