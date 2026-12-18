@@ -20,3 +20,34 @@
 .topActionButton:hover {
   color: var(--color-accent);
 }
+
+.explicitIcon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 0.3rem;
+  background-color: currentColor;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* The letter takes the color of the button background, so it reads on any theme */
+.explicitIcon::before {
+  content: 'E';
+  color: var(--color-background);
+}
+
+.explicitIconHidden::after {
+  content: '';
+  position: absolute;
+  width: 1.9rem;
+  height: 0.125rem;
+  border-radius: 0.125rem;
+  background-color: currentColor;
+  box-shadow: 0 0 0 0.125rem var(--color-background);
+  transform: rotate(-45deg);
+}
