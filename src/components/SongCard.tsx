@@ -5,6 +5,7 @@ import { useAppDispatch, useAppSelector } from '../store/hooks'
 import { selectIsSongLiked, toggleLikedSong } from '../store/likedSlice'
 import { addSongToQueue, selectCurrentSong, togglePlayback } from '../store/playerSlice'
 import type { Song } from '../types/music'
+import CoverImage from './CoverImage'
 import ExplicitBadge from './ExplicitBadge'
 
 interface SongCardProps {
@@ -34,7 +35,7 @@ function SongCard({ song, onPlay }: SongCardProps) {
   return (
     <article className="song-card">
       <div className="song-card-cover-wrapper">
-        <img
+        <CoverImage
           className="song-card-cover"
           src={song.album.cover_medium}
           alt={`Copertina dell'album ${song.album.title}`}

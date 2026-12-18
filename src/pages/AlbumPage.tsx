@@ -7,6 +7,7 @@ import { useGetAlbumQuery } from '../store/deezerApi'
 import { playQueue } from '../store/playerSlice'
 import { selectIsAlbumSaved, toggleSavedAlbum } from '../store/savedAlbumsSlice'
 import { formatTotalDuration } from '../utils/formatDuration'
+import CoverImage from '../components/CoverImage'
 
 function AlbumPage() {
   const dispatch = useAppDispatch()
@@ -27,7 +28,7 @@ function AlbumPage() {
   return (
     <section>
       <header className="album-header">
-        <img
+        <CoverImage
           className="album-header-cover"
           src={album.cover_big}
           alt={`Copertina dell'album ${album.title}`}

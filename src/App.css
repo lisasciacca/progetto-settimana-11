@@ -1562,3 +1562,22 @@
     backdrop-filter: blur(12px) saturate(140%);
   }
 }
+
+.cover-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--gradient-accent);
+  color: var(--color-on-accent);
+}
+
+.cover-placeholder svg {
+  width: 45%;
+  height: 45%;
+}
+
+.artist-banner-picture.cover-placeholder svg {
+  width: 6rem;
+  height: 6rem;
+}

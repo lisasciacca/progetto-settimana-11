@@ -23,6 +23,7 @@ import {
   updateSongPreview,
 } from '../store/playerSlice'
 import { formatTrackTime } from '../utils/formatDuration'
+import CoverImage from './CoverImage'
 
 const secondsBeforeRestartingSong = 3
 
@@ -177,7 +178,7 @@ function Player() {
       </div>
 
       <div className="player-song">
-        <img
+        <CoverImage
           className="player-cover"
           src={currentSong.album.cover_medium}
           alt={`Copertina dell'album ${currentSong.album.title}`}

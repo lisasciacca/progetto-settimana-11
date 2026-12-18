@@ -8,6 +8,7 @@ import { useAppDispatch } from '../store/hooks'
 import { useGetArtistAlbumsQuery, useGetArtistQuery, useGetArtistTopSongsQuery } from '../store/deezerApi'
 import { playQueue } from '../store/playerSlice'
 import type { Song } from '../types/music'
+import CoverImage from '../components/CoverImage'
 
 function ArtistPage() {
   const dispatch = useAppDispatch()
@@ -29,7 +30,7 @@ function ArtistPage() {
   return (
     <section>
       <header className="artist-banner">
-        <img className="artist-banner-picture" src={artist.picture_xl} alt={`Foto di ${artist.name}`} />
+        <CoverImage className="artist-banner-picture" icon="person" src={artist.picture_xl} alt={`Foto di ${artist.name}`} />
         <div className="artist-banner-text">
           <div className="artist-banner-heading">
             <h2 className="page-title artist-banner-title">{artist.name}</h2>

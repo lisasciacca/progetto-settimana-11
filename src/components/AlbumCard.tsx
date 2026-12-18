@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import { selectIsAlbumSaved, toggleSavedAlbum } from '../store/savedAlbumsSlice'
 import type { AlbumWithArtist } from '../types/music'
+import CoverImage from './CoverImage'
 
 interface AlbumCardProps {
   albumWithArtist: AlbumWithArtist
@@ -16,7 +17,7 @@ function AlbumCard({ albumWithArtist }: AlbumCardProps) {
   return (
     <article className="song-card">
       <div className="song-card-cover-wrapper album-cover-stack">
-        <img
+        <CoverImage
           className="song-card-cover"
           src={album.cover_medium}
           alt={`Copertina dell'album ${album.title}`}

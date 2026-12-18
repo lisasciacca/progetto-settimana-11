@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import type { Artist } from '../types/music'
+import CoverImage from './CoverImage'
 
 interface ArtistCardProps {
   artist: Artist
@@ -8,8 +9,9 @@ interface ArtistCardProps {
 function ArtistCard({ artist }: ArtistCardProps) {
   return (
     <Link to={`/artista/${artist.id}`} className="artist-card">
-      <img
+      <CoverImage
         className="artist-card-picture"
+        icon="person"
         src={artist.picture_medium}
         alt={`Foto di ${artist.name}`}
         loading="lazy"

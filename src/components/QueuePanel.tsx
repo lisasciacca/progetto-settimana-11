@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { LuTrash2, LuX } from 'react-icons/lu'
 import type { Song } from '../types/music'
 import { formatTrackTime } from '../utils/formatDuration'
+import CoverImage from './CoverImage'
 import ExplicitBadge from './ExplicitBadge'
 
 interface QueuePanelProps {
@@ -44,7 +45,7 @@ function QueuePanel({ queue, currentSongIndex, upcomingSongIndexes, onSelectSong
             className="queue-panel-item queue-panel-item-current"
             onClick={() => onSelectSong(currentSongIndex)}
           >
-            <img className="queue-panel-cover" src={currentSong.album.cover_medium} alt="" />
+            <CoverImage className="queue-panel-cover" src={currentSong.album.cover_medium} alt="" />
             <span className="queue-panel-text">
               <span className="queue-panel-song-title">{currentSong.title}</span>
               <span className="queue-panel-song-artist">
@@ -76,7 +77,7 @@ function QueuePanel({ queue, currentSongIndex, upcomingSongIndexes, onSelectSong
             return (
               <li key={songIndex}>
                 <button type="button" className="queue-panel-item" onClick={() => onSelectSong(songIndex)}>
-                  <img className="queue-panel-cover" src={upcomingSong.album.cover_medium} alt="" loading="lazy" />
+                  <CoverImage className="queue-panel-cover" src={upcomingSong.album.cover_medium} alt="" loading="lazy" />
                   <span className="queue-panel-text">
                     <span className="queue-panel-song-title">{upcomingSong.title}</span>
                     <span className="queue-panel-song-artist">
