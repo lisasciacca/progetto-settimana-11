@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react'
-import { Alert, Col, Form, Row, Spinner } from 'react-bootstrap'
+import { Alert, Col, Row, Spinner } from 'react-bootstrap'
 import { useSearchParams } from 'react-router-dom'
 import AlbumCard from '../components/AlbumCard'
 import ArtistCard from '../components/ArtistCard'
 import SongCard from '../components/SongCard'
+import SortMenu from '../components/SortMenu'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import { playQueue } from '../store/playerSlice'
 import { searchSongs } from '../store/searchSlice'
 import { getUniqueAlbums, getUniqueArtists } from '../utils/groupSearchResults'
-import { songSortOptions, sortSongs } from '../utils/sortSongs'
+import { sortSongs } from '../utils/sortSongs'
 import type { SongSortCriteria } from '../utils/sortSongs'
 
 type SearchFilter = 'songs' | 'artists' | 'albums'
@@ -82,18 +83,7 @@ function SearchResults() {
           </div>
 
           {activeFilter === 'songs' && (
-            <Form.Select
-              className="sort-select"
-              aria-label="Ordina i risultati per"
-              value={sortCriteria}
-              onChange={(event) => setSortCriteria(event.target.value as SongSortCriteria)}
-            >
-              {songSortOptions.map((sortOption) => (
-                <option key={sortOption.criteria} value={sortOption.criteria}>
-                  {sortOption.label}
-                </option>
-              ))}
-            </Form.Select>
+            <SortMenu selectedCriteria={sortCriteria} onSelect={setSortCriteria} />
           )}
         </div>
       )}

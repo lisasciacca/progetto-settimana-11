@@ -569,9 +569,62 @@
   gap: 0.5rem;
 }
 
-.sort-select {
-  width: auto;
+.sort-menu {
+  position: relative;
   margin-left: auto;
+}
+
+.sort-menu-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.sort-menu-button:hover,
+.sort-menu-button[aria-expanded='true'] {
+  color: var(--color-accent);
+}
+
+.sort-menu-list {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  z-index: 5;
+  min-width: 11rem;
+  margin: 0;
+  padding: 0.4rem;
+  border-radius: 0.75rem;
+  background-color: var(--color-surface);
+  box-shadow: 0 0.5rem 1.5rem var(--color-shadow);
+  list-style: none;
+  outline: none;
+}
+
+.sort-menu-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.5rem;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.sort-menu-option-highlighted {
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+.sort-menu-option-selected,
+.sort-menu-option-selected.sort-menu-option-highlighted {
+  color: var(--color-accent);
 }
 
 .filter-chip {
