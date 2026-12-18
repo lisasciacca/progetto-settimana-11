@@ -1,16 +1,18 @@
 import { Alert, Spinner } from 'react-bootstrap'
-import { LuPlay } from 'react-icons/lu'
+import { LuHeart, LuPlay } from 'react-icons/lu'
 import { Link, useParams } from 'react-router-dom'
 import SongRow from '../components/SongRow'
-import { useAppDispatch } from '../store/hooks'
+import { useAppDispatch, useAppSelector } from '../store/hooks'
 import { useGetAlbumQuery } from '../store/deezerApi'
 import { playQueue } from '../store/playerSlice'
+import { selectIsAlbumSaved, toggleSavedAlbum } from '../store/savedAlbumsSlice'
 import { formatTotalDuration } from '../utils/formatDuration'
 
 function AlbumPage() {
   const dispatch = useAppDispatch()
   const { albumId = '' } = useParams()
   const { data: album, isLoading, isError } = useGetAlbumQuery(albumId)
+  const isAlbumSaved = useAppSelector((state) => selectIsAlbumSaved(state, album?.id ?? 0))
 
   if (isLoading) {
     return <Spinner animation="border" role="status" />
@@ -41,14 +43,32 @@ function AlbumPage() {
             {releaseYear} · {album.songs.length} {album.songs.length === 1 ? 'brano' : 'brani'} ·{' '}
             {formatTotalDuration(album.duration)}
           </p>
-          <button
-            type="button"
-            className="action-button action-button-primary"
-            onClick={() => dispatch(playQueue({ songs: album.songs, startIndex: 0 }))}
-          >
-            <LuPlay aria-hidden="true" fill="currentColor" />
-            Riproduci album
-          </button>
+          <div className="album-header-actions">
+            <button
+              type="button"
+              className="action-button action-button-primary"
+              onClick={() => dispatch(playQueue({ songs: album.songs, startIndex: 0 }))}
+            >
+              <LuPlay aria-hidden="true" fill="currentColor" />
+              Riproduci album
+            </button>
+            <button
+              type="button"
+              className="action-button action-button-secondary"
+              aria-pressed={isAlbumSaved}
+              onClick={() =>
+                dispatch(
+                  toggleSavedAlbum({
+                    album: { id: album.id, title: album.title, cover_medium: album.cover_medium },
+                    artist: album.artist,
+                  }),
+                )
+              }
+            >
+              <LuHeart aria-hidden="true" fill={isAlbumSaved ? 'currentColor' : 'none'} />
+              {isAlbumSaved ? 'Album salvato' : 'Salva album'}
+            </button>
+          </div>
         </div>
       </header>
 

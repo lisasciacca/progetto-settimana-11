@@ -5,6 +5,7 @@ import { useTheme } from '../context/themeContext'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import { selectLikedSongsCount } from '../store/likedSlice'
 import { selectCurrentSong, selectUpcomingSongsCount, toggleQueuePanel } from '../store/playerSlice'
+import { selectSavedAlbumsCount } from '../store/savedAlbumsSlice'
 
 interface NavigationLinksProps {
   isCollapsed: boolean
@@ -13,6 +14,8 @@ interface NavigationLinksProps {
 function NavigationLinks({ isCollapsed }: NavigationLinksProps) {
   const dispatch = useAppDispatch()
   const likedSongsCount = useAppSelector(selectLikedSongsCount)
+  const savedAlbumsCount = useAppSelector(selectSavedAlbumsCount)
+  const favoritesCount = likedSongsCount + savedAlbumsCount
   const upcomingSongsCount = useAppSelector(selectUpcomingSongsCount)
   const isQueueOpen = useAppSelector((state) => state.player.isQueueOpen)
   const hasCurrentSong = useAppSelector(selectCurrentSong) !== null
@@ -32,10 +35,10 @@ function NavigationLinks({ isCollapsed }: NavigationLinksProps) {
           <LuHeart aria-hidden="true" />
           <span className="sidebar-link-text">Preferiti</span>
         </span>
-        {likedSongsCount > 0 && (
+        {favoritesCount > 0 && (
           <Badge pill bg="" className="sidebar-badge">
-            {likedSongsCount}
-            <span className="visually-hidden"> brani preferiti</span>
+            {favoritesCount}
+            <span className="visually-hidden"> tra brani e album preferiti</span>
           </Badge>
         )}
       </NavLink>

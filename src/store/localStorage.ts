@@ -18,6 +18,9 @@ export function loadState(): Partial<RootState> | undefined {
     if (Array.isArray(parsedState?.recent?.recentSongs)) {
       loadedState.recent = parsedState.recent
     }
+    if (Array.isArray(parsedState?.savedAlbums?.savedAlbums)) {
+      loadedState.savedAlbums = parsedState.savedAlbums
+    }
 
     return loadedState
   } catch {
@@ -27,7 +30,7 @@ export function loadState(): Partial<RootState> | undefined {
 
 export function saveState(state: RootState) {
   try {
-    localStorage.setItem(storageKey, JSON.stringify({ liked: state.liked, recent: state.recent }))
+    localStorage.setItem(storageKey, JSON.stringify({ liked: state.liked, recent: state.recent, savedAlbums: state.savedAlbums }))
   } catch {
     // Saving is optional: if the storage is full or blocked, the app keeps working
   }

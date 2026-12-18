@@ -48,6 +48,7 @@ export const deezerApi = createApi({
         return {
           id: response.id,
           title: response.title,
+          cover_medium: response.cover_medium,
           cover_big: response.cover_big,
           release_date: response.release_date,
           duration: response.duration,

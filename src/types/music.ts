@@ -29,6 +29,7 @@ export interface SearchResponse {
 export interface AlbumDetails {
   id: number
   title: string
+  cover_medium: string
   cover_big: string
   release_date: string
   duration: number

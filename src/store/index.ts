@@ -5,6 +5,7 @@ import likedReducer from './likedSlice'
 import { loadState, saveState } from './localStorage'
 import playerReducer from './playerSlice'
 import recentReducer from './recentSlice'
+import savedAlbumsReducer from './savedAlbumsSlice'
 import searchReducer from './searchSlice'
 
 const rootReducer = combineReducers({
@@ -13,6 +14,7 @@ const rootReducer = combineReducers({
   liked: likedReducer,
   player: playerReducer,
   recent: recentReducer,
+  savedAlbums: savedAlbumsReducer,
   [deezerApi.reducerPath]: deezerApi.reducer,
 })
 
