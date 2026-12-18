@@ -26,10 +26,13 @@ const savedAlbumsSlice = createSlice({
         state.savedAlbums.splice(savedAlbumIndex, 1)
       }
     },
+    clearSavedAlbums: (state) => {
+      state.savedAlbums = []
+    },
   },
 })
 
-export const { toggleSavedAlbum } = savedAlbumsSlice.actions
+export const { toggleSavedAlbum, clearSavedAlbums } = savedAlbumsSlice.actions
 
 export const selectSavedAlbums = (state: RootState) => state.savedAlbums.savedAlbums
 

@@ -1,0 +1,45 @@
+.confirmDialogBackdrop:global(.modal-backdrop) {
+  --bs-backdrop-bg: oklch(0.12 0.03 295);
+  --bs-backdrop-opacity: 0.55;
+}
+
+.confirmDialog:global(.modal-content) {
+  padding: 1.5rem;
+  border: 0.0625rem solid var(--color-glass-border);
+  border-radius: 1rem;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 0.5rem 1.5rem var(--color-shadow);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .confirmDialogBackdrop:global(.modal-backdrop) {
+    backdrop-filter: blur(4px);
+  }
+
+  .confirmDialog:global(.modal-content) {
+    background-color: var(--color-glass);
+    backdrop-filter: blur(14px) saturate(140%);
+    box-shadow:
+      0 0.5rem 1.5rem var(--color-shadow),
+      inset 0 0 0 0.0625rem var(--color-glass-border);
+  }
+}
+
+.confirmDialogTitle {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.confirmDialogMessage {
+  margin: 0 0 1.5rem;
+  color: var(--color-text-secondary);
+}
+
+.confirmDialogActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}

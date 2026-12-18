@@ -1,8 +1,10 @@
+import { useState } from 'react'
 import { LuPlay, LuTrash2 } from 'react-icons/lu'
 import { Link } from 'react-router-dom'
 import AlbumCard from '../../components/cards/AlbumCard'
 import SongCard from '../../components/cards/SongCard'
 import { useExplicitFilter } from '../../context/explicitFilterContext'
+import ConfirmDialog from '../../components/common/ConfirmDialog'
 import HiddenSongsNotice from '../../components/common/HiddenSongsNotice'
 import { useAppDispatch, useAppSelector } from '../../store/hooks'
 import {
@@ -11,7 +13,7 @@ import {
   selectLikedSongsCount,
 } from '../../store/likedSlice'
 import { playQueue } from '../../store/playerSlice'
-import { selectSavedAlbums } from '../../store/savedAlbumsSlice'
+import { clearSavedAlbums, selectSavedAlbums } from '../../store/savedAlbumsSlice'
 import { showToast } from '../../store/toastSlice'
 import { formatTotalDuration } from '../../utils/formatDuration'
 import sectionStyles from '../../styles/Section.module.css'
@@ -27,6 +29,20 @@ function Favorites() {
   const likedSongs = getVisibleSongs(allLikedSongs)
   const likedSongsTotalDuration = likedSongs.reduce((totalDuration, likedSong) => totalDuration + likedSong.duration, 0)
   const savedAlbums = useAppSelector(selectSavedAlbums)
+  const [isClearAlbumsDialogOpen, setIsClearAlbumsDialogOpen] = useState(false)
+  const [isClearSongsDialogOpen, setIsClearSongsDialogOpen] = useState(false)
+
+  const handleClearSongsConfirm = () => {
+    dispatch(clearLikedSongs())
+    setIsClearSongsDialogOpen(false)
+    dispatch(showToast('Brani preferiti svuotati'))
+  }
+
+  const handleClearAlbumsConfirm = () => {
+    dispatch(clearSavedAlbums())
+    setIsClearAlbumsDialogOpen(false)
+    dispatch(showToast('Album salvati svuotati'))
+  }
 
   useDocumentTitle('Preferiti')
 
@@ -61,10 +77,7 @@ function Favorites() {
                 <button
                   type="button"
                   className={`${buttonStyles.actionButton} ${buttonStyles.actionButtonSecondary}`}
-                  onClick={() => {
-                    dispatch(clearLikedSongs())
-                    dispatch(showToast('Preferiti svuotati'))
-                  }}
+                  onClick={() => setIsClearSongsDialogOpen(true)}
                 >
                   <LuTrash2 aria-hidden="true" />
                   Svuota
@@ -88,7 +101,17 @@ function Favorites() {
 
           {savedAlbums.length > 0 && (
             <>
-              <h3 className={`${sectionStyles.sectionTitle} ${styles.favoritesAlbumsTitle}`}>Album salvati</h3>
+              <div className={styles.favoritesAlbumsHeader}>
+                <h3 className={`${sectionStyles.sectionTitle} ${styles.favoritesAlbumsTitle}`}>Album salvati</h3>
+                <button
+                  type="button"
+                  className={`${buttonStyles.actionButton} ${buttonStyles.actionButtonSecondary}`}
+                  onClick={() => setIsClearAlbumsDialogOpen(true)}
+                >
+                  <LuTrash2 aria-hidden="true" />
+                  Svuota album
+                </button>
+              </div>
               <ul className={sectionStyles.songGrid}>
                 {savedAlbums.map((savedAlbum) => (
                   <li key={savedAlbum.album.id}>
@@ -100,6 +123,24 @@ function Favorites() {
           )}
         </>
       )}
+
+      <ConfirmDialog
+        isOpen={isClearSongsDialogOpen}
+        title="Svuotare i brani preferiti?"
+        message={`Stai per togliere ${likedSongsCount} ${likedSongsCount === 1 ? 'brano preferito' : 'brani preferiti'}. L'operazione non si può annullare.`}
+        confirmLabel="Svuota brani"
+        onConfirm={handleClearSongsConfirm}
+        onCancel={() => setIsClearSongsDialogOpen(false)}
+      />
+
+      <ConfirmDialog
+        isOpen={isClearAlbumsDialogOpen}
+        title="Svuotare gli album salvati?"
+        message={`Stai per togliere ${savedAlbums.length} ${savedAlbums.length === 1 ? 'album salvato' : 'album salvati'}. L'operazione non si può annullare.`}
+        confirmLabel="Svuota album"
+        onConfirm={handleClearAlbumsConfirm}
+        onCancel={() => setIsClearAlbumsDialogOpen(false)}
+      />
     </section>
   )
 }
