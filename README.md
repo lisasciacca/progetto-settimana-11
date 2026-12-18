@@ -31,10 +31,13 @@ L'interfaccia si ispira alle app di streaming musicale più diffuse: sidebar di 
 - **Pagina Album**: copertina, anno, durata totale e "Riproduci album", con l'elenco dei brani a righe.
 - **Shuffle**: ordine casuale senza ripetere brani finché non sono stati suonati tutti; "Indietro" torna al brano suonato prima.
 - **Ripeti brano**: il brano corrente si ripete in loop.
-- **Coda di riproduzione**: pannello nel player con il brano in corso e i prossimi, che si possono far partire con un clic.
-- **Carosello nella home**: sezioni con i brani più popolari (in base al `rank` di Deezer), card piccole e frecce per scorrere.
+- **Coda di riproduzione**: pannello nel player con il brano in corso e i prossimi, che si possono far partire con un clic. Si apre anche dalla voce "Coda" della barra laterale, che mostra quanti brani restano; il tasto "+" sulle card aggiunge un brano e "Svuota coda" toglie i prossimi.
+- **Carosello nella home**: sezioni con i brani più popolari (in base al `rank` di Deezer), card piccole e frecce per scorrere. Il carosello è infinito: dopo l'ultima card ricomincia dalla prima.
+- **Recenti e preferiti nella home**: le sezioni "Ascoltati di recente" e "I tuoi preferiti" sono caroselli e compaiono solo quando hanno dei brani.
+- **Tema chiaro e scuro**: il pulsante sotto Preferiti cambia tema e la scelta resta anche dopo aver ricaricato la pagina.
+- **Effetto glass**: barra laterale e player sono semitrasparenti e sfocati, sopra uno sfondo con macchie di colore.
 - **Anteprime rinnovate**: i link audio di Deezer scadono dopo circa 15 minuti, quindi il player ne chiede uno nuovo quando serve.
-- **Dettagli grafici**: logo animato e favicon, font Figtree, icone Lucide, barre animate sul brano in riproduzione, tasti play e cuore visibili al passaggio del mouse.
+- **Dettagli grafici**: logo animato e favicon, font Figtree, icone Lucide, barre animate sul brano in riproduzione, tasti play e cuore visibili al passaggio del mouse, player come card flottante e barra laterale che resta fissa mentre si scorre.
 
 ### Limiti noti
 
