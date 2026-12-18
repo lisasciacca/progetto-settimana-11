@@ -292,6 +292,13 @@
   cursor: pointer;
 }
 
+/* The pill is too small to hit easily: an invisible area around it makes it easier to click or tap */
+.playerHideButton::before {
+  content: '';
+  position: absolute;
+  inset: -1.3rem -0.75rem -0.1rem;
+}
+
 .playerHideButton:hover,
 .playerHideButton:focus-visible {
   color: var(--color-accent);
