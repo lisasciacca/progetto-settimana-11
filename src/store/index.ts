@@ -3,6 +3,7 @@ import homeReducer from './homeSlice'
 import likedReducer from './likedSlice'
 import { loadState, saveState } from './localStorage'
 import playerReducer from './playerSlice'
+import recentReducer from './recentSlice'
 import searchReducer from './searchSlice'
 
 const rootReducer = combineReducers({
@@ -10,6 +11,7 @@ const rootReducer = combineReducers({
   search: searchReducer,
   liked: likedReducer,
   player: playerReducer,
+  recent: recentReducer,
 })
 
 export const store = configureStore({

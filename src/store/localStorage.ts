@@ -10,11 +10,16 @@ export function loadState(): Partial<RootState> | undefined {
     }
 
     const parsedState = JSON.parse(savedState)
-    if (!Array.isArray(parsedState?.liked?.likedSongs)) {
-      return undefined
+    const loadedState: Partial<RootState> = {}
+
+    if (Array.isArray(parsedState?.liked?.likedSongs)) {
+      loadedState.liked = parsedState.liked
+    }
+    if (Array.isArray(parsedState?.recent?.recentSongs)) {
+      loadedState.recent = parsedState.recent
     }
 
-    return { liked: parsedState.liked }
+    return loadedState
   } catch {
     return undefined
   }
@@ -22,7 +27,7 @@ export function loadState(): Partial<RootState> | undefined {
 
 export function saveState(state: RootState) {
   try {
-    localStorage.setItem(storageKey, JSON.stringify({ liked: state.liked }))
+    localStorage.setItem(storageKey, JSON.stringify({ liked: state.liked, recent: state.recent }))
   } catch {
     // Saving is optional: if the storage is full or blocked, the app keeps working
   }
