@@ -83,4 +83,5 @@ export const {
   useLazyGetArtistTopSongsQuery,
   useGetArtistAlbumsQuery,
   useGetAlbumQuery,
+  useLazyGetAlbumQuery,
 } = deezerApi
