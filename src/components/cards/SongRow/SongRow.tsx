@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react'
 import { LuCheck, LuHeart, LuListPlus, LuPause, LuPlay } from 'react-icons/lu'
 import { Link } from 'react-router-dom'
 import { useAddSongToQueue } from '../../../hooks/useAddSongToQueue'
@@ -26,8 +27,25 @@ function SongRow({ song, songNumber, onPlay }: SongRowProps) {
   const isSongPlaying = isCurrentSong && isPlayerPlaying
   const { isJustAddedToQueue, handleAddToQueueClick } = useAddSongToQueue(song)
 
+  const handlePlayToggle = () => {
+    if (isCurrentSong) {
+      dispatch(togglePlayback())
+    } else {
+      onPlay()
+    }
+  }
+
+  // A click on the row background plays the song, while buttons and links keep their own action
+  const handleRowClick = (event: MouseEvent<HTMLElement>) => {
+    if ((event.target as HTMLElement).closest('a, button')) {
+      return
+    }
+
+    handlePlayToggle()
+  }
+
   return (
-    <li className={isCurrentSong ? `${styles.songRow} ${styles.songRowCurrent}` : styles.songRow}>
+    <li className={isCurrentSong ? `${styles.songRow} ${styles.songRowCurrent}` : styles.songRow} onClick={handleRowClick}>
       <div className={styles.songRowIndex}>
         <span className={styles.songRowIndexContent} aria-hidden="true">
           {isSongPlaying ? (
@@ -44,7 +62,7 @@ function SongRow({ song, songNumber, onPlay }: SongRowProps) {
           type="button"
           className={styles.songRowPlay}
           aria-label={isSongPlaying ? `Metti in pausa ${song.title}` : `Riproduci ${song.title}`}
-          onClick={isCurrentSong ? () => dispatch(togglePlayback()) : onPlay}
+          onClick={handlePlayToggle}
         >
           {isSongPlaying ? (
             <LuPause aria-hidden="true" fill="currentColor" />
