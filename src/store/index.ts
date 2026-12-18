@@ -1,15 +1,23 @@
-import { configureStore } from '@reduxjs/toolkit'
+import { combineReducers, configureStore } from '@reduxjs/toolkit'
 import homeReducer from './homeSlice'
 import likedReducer from './likedSlice'
+import { loadState, saveState } from './localStorage'
 import searchReducer from './searchSlice'
 
-export const store = configureStore({
-  reducer: {
-    home: homeReducer,
-    search: searchReducer,
-    liked: likedReducer,
-  },
+const rootReducer = combineReducers({
+  home: homeReducer,
+  search: searchReducer,
+  liked: likedReducer,
 })
 
-export type RootState = ReturnType<typeof store.getState>
+export const store = configureStore({
+  reducer: rootReducer,
+  preloadedState: loadState(),
+})
+
+store.subscribe(() => {
+  saveState(store.getState())
+})
+
+export type RootState = ReturnType<typeof rootReducer>
 export type AppDispatch = typeof store.dispatch
