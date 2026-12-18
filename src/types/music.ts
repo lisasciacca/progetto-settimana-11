@@ -25,6 +25,16 @@ export interface SearchResponse {
   total: number
 }
 
+export interface AlbumDetails {
+  id: number
+  title: string
+  cover_big: string
+  release_date: string
+  duration: number
+  artist: Artist
+  songs: Song[]
+}
+
 export interface AlbumWithArtist {
   album: Album
   artist: Artist
