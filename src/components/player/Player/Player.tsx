@@ -161,12 +161,10 @@ function Player() {
     ? allSongIndexes.filter((songIndex) => !playedSongIndexes.includes(songIndex))
     : allSongIndexes.slice((currentSongIndex ?? -1) + 1)
 
-  const queueToggleButton = (extraClassName?: string) => (
+  const queueToggleButton = (
     <button
       type="button"
-      className={[styles.playerButton, extraClassName, isQueueOpen && styles.playerButtonActive]
-        .filter(Boolean)
-        .join(' ')}
+      className={isQueueOpen ? `${styles.playerButton} ${styles.playerButtonActive}` : styles.playerButton}
       aria-label="Coda di riproduzione"
       aria-expanded={isQueueOpen}
       aria-controls="queue-panel"
@@ -286,7 +284,6 @@ function Player() {
           >
             <LuRepeat1 aria-hidden="true" />
           </button>
-          {queueToggleButton(styles.playerQueueButtonMobile)}
         </div>
       </div>
 
@@ -309,7 +306,7 @@ function Player() {
       )}
 
       <div className={styles.playerVolume}>
-        {queueToggleButton()}
+        {queueToggleButton}
         <button
           type="button"
           className={styles.playerButton}

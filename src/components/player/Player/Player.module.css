@@ -233,16 +233,6 @@
     }
 }
 
-.playerQueueButtonMobile {
-  display: none;
-}
-
-@media (max-width: 1199.98px) {
-  .playerQueueButtonMobile {
-      display: flex;
-    }
-}
-
 @supports (backdrop-filter: blur(1px)) {
   .player {
       background-color: var(--color-glass);
