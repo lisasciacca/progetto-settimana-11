@@ -48,7 +48,7 @@ function Favorites() {
 
   return (
     <section>
-      <h1 className={sectionStyles.pageTitle}>I tuoi preferiti</h1>
+      <h1 className={`${sectionStyles.pageTitle} ${styles.favoritesTitle}`}>I tuoi preferiti</h1>
 
       {likedSongsCount === 0 && savedAlbums.length === 0 ? (
         <p>
@@ -71,7 +71,7 @@ function Favorites() {
                     onClick={() => dispatch(playQueue({ songs: likedSongs, startIndex: 0 }))}
                   >
                     <LuPlay aria-hidden="true" fill="currentColor" />
-                    Riproduci tutti
+                    Riproduci<span className={styles.favoritesPlayAllExtraWord}> tutti</span>
                   </button>
                 )}
                 <button

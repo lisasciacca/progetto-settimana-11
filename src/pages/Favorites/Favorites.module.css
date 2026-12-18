@@ -6,8 +6,32 @@
 }
 
 .favoritesSummaryText {
-  margin: 0;
+  /* Pushes the two buttons to the right */
+  margin: 0 auto 0 0;
   color: var(--color-text-secondary);
+}
+
+/* Phones: title, count and duration on their own line, and the buttons are all centered */
+@media (max-width: 575.98px) {
+  .favoritesTitle {
+      text-align: center;
+    }
+
+  .favoritesSummary {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+  .favoritesSummaryText {
+      flex: 0 0 100%;
+      margin: 0;
+      text-align: center;
+    }
+
+  /* The button only says "Riproduci" */
+  .favoritesPlayAllExtraWord {
+      display: none;
+    }
 }
 
 .favoritesAlbumsHeader {
