@@ -1,6 +1,7 @@
 import { Badge } from 'react-bootstrap'
-import { LuHeart, LuHouse } from 'react-icons/lu'
+import { LuHeart, LuHouse, LuMoon, LuSun } from 'react-icons/lu'
 import { NavLink } from 'react-router-dom'
+import { useTheme } from '../context/themeContext'
 import { useAppSelector } from '../store/hooks'
 import { selectLikedSongsCount } from '../store/likedSlice'
 
@@ -10,6 +11,8 @@ interface NavigationLinksProps {
 
 function NavigationLinks({ isCollapsed }: NavigationLinksProps) {
   const likedSongsCount = useAppSelector(selectLikedSongsCount)
+  const { theme, toggleTheme } = useTheme()
+  const themeButtonText = theme === 'dark' ? 'Tema chiaro' : 'Tema scuro'
 
   return (
     <nav className="sidebar-nav">
@@ -31,6 +34,17 @@ function NavigationLinks({ isCollapsed }: NavigationLinksProps) {
           </Badge>
         )}
       </NavLink>
+      <button
+        type="button"
+        className="sidebar-link sidebar-theme-button"
+        title={isCollapsed ? themeButtonText : undefined}
+        onClick={toggleTheme}
+      >
+        <span className="sidebar-link-label">
+          {theme === 'dark' ? <LuSun aria-hidden="true" /> : <LuMoon aria-hidden="true" />}
+          <span className="sidebar-link-text">{themeButtonText}</span>
+        </span>
+      </button>
     </nav>
   )
 }

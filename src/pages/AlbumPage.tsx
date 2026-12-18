@@ -13,7 +13,7 @@ function AlbumPage() {
   const { data: album, isLoading, isError } = useGetAlbumQuery(albumId)
 
   if (isLoading) {
-    return <Spinner animation="border" role="status" variant="light" />
+    return <Spinner animation="border" role="status" />
   }
 
   if (isError || !album) {

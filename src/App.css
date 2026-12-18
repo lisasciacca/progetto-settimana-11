@@ -37,7 +37,7 @@
 }
 
 .logo-bar {
-  fill: var(--color-background);
+  fill: var(--color-on-accent);
 }
 
 .logo-name {
@@ -335,7 +335,7 @@
   border-radius: 50%;
   font-size: 1.25rem;
   background: var(--gradient-accent);
-  color: var(--color-background);
+  color: var(--color-on-accent);
   cursor: pointer;
 }
 
@@ -352,7 +352,7 @@
   padding: 1rem 1.25rem 0.75rem;
   border-radius: 1rem;
   background-color: var(--color-surface);
-  box-shadow: 0 0.5rem 1.5rem color-mix(in oklch, var(--color-background) 70%, transparent);
+  box-shadow: 0 0.5rem 1.5rem var(--color-shadow);
 }
 
 .player input[type='range'] {
@@ -461,7 +461,7 @@
   border-radius: 50%;
   background: var(--gradient-accent);
   font-size: 1.25rem;
-  color: var(--color-background);
+  color: var(--color-on-accent);
 }
 
 .player-button-active {
@@ -587,7 +587,7 @@
 .filter-chip-active,
 .filter-chip-active:hover {
   background: var(--gradient-accent);
-  color: var(--color-background);
+  color: var(--color-on-accent);
 }
 
 .artist-card {
@@ -791,7 +791,7 @@
 
 .action-button-primary {
   background: var(--gradient-accent);
-  color: var(--color-background);
+  color: var(--color-on-accent);
   font-weight: 700;
 }
 
@@ -1235,7 +1235,7 @@
   border-radius: 0.75rem;
   background-color: var(--color-surface);
   scrollbar-width: none;
-  box-shadow: 0 0.5rem 1.5rem color-mix(in oklch, var(--color-background) 70%, transparent);
+  box-shadow: 0 0.5rem 1.5rem var(--color-shadow);
 }
 
 .queue-panel::-webkit-scrollbar {
@@ -1342,4 +1342,13 @@
 .queue-panel-empty {
   margin: 0;
   color: var(--color-text-secondary);
+}
+
+.sidebar-theme-button {
+  width: 100%;
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }

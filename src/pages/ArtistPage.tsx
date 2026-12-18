@@ -14,7 +14,7 @@ function ArtistPage() {
     <section>
       <h2 className="page-title">{artistName}</h2>
 
-      {isLoading && <Spinner animation="border" role="status" variant="light" />}
+      {isLoading && <Spinner animation="border" role="status" />}
 
       {isError && (
         <Alert variant="danger">Non è stato possibile caricare i brani dell'artista. Riprova più tardi.</Alert>

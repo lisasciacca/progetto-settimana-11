@@ -17,7 +17,7 @@ function SongSection({ title, genreState }: SongSectionProps) {
     <section className="song-section">
       <h2 className="section-title">{title}</h2>
 
-      {genreState.status === 'loading' && <Spinner animation="border" role="status" variant="light" />}
+      {genreState.status === 'loading' && <Spinner animation="border" role="status" />}
 
       {genreState.status === 'failed' && (
         <Alert variant="danger">Non è stato possibile caricare i brani. Riprova più tardi.</Alert>

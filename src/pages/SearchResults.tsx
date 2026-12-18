@@ -51,7 +51,7 @@ function SearchResults() {
     <section>
       <h2 className="page-title">Risultati per “{searchQuery}”</h2>
 
-      {status === 'loading' && <Spinner animation="border" role="status" variant="light" />}
+      {status === 'loading' && <Spinner animation="border" role="status" />}
 
       {status === 'failed' && (
         <Alert variant="danger">
