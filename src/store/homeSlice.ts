@@ -9,9 +9,9 @@ export interface HomeGenre {
 }
 
 export const homeGenres: HomeGenre[] = [
-  { genreId: 'metalcore', title: 'Metalcore', searchQuery: 'metalcore' },
-  { genreId: 'kpop', title: 'K-pop', searchQuery: 'kpop' },
-  { genreId: 'indie-italiano', title: 'Indie italiano', searchQuery: 'indie italiano' },
+  { genreId: 'metalcore', title: 'Metalcore popolari', searchQuery: 'metalcore' },
+  { genreId: 'kpop', title: 'K-pop popolari', searchQuery: 'kpop' },
+  { genreId: 'jpop', title: 'J-pop popolari', searchQuery: 'jpop' },
 ]
 
 const songsPerGenre = 8
@@ -39,7 +39,8 @@ export const fetchGenreSongs = createAsyncThunk(
   'home/fetchGenreSongs',
   async (genre: HomeGenre) => {
     const songs = await searchSongsByQuery(genre.searchQuery)
-    return { genreId: genre.genreId, songs: songs.slice(0, songsPerGenre) }
+    const mostPopularSongs = songs.toSorted((firstSong, secondSong) => secondSong.rank - firstSong.rank)
+    return { genreId: genre.genreId, songs: mostPopularSongs.slice(0, songsPerGenre) }
   },
 )
 
