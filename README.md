@@ -26,10 +26,20 @@ L'interfaccia si ispira alle app di streaming musicale più diffuse: sidebar di 
 - **Ordinamento**: menu "Ordina per" con Rilevanza, Titolo e Durata, disponibile per i brani.
 - **Pagina Artista**: si apre dal nome dell'artista in ogni card e carica i suoi brani con RTK Query.
 - **Ricerca senza accenti**: "jay-z" trova JAŸ-Z e "beyonce" trova Beyoncé.
+- **Barra laterale che si chiude**: si riduce alle sole icone e ricorda la scelta anche dopo aver ricaricato la pagina.
+- **Badge "E"** per i brani con testo esplicito, nelle card, nelle righe dell'album e nel player.
+- **Pagina Album**: copertina, anno, durata totale e "Riproduci album", con l'elenco dei brani a righe.
+- **Shuffle**: ordine casuale senza ripetere brani finché non sono stati suonati tutti; "Indietro" torna al brano suonato prima.
+- **Ripeti brano**: il brano corrente si ripete in loop.
+- **Coda di riproduzione**: pannello nel player con il brano in corso e i prossimi, che si possono far partire con un clic.
+- **Carosello nella home**: sezioni con i brani più popolari (in base al `rank` di Deezer), card piccole e frecce per scorrere.
+- **Anteprime rinnovate**: i link audio di Deezer scadono dopo circa 15 minuti, quindi il player ne chiede uno nuovo quando serve.
+- **Dettagli grafici**: logo animato e favicon, font Figtree, icone Lucide, barre animate sul brano in riproduzione, tasti play e cuore visibili al passaggio del mouse.
 
 ### Limiti noti
 
 - L'API di Deezer restituisce al massimo 25 risultati per ricerca e non permette di cercare solo gli artisti. Con un nome molto corto, come "xcx", un artista può quindi non comparire tra i risultati.
+- Anche le sezioni "popolari" della home scelgono tra quei 25 risultati.
 - Il server non accetta lettere accentate nella ricerca, per questo accenti e dieresi vengono tolti prima di inviarla.
 
 ## 🗓️ Organizzazione del lavoro
