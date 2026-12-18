@@ -1,15 +1,18 @@
-import { useEffect } from 'react'
-import { Alert, Col, Row, Spinner } from 'react-bootstrap'
+import { useEffect, useState } from 'react'
+import { Alert, Button, ButtonGroup, Col, Row, Spinner } from 'react-bootstrap'
 import { useSearchParams } from 'react-router-dom'
 import SongCard from '../components/SongCard'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import { searchSongs } from '../store/searchSlice'
+import { songSortOptions, sortSongs } from '../utils/sortSongs'
+import type { SongSortCriteria } from '../utils/sortSongs'
 
 function SearchResults() {
   const dispatch = useAppDispatch()
   const [searchParams] = useSearchParams()
   const searchQuery = searchParams.get('q') ?? ''
   const { songs, status, errorMessage } = useAppSelector((state) => state.search)
+  const [sortCriteria, setSortCriteria] = useState<SongSortCriteria>('relevance')
 
   useEffect(() => {
     if (searchQuery === '') {
@@ -27,6 +30,8 @@ function SearchResults() {
     return <p>Scrivi nel campo di ricerca il nome di un brano o di un artista.</p>
   }
 
+  const sortedSongs = sortSongs(songs, sortCriteria)
+
   return (
     <section>
       <h2 className="page-title">Risultati per “{searchQuery}”</h2>
@@ -43,8 +48,24 @@ function SearchResults() {
         <p>Nessun brano trovato per “{searchQuery}”.</p>
       )}
 
+      {songs.length > 0 && (
+        <ButtonGroup className="mb-3" role="group" aria-label="Ordina i risultati per">
+          {songSortOptions.map((sortOption) => (
+            <Button
+              key={sortOption.criteria}
+              variant="outline-light"
+              active={sortCriteria === sortOption.criteria}
+              aria-pressed={sortCriteria === sortOption.criteria}
+              onClick={() => setSortCriteria(sortOption.criteria)}
+            >
+              {sortOption.label}
+            </Button>
+          ))}
+        </ButtonGroup>
+      )}
+
       <Row xs={2} md={3} xl={4} className="g-3">
-        {songs.map((song) => (
+        {sortedSongs.map((song) => (
           <Col key={song.id}>
             <SongCard song={song} />
           </Col>
