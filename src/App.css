@@ -238,8 +238,13 @@
 .player-volume {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 0.5rem;
   color: var(--color-text-secondary);
+}
+
+.player-volume .form-range {
+  width: 6.5rem;
 }
 
 .sidebar-badge {
@@ -318,7 +323,7 @@
   left: 0;
   z-index: 20;
   display: grid;
-  grid-template-columns: 1fr 2fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
   align-items: center;
   gap: 1rem;
   padding: 0.75rem 1.5rem;
