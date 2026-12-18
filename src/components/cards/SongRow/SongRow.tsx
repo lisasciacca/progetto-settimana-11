@@ -9,6 +9,7 @@ import type { Song } from '../../../types/music'
 import { formatTrackTime } from '../../../utils/formatDuration'
 import ExplicitBadge from '../../common/ExplicitBadge'
 import ScrollingText from '../../common/ScrollingText'
+import SongRowMenu from '../SongRowMenu'
 import cardStyles from '../../../styles/Card.module.css'
 import styles from './SongRow.module.css'
 
@@ -106,6 +107,16 @@ function SongRow({ song, songNumber, onPlay }: SongRowProps) {
       </button>
 
       <span className={styles.songRowDuration}>{formatTrackTime(song.duration)}</span>
+
+      {/* On phones the queue and favorites buttons move into this menu */}
+      <div className={styles.songRowMenuWrapper}>
+        <SongRowMenu
+          songTitle={song.title}
+          isLiked={isLiked}
+          onAddToQueue={handleAddToQueueClick}
+          onToggleLiked={handleLikeClick}
+        />
+      </div>
     </li>
   )
 }
