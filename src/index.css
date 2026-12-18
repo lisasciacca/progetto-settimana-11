@@ -16,11 +16,11 @@
 }
 
 [data-bs-theme='light'] {
-  --color-background: oklch(0.97 0.012 295);
-  --color-surface: oklch(0.92 0.03 295);
+  --color-background: oklch(0.9 0.025 295);
+  --color-surface: oklch(0.85 0.04 295);
   --color-accent: oklch(0.52 0.2 330);
   --color-text: oklch(0.22 0.04 295);
-  --color-text-secondary: oklch(0.45 0.04 295);
+  --color-text-secondary: oklch(0.4 0.04 295);
   --gradient-start: oklch(0.72 0.17 340);
   --gradient-end: oklch(0.58 0.2 290);
   --color-shadow: oklch(0.3 0.05 295 / 0.2);
