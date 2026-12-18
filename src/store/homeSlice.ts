@@ -14,7 +14,8 @@ export const homeGenres: HomeGenre[] = [
   { genreId: 'jpop', title: 'J-pop popolari', searchQuery: 'jpop' },
 ]
 
-const songsPerGenre = 12
+// The search returns 25 songs: all of them are kept so the explicit filter can still leave a full row
+export const songsPerGenre = 12
 
 export type RequestStatus = 'idle' | 'loading' | 'succeeded' | 'failed'
 
@@ -40,7 +41,7 @@ export const fetchGenreSongs = createAsyncThunk(
   async (genre: HomeGenre) => {
     const songs = await searchSongsByQuery(genre.searchQuery)
     const mostPopularSongs = songs.toSorted((firstSong, secondSong) => secondSong.rank - firstSong.rank)
-    return { genreId: genre.genreId, songs: mostPopularSongs.slice(0, songsPerGenre) }
+    return { genreId: genre.genreId, songs: mostPopularSongs }
   },
 )
 

@@ -1,6 +1,7 @@
 import { Alert, Spinner } from 'react-bootstrap'
 import { useExplicitFilter } from '../../../context/explicitFilterContext'
 import { useAppDispatch } from '../../../store/hooks'
+import { songsPerGenre } from '../../../store/homeSlice'
 import type { GenreSongsState } from '../../../store/homeSlice'
 import { playQueue } from '../../../store/playerSlice'
 import Carousel from '../../common/Carousel'
@@ -16,7 +17,7 @@ interface SongSectionProps {
 function SongSection({ title, genreState }: SongSectionProps) {
   const dispatch = useAppDispatch()
   const { getVisibleSongs } = useExplicitFilter()
-  const visibleSongs = getVisibleSongs(genreState.songs)
+  const visibleSongs = getVisibleSongs(genreState.songs).slice(0, songsPerGenre)
 
   return (
     <section className={sectionStyles.songSection}>
