@@ -1,0 +1,93 @@
+.carousel {
+  position: relative;
+  padding: 0 3rem;
+}
+
+.carouselTrack {
+  position: relative;
+  overflow-anchor: none;
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  /* Leaves room for the cards that move up on hover, which the scrolling track would otherwise cut */
+  padding: 2px 0;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  /* Hides the thin sliver of the next card that the right edge would otherwise cut */
+  mask-image: linear-gradient(to right, black calc(100% - 8px), transparent);
+}
+
+.carouselTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.carouselItemCard {
+  --song-card-padding: 0.5rem;
+  --song-card-text-overflow: hidden;
+  --song-card-text-white-space: nowrap;
+  --song-card-text-ellipsis: ellipsis;
+  flex: 0 0 9rem;
+  width: 9rem;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.carouselArrow {
+  position: absolute;
+  top: 4.5rem;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: color-mix(in oklch, var(--color-background) 85%, transparent);
+  font-size: 1.25rem;
+  color: var(--color-text);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.carouselArrowLeft {
+  left: 0.25rem;
+}
+
+.carouselArrowRight {
+  right: 0.25rem;
+}
+
+.carousel:hover .carouselArrow,
+.carouselArrow:focus-visible {
+  opacity: 1;
+}
+
+.carouselArrow:hover {
+  color: var(--color-accent);
+}
+
+@media (hover: none) {
+  .carousel {
+      padding: 0;
+    }
+
+  .carouselArrow {
+      display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carouselTrack {
+      scroll-behavior: auto;
+    }
+
+  .carouselArrow {
+      transition: none;
+    }
+}

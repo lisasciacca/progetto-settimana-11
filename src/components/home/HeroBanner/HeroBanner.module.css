@@ -1,0 +1,97 @@
+.hero {
+  position: relative;
+  height: 22rem;
+  margin-bottom: 2.5rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background-color: var(--color-surface);
+}
+
+.heroSlides {
+  position: absolute;
+  inset: 0;
+}
+
+.heroArrow,
+.heroPause {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background-color: color-mix(in oklch, var(--color-background) 65%, transparent);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.heroArrow:hover,
+.heroPause:hover {
+  color: var(--color-accent);
+}
+
+.heroArrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.4rem;
+  transform: translateY(-50%);
+}
+
+.heroArrowPrevious {
+  left: 0.75rem;
+}
+
+.heroArrowNext {
+  right: 0.75rem;
+}
+
+.heroControls {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  transform: translateX(-50%);
+}
+
+.heroDot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.heroDotMark {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background-color: color-mix(in oklch, var(--color-text) 45%, transparent);
+  transition: width 0.2s;
+}
+
+.heroDotActive .heroDotMark {
+  width: 1.25rem;
+  background-color: var(--color-accent);
+}
+
+.heroPause {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-left: 0.5rem;
+  font-size: 0.7rem;
+}
+
+@media (max-width: 575.98px) {
+  .hero {
+      height: 20rem;
+    }
+}

@@ -1,0 +1,104 @@
+.sidebarNav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sidebarLink {
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+}
+
+.sidebarLink:hover,
+.sidebarLink:global(.active) {
+  background-color: var(--color-background);
+  color: var(--color-accent);
+}
+
+.sidebarLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.sidebarLinkLabel {
+  display: flex;
+  align-items: center;
+}
+
+.sidebarLinkText {
+  margin-left: 0.5rem;
+  max-width: 10rem;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.navCollapsed .sidebarLinkText {
+  margin-left: 0;
+  max-width: 0;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sidebarLinkText {
+      transition:
+        padding 0.2s,
+        margin-left 0.2s,
+        max-width 0.2s,
+        opacity 0.2s;
+    }
+}
+
+.sidebarBadge {
+  padding: 0;
+  background: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent);
+}
+
+@media (max-width: 935.98px) {
+  .navHorizontal {
+      flex-direction: row;
+    }
+}
+
+.navCollapsed .sidebarLink {
+  position: relative;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.navCollapsed .sidebarBadge {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.5rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--gradient-accent);
+  font-size: 0;
+}
+
+.sidebarButton {
+  width: 100%;
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sidebarButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sidebarButton:disabled:hover {
+  background: none;
+  color: var(--color-text-secondary);
+}

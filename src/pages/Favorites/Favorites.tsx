@@ -1,0 +1,93 @@
+import { LuPlay, LuTrash2 } from 'react-icons/lu'
+import { Link } from 'react-router-dom'
+import AlbumCard from '../../components/cards/AlbumCard'
+import SongCard from '../../components/cards/SongCard'
+import { useAppDispatch, useAppSelector } from '../../store/hooks'
+import {
+  clearLikedSongs,
+  selectLikedSongs,
+  selectLikedSongsCount,
+  selectLikedSongsTotalDuration,
+} from '../../store/likedSlice'
+import { playQueue } from '../../store/playerSlice'
+import { selectSavedAlbums } from '../../store/savedAlbumsSlice'
+import { formatTotalDuration } from '../../utils/formatDuration'
+import sectionStyles from '../../styles/Section.module.css'
+import buttonStyles from '../../styles/Buttons.module.css'
+import styles from './Favorites.module.css'
+
+function Favorites() {
+  const dispatch = useAppDispatch()
+  const likedSongs = useAppSelector(selectLikedSongs)
+  const likedSongsCount = useAppSelector(selectLikedSongsCount)
+  const likedSongsTotalDuration = useAppSelector(selectLikedSongsTotalDuration)
+  const savedAlbums = useAppSelector(selectSavedAlbums)
+
+  return (
+    <section>
+      <h2 className={sectionStyles.pageTitle}>I tuoi preferiti</h2>
+
+      {likedSongsCount === 0 && savedAlbums.length === 0 ? (
+        <p>
+          Nessun brano o album tra i preferiti: tocca il cuore su un brano o su un album per salvarlo.{' '}
+          <Link to="/">Torna alla home</Link>
+        </p>
+      ) : (
+        <>
+          {likedSongsCount > 0 && (
+            <>
+              <div className={styles.favoritesSummary}>
+                <p className={styles.favoritesSummaryText}>
+                  {likedSongsCount} {likedSongsCount === 1 ? 'brano' : 'brani'} ·{' '}
+                  {formatTotalDuration(likedSongsTotalDuration)}
+                </p>
+                <button
+                  type="button"
+                  className={`${buttonStyles.actionButton} ${buttonStyles.actionButtonPrimary}`}
+                  onClick={() => dispatch(playQueue({ songs: likedSongs, startIndex: 0 }))}
+                >
+                  <LuPlay aria-hidden="true" fill="currentColor" />
+                  Riproduci tutti
+                </button>
+                <button
+                  type="button"
+                  className={`${buttonStyles.actionButton} ${buttonStyles.actionButtonSecondary}`}
+                  onClick={() => dispatch(clearLikedSongs())}
+                >
+                  <LuTrash2 aria-hidden="true" />
+                  Svuota
+                </button>
+              </div>
+
+              <ul className={sectionStyles.songGrid}>
+                {likedSongs.map((likedSong, likedSongIndex) => (
+                  <li key={likedSong.id}>
+                    <SongCard
+                      song={likedSong}
+                      onPlay={() => dispatch(playQueue({ songs: likedSongs, startIndex: likedSongIndex }))}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+
+          {savedAlbums.length > 0 && (
+            <>
+              <h3 className={`${sectionStyles.sectionTitle} ${styles.favoritesAlbumsTitle}`}>Album salvati</h3>
+              <ul className={sectionStyles.songGrid}>
+                {savedAlbums.map((savedAlbum) => (
+                  <li key={savedAlbum.album.id}>
+                    <AlbumCard albumWithArtist={savedAlbum} />
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </>
+      )}
+    </section>
+  )
+}
+
+export default Favorites

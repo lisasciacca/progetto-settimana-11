@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
-import { searchSongsByQuery } from '../api/deezerApi'
+import { searchSongsByQuery } from '../api/deezerRequests'
 import type { Song } from '../types/music'
 import type { RequestStatus } from './homeSlice'
 

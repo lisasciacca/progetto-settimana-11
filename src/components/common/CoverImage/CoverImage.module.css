@@ -1,0 +1,13 @@
+.coverPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--gradient-accent);
+  color: var(--color-on-accent);
+}
+
+.coverPlaceholder svg {
+  width: var(--cover-placeholder-icon-size, 45%);
+  height: var(--cover-placeholder-icon-size, 45%);
+}

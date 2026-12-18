@@ -1,0 +1,100 @@
+import { Alert, Spinner } from 'react-bootstrap'
+import { LuHeart, LuPlay } from 'react-icons/lu'
+import { Link, useParams } from 'react-router-dom'
+import SongRow from '../../components/cards/SongRow'
+import { useAppDispatch, useAppSelector } from '../../store/hooks'
+import { useGetAlbumQuery } from '../../store/deezerApi'
+import { playQueue } from '../../store/playerSlice'
+import { selectIsAlbumSaved, toggleSavedAlbum } from '../../store/savedAlbumsSlice'
+import { formatTotalDuration } from '../../utils/formatDuration'
+import CoverImage from '../../components/common/CoverImage'
+import sectionStyles from '../../styles/Section.module.css'
+import buttonStyles from '../../styles/Buttons.module.css'
+import cardStyles from '../../styles/Card.module.css'
+import styles from './AlbumPage.module.css'
+import songRowStyles from '../../components/cards/SongRow/SongRow.module.css'
+
+function AlbumPage() {
+  const dispatch = useAppDispatch()
+  const { albumId = '' } = useParams()
+  const { data: album, isLoading, isError } = useGetAlbumQuery(albumId)
+  const isAlbumSaved = useAppSelector((state) => selectIsAlbumSaved(state, album?.id ?? 0))
+
+  if (isLoading) {
+    return <Spinner animation="border" role="status" />
+  }
+
+  if (isError || !album) {
+    return <Alert variant="danger">Album non trovato o non disponibile. Riprova più tardi.</Alert>
+  }
+
+  const releaseYear = album.release_date.slice(0, 4)
+
+  return (
+    <section>
+      <header className={styles.albumHeader}>
+        <CoverImage
+          className={styles.albumHeaderCover}
+          src={album.cover_big}
+          alt={`Copertina dell'album ${album.title}`}
+        />
+        <div className={styles.albumHeaderText}>
+          <p className={styles.albumHeaderLabel}>Album</p>
+          <h2 className={`${sectionStyles.pageTitle} ${styles.albumHeaderTitle}`}>{album.title}</h2>
+          <p className={styles.albumHeaderDetails}>
+            <Link to={`/artista/${album.artist.id}`} className={cardStyles.songCardArtistLink}>
+              {album.artist.name}
+            </Link>
+            {' · '}
+            {releaseYear} · {album.songs.length} {album.songs.length === 1 ? 'brano' : 'brani'} ·{' '}
+            {formatTotalDuration(album.duration)}
+          </p>
+          <div className={styles.albumHeaderActions}>
+            <button
+              type="button"
+              className={`${buttonStyles.actionButton} ${buttonStyles.actionButtonPrimary}`}
+              onClick={() => dispatch(playQueue({ songs: album.songs, startIndex: 0 }))}
+            >
+              <LuPlay aria-hidden="true" fill="currentColor" />
+              Riproduci album
+            </button>
+            <button
+              type="button"
+              className={`${buttonStyles.actionButton} ${buttonStyles.actionButtonSecondary}`}
+              aria-pressed={isAlbumSaved}
+              onClick={() =>
+                dispatch(
+                  toggleSavedAlbum({
+                    album: { id: album.id, title: album.title, cover_medium: album.cover_medium },
+                    artist: album.artist,
+                  }),
+                )
+              }
+            >
+              <LuHeart aria-hidden="true" fill={isAlbumSaved ? 'currentColor' : 'none'} />
+              {isAlbumSaved ? 'Album salvato' : 'Salva album'}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div className={songRowStyles.songRowHeader} aria-hidden="true">
+        <span className={songRowStyles.songRowHeaderNumber}>#</span>
+        <span>Titolo</span>
+        <span className={songRowStyles.songRowHeaderDuration}>Durata</span>
+      </div>
+      <ol className={songRowStyles.songRowList}>
+        {album.songs.map((albumSong, albumSongIndex) => (
+          <SongRow
+            key={albumSong.id}
+            song={albumSong}
+            songNumber={albumSongIndex + 1}
+            onPlay={() => dispatch(playQueue({ songs: album.songs, startIndex: albumSongIndex }))}
+          />
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+export default AlbumPage

@@ -4,10 +4,10 @@ import { Provider } from 'react-redux'
 import { BrowserRouter } from 'react-router-dom'
 import '@fontsource-variable/figtree'
 import 'bootstrap/dist/css/bootstrap.min.css'
-import './index.css'
-import App from './App.tsx'
+import './styles/index.css'
+import App from './App'
 import ThemeProvider from './context/ThemeProvider'
-import { store } from './store'
+import { store } from './store/index'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

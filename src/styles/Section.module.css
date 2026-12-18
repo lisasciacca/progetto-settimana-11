@@ -1,0 +1,23 @@
+.pageTitle,
+.sectionTitle {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.songSection {
+  margin-bottom: 2.5rem;
+}
+
+.songGrid {
+  --song-card-padding: 0.5rem;
+  --song-card-text-overflow: hidden;
+  --song-card-text-white-space: nowrap;
+  --song-card-text-ellipsis: ellipsis;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

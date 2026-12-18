@@ -1,0 +1,55 @@
+.artistBanner {
+  --artist-banner-overlap: 10rem;
+  position: relative;
+  height: 34rem;
+  margin-bottom: calc(-1 * var(--artist-banner-overlap));
+  overflow: hidden;
+  border-radius: 1rem 1rem 0 0;
+}
+
+.artistBannerPicture {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: brightness(0.6);
+  mask-image: linear-gradient(to bottom, black 35%, transparent 100%);
+}
+
+.artistBannerText {
+  position: absolute;
+  right: 1.5rem;
+  bottom: calc(var(--artist-banner-overlap) + 1rem);
+  left: 1.5rem;
+  z-index: 1;
+}
+
+.artistBannerTitle {
+  margin: 0;
+  font-size: 2.5rem;
+}
+
+.artistBannerDetails {
+  margin: 0.25rem 0 0;
+  color: var(--color-text-secondary);
+}
+
+.artistBannerHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+
+.artistContent {
+  position: relative;
+  padding: 0 1.5rem;
+}
+
+.artistAlbums {
+  margin-top: 2rem;
+}
+
+.artistBannerPicture {
+  --cover-placeholder-icon-size: 6rem;
+}
