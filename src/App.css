@@ -1343,7 +1343,7 @@
   color: var(--color-text-secondary);
 }
 
-.sidebar-theme-button {
+.sidebar-button {
   width: 100%;
   border: none;
   background: none;
@@ -1378,4 +1378,14 @@
 .queue-panel-clear:hover,
 .queue-panel-clear:focus-visible {
   color: var(--color-accent);
+}
+
+.sidebar-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sidebar-button:disabled:hover {
+  background: none;
+  color: var(--color-text-secondary);
 }

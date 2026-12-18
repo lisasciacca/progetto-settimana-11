@@ -11,11 +11,13 @@ import {
   playNextSong,
   playPreviousSong,
   clearUpcomingSongs,
+  closeQueuePanel,
   playQueue,
   selectCurrentSong,
   setVolume,
   togglePlayback,
   toggleRepeat,
+  toggleQueuePanel,
   toggleShuffle,
   updateSongPreview,
 } from '../store/playerSlice'
@@ -28,10 +30,9 @@ function Player() {
   const audioRef = useRef<HTMLAudioElement>(null)
   const refreshedPreviewSongIdRef = useRef<number | null>(null)
   const currentSong = useAppSelector(selectCurrentSong)
-  const { queue, currentSongIndex, isPlaying, isRepeatEnabled, isShuffleEnabled, playedSongIndexes, volume } = useAppSelector(
+  const { queue, currentSongIndex, isPlaying, isRepeatEnabled, isShuffleEnabled, isQueueOpen, playedSongIndexes, volume } = useAppSelector(
     (state) => state.player,
   )
-  const [isQueueOpen, setIsQueueOpen] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
   const [songDuration, setSongDuration] = useState(0)
   const currentSongId = currentSong?.id
@@ -122,7 +123,7 @@ function Player() {
       aria-label="Coda di riproduzione"
       aria-expanded={isQueueOpen}
       aria-controls="queue-panel"
-      onClick={() => setIsQueueOpen((wasOpen) => !wasOpen)}
+      onClick={() => dispatch(toggleQueuePanel())}
     >
       <LuListMusic aria-hidden="true" />
     </button>
@@ -242,7 +243,7 @@ function Player() {
           upcomingSongIndexes={upcomingSongIndexes}
           onSelectSong={(songIndex) => dispatch(playQueue({ songs: queue, startIndex: songIndex }))}
           onClearQueue={() => dispatch(clearUpcomingSongs())}
-          onClose={() => setIsQueueOpen(false)}
+          onClose={() => dispatch(closeQueuePanel())}
         />
       )}
 

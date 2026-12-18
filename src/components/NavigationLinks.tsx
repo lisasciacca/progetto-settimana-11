@@ -1,16 +1,21 @@
 import { Badge } from 'react-bootstrap'
-import { LuHeart, LuHouse, LuMoon, LuSun } from 'react-icons/lu'
+import { LuHeart, LuHouse, LuListMusic, LuMoon, LuSun } from 'react-icons/lu'
 import { NavLink } from 'react-router-dom'
 import { useTheme } from '../context/themeContext'
-import { useAppSelector } from '../store/hooks'
+import { useAppDispatch, useAppSelector } from '../store/hooks'
 import { selectLikedSongsCount } from '../store/likedSlice'
+import { selectCurrentSong, selectUpcomingSongsCount, toggleQueuePanel } from '../store/playerSlice'
 
 interface NavigationLinksProps {
   isCollapsed: boolean
 }
 
 function NavigationLinks({ isCollapsed }: NavigationLinksProps) {
+  const dispatch = useAppDispatch()
   const likedSongsCount = useAppSelector(selectLikedSongsCount)
+  const upcomingSongsCount = useAppSelector(selectUpcomingSongsCount)
+  const isQueueOpen = useAppSelector((state) => state.player.isQueueOpen)
+  const hasCurrentSong = useAppSelector(selectCurrentSong) !== null
   const { theme, toggleTheme } = useTheme()
   const themeButtonText = theme === 'dark' ? 'Tema chiaro' : 'Tema scuro'
 
@@ -36,7 +41,27 @@ function NavigationLinks({ isCollapsed }: NavigationLinksProps) {
       </NavLink>
       <button
         type="button"
-        className="sidebar-link sidebar-theme-button"
+        className={isQueueOpen ? 'sidebar-link sidebar-button active' : 'sidebar-link sidebar-button'}
+        title={hasCurrentSong ? (isCollapsed ? 'Coda' : undefined) : 'Nessun brano in coda'}
+        disabled={!hasCurrentSong}
+        aria-expanded={isQueueOpen}
+        aria-controls="queue-panel"
+        onClick={() => dispatch(toggleQueuePanel())}
+      >
+        <span className="sidebar-link-label">
+          <LuListMusic aria-hidden="true" />
+          <span className="sidebar-link-text">Coda</span>
+        </span>
+        {upcomingSongsCount > 0 && (
+          <Badge pill bg="" className="sidebar-badge">
+            {upcomingSongsCount}
+            <span className="visually-hidden"> brani in coda</span>
+          </Badge>
+        )}
+      </button>
+      <button
+        type="button"
+        className="sidebar-link sidebar-button"
         title={isCollapsed ? themeButtonText : undefined}
         onClick={toggleTheme}
       >

@@ -9,6 +9,7 @@ interface PlayerState {
   isPlaying: boolean
   isRepeatEnabled: boolean
   isShuffleEnabled: boolean
+  isQueueOpen: boolean
   playedSongIndexes: number[]
   volume: number
 }
@@ -19,6 +20,7 @@ const initialState: PlayerState = {
   isPlaying: false,
   isRepeatEnabled: false,
   isShuffleEnabled: false,
+  isQueueOpen: false,
   playedSongIndexes: [],
   volume: 0.25,
 }
@@ -75,6 +77,15 @@ const playerSlice = createSlice({
         const newIndex = newIndexByOldIndex.get(oldIndex)
         return newIndex === undefined ? [] : [newIndex]
       })
+    },
+    toggleQueuePanel: (state) => {
+      // The queue panel lives inside the player, which exists only while there is a song
+      if (state.currentSongIndex !== null) {
+        state.isQueueOpen = !state.isQueueOpen
+      }
+    },
+    closeQueuePanel: (state) => {
+      state.isQueueOpen = false
     },
     togglePlayback: (state) => {
       if (state.currentSongIndex !== null) {
@@ -156,6 +167,8 @@ export const {
   playQueue,
   addSongToQueue,
   clearUpcomingSongs,
+  toggleQueuePanel,
+  closeQueuePanel,
   togglePlayback,
   pausePlayback,
   playPreviousSong,
@@ -168,5 +181,15 @@ export const {
 
 export const selectCurrentSong = (state: RootState) =>
   state.player.currentSongIndex === null ? null : state.player.queue[state.player.currentSongIndex]
+
+export const selectUpcomingSongsCount = (state: RootState) => {
+  const { queue, currentSongIndex, isShuffleEnabled, playedSongIndexes } = state.player
+
+  if (currentSongIndex === null) {
+    return 0
+  }
+
+  return isShuffleEnabled ? queue.length - playedSongIndexes.length : queue.length - currentSongIndex - 1
+}
 
 export default playerSlice.reducer
