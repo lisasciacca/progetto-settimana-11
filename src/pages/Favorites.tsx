@@ -1,4 +1,5 @@
-import { Button, Col, Row } from 'react-bootstrap'
+import { Col, Row } from 'react-bootstrap'
+import { LuPlay, LuTrash2 } from 'react-icons/lu'
 import { Link } from 'react-router-dom'
 import SongCard from '../components/SongCard'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
@@ -33,15 +34,22 @@ function Favorites() {
               {likedSongsCount} {likedSongsCount === 1 ? 'brano' : 'brani'} ·{' '}
               {formatTotalDuration(likedSongsTotalDuration)}
             </p>
-            <Button
-              variant="outline-light"
+            <button
+              type="button"
+              className="action-button action-button-primary"
               onClick={() => dispatch(playQueue({ songs: likedSongs, startIndex: 0 }))}
             >
+              <LuPlay aria-hidden="true" fill="currentColor" />
               Riproduci tutti
-            </Button>
-            <Button variant="outline-light" onClick={() => dispatch(clearLikedSongs())}>
+            </button>
+            <button
+              type="button"
+              className="action-button action-button-secondary"
+              onClick={() => dispatch(clearLikedSongs())}
+            >
+              <LuTrash2 aria-hidden="true" />
               Svuota
-            </Button>
+            </button>
           </div>
 
           <Row xs={2} md={3} xl={4} className="g-3">
