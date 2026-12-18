@@ -275,46 +275,32 @@
 
 .playerHideButton {
   position: absolute;
-  top: -0.7rem;
-  right: 1.25rem;
+  /* Centered with the cover (3.25rem high, 1rem below the top of the player), on every screen */
+  top: 1.5rem;
+  right: 1rem;
   z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2.75rem;
-  height: 1.4rem;
+  width: 2.25rem;
+  height: 2.25rem;
   padding: 0;
   border: none;
-  border-radius: 0.7rem;
+  border-radius: 0.625rem;
   background-color: var(--color-surface);
   box-shadow: inset 0 0 0 1px var(--color-glass-border);
   color: var(--color-text-secondary);
-  font-size: 1rem;
+  font-size: 1.25rem;
   cursor: pointer;
 }
 
-/* The pill is too small to hit easily: an invisible area around it makes it easier to click or tap */
-.playerHideButton::before {
-  content: '';
-  position: absolute;
-  inset: -1.3rem -0.75rem -0.1rem;
+/* The volume leaves room on the right for the button */
+.playerVolume {
+  padding-right: 2.5rem;
 }
 
-/* Tablet and phones: a square button inside the top right corner of the player */
+/* Tablet and phones: the song text stops before the button */
 @media (max-width: 1199.98px) {
-  .playerHideButton {
-    top: 0.5rem;
-    right: 0.5rem;
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: 0.625rem;
-    font-size: 1.25rem;
-  }
-
-  .playerHideButton::before {
-    content: none;
-  }
-
   .playerSong {
     padding-right: 2.75rem;
   }
