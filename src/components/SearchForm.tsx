@@ -1,12 +1,19 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Button, Form } from 'react-bootstrap'
 import { LuSearch } from 'react-icons/lu'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 
 function SearchForm() {
   const [searchText, setSearchText] = useState('')
   const navigate = useNavigate()
+  const { pathname } = useLocation()
+  const [searchParams] = useSearchParams()
+  const searchQuery = searchParams.get('q') ?? ''
+
+  useEffect(() => {
+    setSearchText(pathname === '/search' ? searchQuery : '')
+  }, [pathname, searchQuery])
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
