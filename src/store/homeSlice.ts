@@ -2,7 +2,7 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import { searchSongsByQuery } from '../api/deezerRequests'
 import type { Song } from '../types/music'
 
-export interface HomeGenre {
+interface HomeGenre {
   genreId: string
   title: string
   searchQuery: string

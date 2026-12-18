@@ -2,7 +2,7 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
 import type { Album, AlbumDetails, Artist, ArtistDetails, Song } from '../types/music'
 
 // Songs of the artist endpoints come without the artist: the page adds it
-export type ArtistTopSong = Omit<Song, 'artist'>
+type ArtistTopSong = Omit<Song, 'artist'>
 
 interface AlbumApiResponse {
   id: number
