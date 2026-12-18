@@ -51,10 +51,12 @@ function AlbumPage() {
           <p className={styles.albumHeaderLabel}>Album</p>
           <h1 className={`${sectionStyles.pageTitle} ${styles.albumHeaderTitle}`}>{album.title}</h1>
           <p className={styles.albumHeaderDetails}>
-            <Link to={`/artista/${album.artist.id}`} className={cardStyles.songCardArtistLink}>
-              {album.artist.name}
-            </Link>
-            {' · '}
+            <span className={styles.albumHeaderArtist}>
+              <Link to={`/artista/${album.artist.id}`} className={cardStyles.songCardArtistLink}>
+                {album.artist.name}
+              </Link>
+            </span>
+            <span className={styles.albumHeaderSeparator}>{' · '}</span>
             {releaseYear} · {album.songs.length} {album.songs.length === 1 ? 'brano' : 'brani'} ·{' '}
             {formatTotalDuration(album.duration)}
           </p>
