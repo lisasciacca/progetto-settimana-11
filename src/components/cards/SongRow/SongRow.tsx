@@ -7,6 +7,7 @@ import { selectCurrentSong, togglePlayback } from '../../../store/playerSlice'
 import type { Song } from '../../../types/music'
 import { formatTrackTime } from '../../../utils/formatDuration'
 import ExplicitBadge from '../../common/ExplicitBadge'
+import ScrollingText from '../../common/ScrollingText'
 import cardStyles from '../../../styles/Card.module.css'
 import styles from './SongRow.module.css'
 
@@ -55,8 +56,10 @@ function SongRow({ song, songNumber, onPlay }: SongRowProps) {
 
       <div className={styles.songRowText}>
         <p className={styles.songRowTitle}>
-          {song.explicit_lyrics && <ExplicitBadge />}
-          {song.title}
+          <ScrollingText scrollKey={song.id}>
+            {song.explicit_lyrics && <ExplicitBadge />}
+            {song.title}
+          </ScrollingText>
         </p>
         <p className={styles.songRowArtist}>
           <Link to={`/artista/${song.artist.id}`} className={cardStyles.songCardArtistLink}>

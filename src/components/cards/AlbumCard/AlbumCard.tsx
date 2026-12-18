@@ -8,6 +8,7 @@ import { selectIsAlbumSaved, toggleSavedAlbum } from '../../../store/savedAlbums
 import { showToast } from '../../../store/toastSlice'
 import type { AlbumWithArtist } from '../../../types/music'
 import CoverImage from '../../common/CoverImage'
+import ScrollingText from '../../common/ScrollingText'
 import styles from '../../../styles/Card.module.css'
 
 interface AlbumCardProps {
@@ -73,9 +74,11 @@ function AlbumCard({ albumWithArtist }: AlbumCardProps) {
         </button>
       </div>
       <h3 className={styles.songCardTitle}>
-        <Link to={`/album/${album.id}`} className={styles.albumCardLink}>
-          {album.title}
-        </Link>
+        <ScrollingText scrollKey={album.id}>
+          <Link to={`/album/${album.id}`} className={styles.albumCardLink}>
+            {album.title}
+          </Link>
+        </ScrollingText>
       </h3>
       <p className={styles.songCardArtist}>
         <Link to={`/artista/${artist.id}`} className={styles.songCardArtistLink}>

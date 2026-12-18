@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import type { Artist } from '../../../types/music'
 import CoverImage from '../../common/CoverImage'
+import ScrollingText from '../../common/ScrollingText'
 import styles from './ArtistCard.module.css'
 import cardStyles from '../../../styles/Card.module.css'
 
@@ -18,7 +19,9 @@ function ArtistCard({ artist }: ArtistCardProps) {
         alt={`Foto di ${artist.name}`}
         loading="lazy"
       />
-      <h3 className={`${cardStyles.songCardTitle} ${styles.artistCardTitle}`}>{artist.name}</h3>
+      <h3 className={`${cardStyles.songCardTitle} ${styles.artistCardTitle}`}>
+        <ScrollingText scrollKey={artist.id}>{artist.name}</ScrollingText>
+      </h3>
       <p className={cardStyles.songCardArtist}>Artista</p>
     </Link>
   )

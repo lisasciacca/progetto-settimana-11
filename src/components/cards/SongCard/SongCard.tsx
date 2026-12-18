@@ -8,6 +8,7 @@ import { selectCurrentSong, togglePlayback } from '../../../store/playerSlice'
 import type { Song } from '../../../types/music'
 import CoverImage from '../../common/CoverImage'
 import ExplicitBadge from '../../common/ExplicitBadge'
+import ScrollingText from '../../common/ScrollingText'
 import styles from '../../../styles/Card.module.css'
 
 interface SongCardProps {
@@ -86,9 +87,11 @@ function SongCard({ song, onPlay }: SongCardProps) {
         </button>
       </div>
       <h3 className={styles.songCardTitle}>
-        <Link to={`/album/${song.album.id}`} className={styles.songCardArtistLink}>
-          {song.title}
-        </Link>
+        <ScrollingText scrollKey={song.id}>
+          <Link to={`/album/${song.album.id}`} className={styles.songCardArtistLink}>
+            {song.title}
+          </Link>
+        </ScrollingText>
       </h3>
       <p className={styles.songCardArtist}>
         {song.explicit_lyrics && <ExplicitBadge />}

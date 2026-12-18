@@ -4,6 +4,7 @@ import type { Song } from '../../../types/music'
 import { formatTrackTime } from '../../../utils/formatDuration'
 import CoverImage from '../../common/CoverImage'
 import ExplicitBadge from '../../common/ExplicitBadge'
+import ScrollingText from '../../common/ScrollingText'
 import styles from './QueuePanel.module.css'
 
 interface QueuePanelProps {
@@ -64,7 +65,9 @@ function QueuePanel({ queue, currentSongIndex, upcomingSongIndexes, onSelectSong
           >
             <CoverImage className={styles.queuePanelCover} src={currentSong.album.cover_medium} alt="" />
             <span className={styles.queuePanelText}>
-              <span className={styles.queuePanelSongTitle}>{currentSong.title}</span>
+              <span className={styles.queuePanelSongTitle}>
+                <ScrollingText scrollKey={currentSong.id}>{currentSong.title}</ScrollingText>
+              </span>
               <span className={styles.queuePanelSongArtist}>
                 {currentSong.explicit_lyrics && <ExplicitBadge />}
                 {currentSong.artist.name}
@@ -96,7 +99,9 @@ function QueuePanel({ queue, currentSongIndex, upcomingSongIndexes, onSelectSong
                 <button type="button" className={styles.queuePanelItem} onClick={() => onSelectSong(songIndex)}>
                   <CoverImage className={styles.queuePanelCover} src={upcomingSong.album.cover_medium} alt="" loading="lazy" />
                   <span className={styles.queuePanelText}>
-                    <span className={styles.queuePanelSongTitle}>{upcomingSong.title}</span>
+                    <span className={styles.queuePanelSongTitle}>
+                      <ScrollingText scrollKey={upcomingSong.id}>{upcomingSong.title}</ScrollingText>
+                    </span>
                     <span className={styles.queuePanelSongArtist}>
                       {upcomingSong.explicit_lyrics && <ExplicitBadge />}
                       {upcomingSong.artist.name}
