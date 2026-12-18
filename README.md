@@ -43,9 +43,9 @@ Applicazione web per la ricerca e l'ascolto di brani musicali, sviluppata con Re
 
 | Home (PC) | Pagina Artista (PC) |
 | :---: | :---: |
-| ![Home su PC con il banner e il player](https://raw.githubusercontent.com/lisasciacca/progetto-settimana-11/main/docs/home-desktop.png) | ![Pagina di un artista su PC](https://raw.githubusercontent.com/lisasciacca/progetto-settimana-11/main/docs/artista-desktop.png) |
+| <img src="https://raw.githubusercontent.com/lisasciacca/progetto-settimana-11/main/docs/home-desktop.png" alt="Home su PC con il banner e il player" width="380"> | <img src="https://raw.githubusercontent.com/lisasciacca/progetto-settimana-11/main/docs/artista-desktop.png" alt="Pagina di un artista su PC" width="380"> |
 | **Tablet** | **Mobile** |
-| ![Home su tablet](https://raw.githubusercontent.com/lisasciacca/progetto-settimana-11/main/docs/home-tablet.jpeg) | ![Home su smartphone](https://raw.githubusercontent.com/lisasciacca/progetto-settimana-11/main/docs/home-mobile.jpeg) |
+| <img src="https://raw.githubusercontent.com/lisasciacca/progetto-settimana-11/main/docs/home-tablet.jpeg" alt="Home su tablet" width="300"> | <img src="https://raw.githubusercontent.com/lisasciacca/progetto-settimana-11/main/docs/home-mobile.jpeg" alt="Home su smartphone" width="200"> |
 
 ---
 
