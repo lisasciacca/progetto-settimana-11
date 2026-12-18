@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Form } from 'react-bootstrap'
+import { LuPause, LuPlay, LuRepeat, LuSkipBack, LuSkipForward, LuVolume2 } from 'react-icons/lu'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import {
   pausePlayback,
@@ -101,7 +102,7 @@ function Player() {
       <div className="player-controls">
         <div className="player-buttons">
           <button type="button" className="player-button" aria-label="Brano precedente" onClick={handlePreviousClick}>
-            ⏮
+            <LuSkipBack aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -109,10 +110,14 @@ function Player() {
             aria-label={isPlaying ? 'Pausa' : 'Riproduci'}
             onClick={() => dispatch(togglePlayback())}
           >
-            {isPlaying ? '⏸' : '▶'}
+            {isPlaying ? (
+              <LuPause aria-hidden="true" fill="currentColor" />
+            ) : (
+              <LuPlay aria-hidden="true" fill="currentColor" />
+            )}
           </button>
           <button type="button" className="player-button" aria-label="Brano successivo" onClick={() => dispatch(playNextSong())}>
-            ⏭
+            <LuSkipForward aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -121,7 +126,7 @@ function Player() {
             aria-pressed={isRepeatEnabled}
             onClick={() => dispatch(toggleRepeat())}
           >
-            ↻
+            <LuRepeat aria-hidden="true" />
           </button>
         </div>
 
@@ -140,6 +145,7 @@ function Player() {
       </div>
 
       <div className="player-volume">
+        <LuVolume2 aria-hidden="true" />
         <Form.Range
           aria-label="Volume"
           min={0}

@@ -1,3 +1,4 @@
+import { LuHeart, LuPlay } from 'react-icons/lu'
 import { Link } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import { selectIsSongLiked, toggleLikedSong } from '../store/likedSlice'
@@ -27,7 +28,7 @@ function SongCard({ song, onPlay }: SongCardProps) {
           aria-label={`Riproduci ${song.title}`}
           onClick={onPlay}
         >
-          ▶
+          <LuPlay aria-hidden="true" fill="currentColor" />
         </button>
       </div>
       <h3 className="song-card-title">{song.title}</h3>
@@ -43,7 +44,7 @@ function SongCard({ song, onPlay }: SongCardProps) {
         aria-label={isLiked ? `Rimuovi ${song.title} dai preferiti` : `Aggiungi ${song.title} ai preferiti`}
         onClick={() => dispatch(toggleLikedSong(song))}
       >
-        {isLiked ? '♥' : '♡'}
+        <LuHeart aria-hidden="true" fill={isLiked ? 'currentColor' : 'none'} />
       </button>
     </article>
   )
