@@ -5,7 +5,7 @@ import AlbumCard from '../../components/cards/AlbumCard'
 import Carousel from '../../components/common/Carousel'
 import SongRow from '../../components/cards/SongRow'
 import { useAppDispatch } from '../../store/hooks'
-import { useGetArtistAlbumsQuery, useGetArtistQuery, useGetArtistTopSongsQuery } from '../../store/deezerApi'
+import { useGetArtistAlbumsQuery, useGetArtistQuery, useGetArtistTopSongsQuery, topSongsPerArtist } from '../../store/deezerApi'
 import { playQueue } from '../../store/playerSlice'
 import type { Song } from '../../types/music'
 import CoverImage from '../../components/common/CoverImage'
@@ -36,7 +36,7 @@ function ArtistPage() {
   }
 
   const allTopSongs: Song[] = topSongsWithoutArtist.map((topSong) => ({ ...topSong, artist }))
-  const topSongs = getVisibleSongs(allTopSongs)
+  const topSongs = getVisibleSongs(allTopSongs).slice(0, topSongsPerArtist)
 
   return (
     <section>

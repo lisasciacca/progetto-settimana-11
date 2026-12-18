@@ -4,6 +4,10 @@ import type { Album, AlbumDetails, Artist, ArtistDetails, Song } from '../types/
 // Songs of the artist endpoints come without the artist: the page adds it
 type ArtistTopSong = Omit<Song, 'artist'>
 
+// More songs are asked than shown, so after hiding the explicit ones there are still enough
+export const topSongsPerArtist = 10
+const topSongsRequestedPerArtist = 50
+
 interface AlbumApiResponse {
   id: number
   title: string
@@ -32,7 +36,7 @@ export const deezerApi = createApi({
       },
     }),
     getArtistTopSongs: builder.query<ArtistTopSong[], string>({
-      query: (artistId) => `artist/${artistId}/top?limit=10`,
+      query: (artistId) => `artist/${artistId}/top?limit=${topSongsRequestedPerArtist}`,
       transformResponse: (response: { data: ArtistTopSong[] }) => response.data,
     }),
     getArtistAlbums: builder.query<Album[], string>({

@@ -1,6 +1,6 @@
 import { LuPlay } from 'react-icons/lu'
 import { Link } from 'react-router-dom'
-import { useGetArtistQuery, useLazyGetArtistTopSongsQuery } from '../../../store/deezerApi'
+import { useGetArtistQuery, useLazyGetArtistTopSongsQuery, topSongsPerArtist } from '../../../store/deezerApi'
 import { useAppDispatch } from '../../../store/hooks'
 import { playQueue } from '../../../store/playerSlice'
 import type { Song } from '../../../types/music'
@@ -30,7 +30,7 @@ function HeroSlide({ artistId, slideNumber, slidesCount, isActive, shouldLoad }:
   const handlePlayClick = async () => {
     try {
       const topSongsWithoutArtist = await loadTopSongs(artistId, true).unwrap()
-      const topSongs: Song[] = topSongsWithoutArtist.map((topSong) => ({ ...topSong, artist }))
+      const topSongs: Song[] = topSongsWithoutArtist.slice(0, topSongsPerArtist).map((topSong) => ({ ...topSong, artist }))
 
       if (topSongs.length > 0) {
         dispatch(playQueue({ songs: topSongs, startIndex: 0 }))
