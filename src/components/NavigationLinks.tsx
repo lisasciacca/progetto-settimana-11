@@ -21,7 +21,7 @@ function NavigationLinks() {
           Preferiti
         </span>
         {likedSongsCount > 0 && (
-          <Badge pill className="sidebar-badge">
+          <Badge pill bg="" className="sidebar-badge">
             {likedSongsCount}
             <span className="visually-hidden"> brani preferiti</span>
           </Badge>

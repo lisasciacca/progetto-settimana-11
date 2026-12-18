@@ -223,8 +223,12 @@
   border: none;
   border-radius: 50%;
   font-size: 1.25rem;
-  background: var(--gradient-accent);
-  color: var(--color-background);
+  padding: 0;
+  background: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent);
   cursor: pointer;
 }
 
