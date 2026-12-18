@@ -20,6 +20,18 @@ L'interfaccia si ispira alle app di streaming musicale più diffuse: sidebar di 
 | Accento | `oklch(0.76 0.16 330)` | `oklch(0.60 0.18 330)` |
 | Testo | `oklch(0.95 0.012 295)` | `oklch(0.22 0.03 295)` |
 
+## ✨ Extra e dettagli
+
+- **Filtri della ricerca**: chip Brani, Artisti e Album, come nelle app di streaming. Artisti e album sono ricavati dai brani trovati, senza doppioni.
+- **Ordinamento**: menu "Ordina per" con Rilevanza, Titolo e Durata, disponibile per i brani.
+- **Pagina Artista**: si apre dal nome dell'artista in ogni card e carica i suoi brani con RTK Query.
+- **Ricerca senza accenti**: "jay-z" trova JAŸ-Z e "beyonce" trova Beyoncé.
+
+### Limiti noti
+
+- L'API di Deezer restituisce al massimo 25 risultati per ricerca e non permette di cercare solo gli artisti. Con un nome molto corto, come "xcx", un artista può quindi non comparire tra i risultati.
+- Il server non accetta lettere accentate nella ricerca, per questo accenti e dieresi vengono tolti prima di inviarla.
+
 ## 🗓️ Organizzazione del lavoro
 
 Il progetto è sviluppato in fasi, dalle funzionalità essenziali a quelle avanzate, chiudendo con le funzionalità aggiuntive. Ogni fase corrisponde a un gruppo di feature con il relativo commit.
