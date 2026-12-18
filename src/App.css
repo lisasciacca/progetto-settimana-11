@@ -1351,3 +1351,8 @@
   text-align: left;
   cursor: pointer;
 }
+
+.queue-add-button {
+  right: auto;
+  left: 0.5rem;
+}

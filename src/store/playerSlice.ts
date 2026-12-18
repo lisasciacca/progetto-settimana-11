@@ -37,6 +37,18 @@ const playerSlice = createSlice({
       state.playedSongIndexes = [action.payload.startIndex]
       state.isPlaying = true
     },
+    addSongToQueue: (state, action: PayloadAction<Song>) => {
+      if (state.currentSongIndex === null) {
+        // Nothing is playing yet: the song becomes the queue and starts
+        state.queue = [action.payload]
+        state.currentSongIndex = 0
+        state.playedSongIndexes = [0]
+        state.isPlaying = true
+        return
+      }
+
+      state.queue.push(action.payload)
+    },
     togglePlayback: (state) => {
       if (state.currentSongIndex !== null) {
         state.isPlaying = !state.isPlaying
@@ -115,6 +127,7 @@ const playerSlice = createSlice({
 
 export const {
   playQueue,
+  addSongToQueue,
   togglePlayback,
   pausePlayback,
   playPreviousSong,

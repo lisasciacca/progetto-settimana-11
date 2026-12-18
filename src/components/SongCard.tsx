@@ -1,8 +1,9 @@
-import { LuHeart, LuPause, LuPlay } from 'react-icons/lu'
+import { useEffect, useRef, useState } from 'react'
+import { LuCheck, LuHeart, LuListPlus, LuPause, LuPlay } from 'react-icons/lu'
 import { Link } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import { selectIsSongLiked, toggleLikedSong } from '../store/likedSlice'
-import { selectCurrentSong, togglePlayback } from '../store/playerSlice'
+import { addSongToQueue, selectCurrentSong, togglePlayback } from '../store/playerSlice'
 import type { Song } from '../types/music'
 import ExplicitBadge from './ExplicitBadge'
 
@@ -18,6 +19,17 @@ function SongCard({ song, onPlay }: SongCardProps) {
   const isPlayerPlaying = useAppSelector((state) => state.player.isPlaying)
   const isCurrentSong = currentSong?.id === song.id
   const isSongPlaying = isCurrentSong && isPlayerPlaying
+  const [isJustAddedToQueue, setIsJustAddedToQueue] = useState(false)
+  const addedMessageTimeoutRef = useRef<number | undefined>(undefined)
+
+  useEffect(() => () => window.clearTimeout(addedMessageTimeoutRef.current), [])
+
+  const handleAddToQueueClick = () => {
+    dispatch(addSongToQueue(song))
+    setIsJustAddedToQueue(true)
+    window.clearTimeout(addedMessageTimeoutRef.current)
+    addedMessageTimeoutRef.current = window.setTimeout(() => setIsJustAddedToQueue(false), 1500)
+  }
 
   return (
     <article className="song-card">
@@ -47,6 +59,21 @@ function SongCard({ song, onPlay }: SongCardProps) {
             <LuPlay aria-hidden="true" fill="currentColor" className="play-button-icon" />
           )}
         </button>
+        <button
+          type="button"
+          className={
+            isJustAddedToQueue
+              ? 'like-button queue-add-button like-button-active'
+              : 'like-button queue-add-button'
+          }
+          aria-label={`Aggiungi ${song.title} alla coda`}
+          onClick={handleAddToQueueClick}
+        >
+          {isJustAddedToQueue ? <LuCheck aria-hidden="true" /> : <LuListPlus aria-hidden="true" />}
+        </button>
+        <span className="visually-hidden" role="status">
+          {isJustAddedToQueue ? `${song.title} aggiunto alla coda` : ''}
+        </span>
         <button
           type="button"
           className={isLiked ? 'like-button like-button-active' : 'like-button'}
