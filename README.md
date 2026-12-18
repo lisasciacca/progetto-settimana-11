@@ -24,6 +24,7 @@ Applicazione web per la ricerca e l'ascolto di brani musicali, sviluppata con Re
 - [Aspetto grafico e layout](#-aspetto-grafico-e-layout)
 - [Funzionalità](#-funzionalità)
 - [Extra e dettagli](#-extra-e-dettagli)
+- [Prossimi aggiornamenti](#-prossimi-aggiornamenti)
 - [Tecnologie utilizzate](#-tecnologie-utilizzate)
 - [Avvio del progetto](#-avvio-del-progetto)
 - [Struttura del progetto](#-struttura-del-progetto)
@@ -113,6 +114,18 @@ Misurati con Lighthouse sul sito online: Performance 97, Accessibility 96, Best 
 - Anche le sezioni "popolari" della home scelgono tra quei 25 risultati; i brani popolari di un artista si scelgono tra i 50 richiesti, quindi con il filtro attivo un artista con pochi brani non espliciti ne mostra meno di 10.
 - Con il filtro sui contenuti espliciti attivo, la sezione di un genere con più di 13 brani espliciti su 25 mostra meno di 12 brani.
 - Il server non accetta lettere accentate nella ricerca, per questo accenti e dieresi vengono tolti prima di inviarla.
+
+---
+
+## 🔮 Prossimi aggiornamenti
+
+Funzionalità previste nelle prossime versioni di MusicHaze:
+
+- **Playlist**: creare, rinominare e riordinare le proprie playlist e aggiungervi i brani.
+- **Miniplayer**: una versione ridotta del player, sempre a portata di mano.
+- **Pagina artista più ricca**: descrizione dell'artista e collegamenti ai suoi social media.
+- **Suggeriti**: consigli di brani, album e artisti in base a ciò che si ascolta.
+- **Discovery Radar**: una sezione per scoprire musica e artisti nuovi.
 
 ---
 
