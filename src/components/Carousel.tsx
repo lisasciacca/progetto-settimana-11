@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { Children, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { LuChevronLeft, LuChevronRight } from 'react-icons/lu'
 
@@ -8,21 +8,36 @@ interface CarouselProps {
 }
 
 const scrollFractionPerClick = 0.8
+const idleMillisecondsBeforeRotating = 150
+
+function getItemStride(trackElement: HTMLElement): number {
+  const firstItem = trackElement.children[0] as HTMLElement
+  const secondItem = trackElement.children[1] as HTMLElement | undefined
+
+  return secondItem === undefined ? firstItem.offsetWidth : secondItem.offsetLeft - firstItem.offsetLeft
+}
 
 function Carousel({ label, children }: CarouselProps) {
   const trackRef = useRef<HTMLUListElement>(null)
-  const [canScrollLeft, setCanScrollLeft] = useState(false)
-  const [canScrollRight, setCanScrollRight] = useState(false)
+  const [canScroll, setCanScroll] = useState(false)
+  // How many items have been moved from the front to the back of the list (negative: from the back to the front)
+  const [rotation, setRotation] = useState(0)
+  const pendingScrollAdjustmentRef = useRef(0)
+  const pendingScrollAfterRotationRef = useRef(0)
+  const lastScrollLeftRef = useRef(0)
+  const scrollDirectionRef = useRef(0)
+  const idleTimeoutRef = useRef<number | undefined>(undefined)
 
-  const updateScrollButtons = useCallback(() => {
+  const items = Children.toArray(children)
+  const itemCount = items.length
+  const normalizedRotation = itemCount === 0 ? 0 : ((rotation % itemCount) + itemCount) % itemCount
+  const rotatedItems = [...items.slice(normalizedRotation), ...items.slice(0, normalizedRotation)]
+
+  const updateCanScroll = useCallback(() => {
     const trackElement = trackRef.current
-    if (trackElement === null) {
-      return
+    if (trackElement !== null) {
+      setCanScroll(trackElement.scrollWidth > trackElement.clientWidth + 1)
     }
-
-    const maxScrollLeft = trackElement.scrollWidth - trackElement.clientWidth
-    setCanScrollLeft(trackElement.scrollLeft > 1)
-    setCanScrollRight(trackElement.scrollLeft < maxScrollLeft - 1)
   }, [])
 
   useEffect(() => {
@@ -31,44 +46,147 @@ function Carousel({ label, children }: CarouselProps) {
       return
     }
 
-    updateScrollButtons()
-    const resizeObserver = new ResizeObserver(updateScrollButtons)
+    updateCanScroll()
+    const resizeObserver = new ResizeObserver(updateCanScroll)
     resizeObserver.observe(trackElement)
 
     return () => resizeObserver.disconnect()
-  }, [children, updateScrollButtons])
+  }, [itemCount, updateCanScroll])
+
+  useEffect(() => () => window.clearTimeout(idleTimeoutRef.current), [])
+
+  // After the list is rotated, move the scroll position by the same amount so nothing seems to move
+  useLayoutEffect(() => {
+    const trackElement = trackRef.current
+    if (trackElement === null || pendingScrollAdjustmentRef.current === 0) {
+      return
+    }
+
+    trackElement.style.scrollBehavior = 'auto'
+    trackElement.scrollLeft += pendingScrollAdjustmentRef.current
+    trackElement.style.scrollBehavior = ''
+    pendingScrollAdjustmentRef.current = 0
+    lastScrollLeftRef.current = trackElement.scrollLeft
+    scrollDirectionRef.current = 0
+
+    if (pendingScrollAfterRotationRef.current !== 0) {
+      trackElement.scrollBy({ left: pendingScrollAfterRotationRef.current })
+      pendingScrollAfterRotationRef.current = 0
+    }
+  }, [rotation])
+
+  // Moves the items already scrolled past to the back of the list
+  const rotateForward = (): boolean => {
+    const trackElement = trackRef.current
+    if (trackElement === null || pendingScrollAdjustmentRef.current !== 0) {
+      return false
+    }
+
+    const itemStride = getItemStride(trackElement)
+    const itemsToMove = Math.floor((trackElement.scrollLeft + 1) / itemStride)
+    if (itemsToMove < 1) {
+      return false
+    }
+
+    pendingScrollAdjustmentRef.current = -itemsToMove * itemStride
+    setRotation((currentRotation) => currentRotation + itemsToMove)
+    return true
+  }
+
+  // Moves the items hidden on the right to the front of the list
+  const rotateBackward = (): boolean => {
+    const trackElement = trackRef.current
+    if (trackElement === null || pendingScrollAdjustmentRef.current !== 0) {
+      return false
+    }
+
+    const itemStride = getItemStride(trackElement)
+    const hiddenWidthOnTheRight = trackElement.scrollWidth - trackElement.clientWidth - trackElement.scrollLeft
+    const itemsToMove = Math.floor((hiddenWidthOnTheRight + 1) / itemStride)
+    if (itemsToMove < 1) {
+      return false
+    }
+
+    pendingScrollAdjustmentRef.current = itemsToMove * itemStride
+    setRotation((currentRotation) => currentRotation - itemsToMove)
+    return true
+  }
 
   const scrollByDirection = (direction: -1 | 1) => {
     const trackElement = trackRef.current
-    if (trackElement !== null) {
-      trackElement.scrollBy({ left: direction * trackElement.clientWidth * scrollFractionPerClick })
+    if (trackElement === null) {
+      return
     }
+
+    const scrollStep = direction * trackElement.clientWidth * scrollFractionPerClick
+    const hiddenWidthOnTheRight = trackElement.scrollWidth - trackElement.clientWidth - trackElement.scrollLeft
+    const isNearEdge = direction === 1 ? hiddenWidthOnTheRight < Math.abs(scrollStep) + 1 : trackElement.scrollLeft < Math.abs(scrollStep) + 1
+    const hasRotated = isNearEdge && (direction === 1 ? rotateForward() : rotateBackward())
+
+    if (hasRotated) {
+      pendingScrollAfterRotationRef.current = scrollStep
+    } else {
+      trackElement.scrollBy({ left: scrollStep })
+    }
+  }
+
+  // While the person scrolls by hand the list stays still; it is rotated only when the scrolling stops
+  const rotateAfterScrollingStops = () => {
+    const trackElement = trackRef.current
+    if (trackElement === null) {
+      return
+    }
+
+    const hiddenWidthOnTheRight = trackElement.scrollWidth - trackElement.clientWidth - trackElement.scrollLeft
+
+    if (scrollDirectionRef.current > 0 && hiddenWidthOnTheRight < trackElement.clientWidth * 0.5) {
+      rotateForward()
+    } else if (scrollDirectionRef.current < 0 && trackElement.scrollLeft < trackElement.clientWidth * 0.5) {
+      rotateBackward()
+    }
+    scrollDirectionRef.current = 0
+  }
+
+  const handleScroll = () => {
+    const trackElement = trackRef.current
+    if (trackElement === null) {
+      return
+    }
+
+    const scrolledDistance = trackElement.scrollLeft - lastScrollLeftRef.current
+    lastScrollLeftRef.current = trackElement.scrollLeft
+    if (scrolledDistance !== 0) {
+      scrollDirectionRef.current = Math.sign(scrolledDistance)
+    }
+
+    window.clearTimeout(idleTimeoutRef.current)
+    idleTimeoutRef.current = window.setTimeout(rotateAfterScrollingStops, idleMillisecondsBeforeRotating)
   }
 
   return (
     <div className="carousel" role="group" aria-label={label}>
-      <ul className="carousel-track" ref={trackRef} onScroll={updateScrollButtons}>
-        {children}
+      <ul className="carousel-track" ref={trackRef} onScroll={handleScroll}>
+        {rotatedItems}
       </ul>
-      {canScrollLeft && (
-        <button
-          type="button"
-          className="carousel-arrow carousel-arrow-left"
-          aria-label="Scorri a sinistra"
-          onClick={() => scrollByDirection(-1)}
-        >
-          <LuChevronLeft aria-hidden="true" />
-        </button>
-      )}
-      {canScrollRight && (
-        <button
-          type="button"
-          className="carousel-arrow carousel-arrow-right"
-          aria-label="Scorri a destra"
-          onClick={() => scrollByDirection(1)}
-        >
-          <LuChevronRight aria-hidden="true" />
-        </button>
+      {canScroll && (
+        <>
+          <button
+            type="button"
+            className="carousel-arrow carousel-arrow-left"
+            aria-label="Scorri a sinistra"
+            onClick={() => scrollByDirection(-1)}
+          >
+            <LuChevronLeft aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="carousel-arrow carousel-arrow-right"
+            aria-label="Scorri a destra"
+            onClick={() => scrollByDirection(1)}
+          >
+            <LuChevronRight aria-hidden="true" />
+          </button>
+        </>
       )}
     </div>
   )
