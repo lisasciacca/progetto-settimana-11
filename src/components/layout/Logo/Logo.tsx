@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import { Link } from 'react-router-dom'
 import styles from './Logo.module.css'
 
 interface LogoProps {
@@ -10,7 +11,7 @@ function Logo({ isNameVisible = true }: LogoProps) {
   const gradientFill = `url(#${gradientId})`
 
   return (
-    <div className={styles.logo}>
+    <Link to="/" className={styles.logo} aria-label="MusicHaze, vai alla home">
       <svg
         className="logo-icon"
         viewBox="0 0 64 64"
@@ -38,7 +39,7 @@ function Logo({ isNameVisible = true }: LogoProps) {
       >
         Music<span className={styles.logoNameAccent}>Haze</span>
       </span>
-    </div>
+    </Link>
   )
 }
 
