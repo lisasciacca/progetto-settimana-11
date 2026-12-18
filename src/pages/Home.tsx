@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import LikedSongs from '../components/LikedSongs'
 import RecentSongs from '../components/RecentSongs'
 import SongSection from '../components/SongSection'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
@@ -22,6 +23,7 @@ function Home() {
       {homeGenres.map((genre) => (
         <SongSection key={genre.genreId} title={genre.title} genreState={songsByGenre[genre.genreId]} />
       ))}
+      <LikedSongs />
     </div>
   )
 }
