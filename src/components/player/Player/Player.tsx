@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { Form } from 'react-bootstrap'
-import { LuListMusic, LuPause, LuPlay, LuRepeat1, LuShuffle, LuSkipBack, LuSkipForward, LuVolume2 } from 'react-icons/lu'
+import { LuListMusic, LuPause, LuPlay, LuRepeat1, LuShuffle, LuSkipBack, LuSkipForward, LuVolume2, LuVolumeX } from 'react-icons/lu'
 import { Link } from 'react-router-dom'
 import ExplicitBadge from '../../common/ExplicitBadge'
 import QueuePanel from '../QueuePanel'
+import { useMediaSession } from '../../../hooks/useMediaSession'
+import { usePlayerShortcuts } from '../../../hooks/usePlayerShortcuts'
 import { fetchFreshPreviewUrl } from '../../../api/deezerRequests'
 import { useAppDispatch, useAppSelector } from '../../../store/hooks'
 import {
@@ -13,9 +15,11 @@ import {
   playPreviousSong,
   clearUpcomingSongs,
   closeQueuePanel,
+  defaultVolume,
   playQueue,
   selectCurrentSong,
   setVolume,
+  toggleMute,
   togglePlayback,
   toggleRepeat,
   toggleQueuePanel,
@@ -34,7 +38,7 @@ function Player() {
   const audioRef = useRef<HTMLAudioElement>(null)
   const refreshedPreviewSongIdRef = useRef<number | null>(null)
   const currentSong = useAppSelector(selectCurrentSong)
-  const { queue, currentSongIndex, isPlaying, isRepeatEnabled, isShuffleEnabled, isQueueOpen, playedSongIndexes, volume } = useAppSelector(
+  const { queue, currentSongIndex, isPlaying, isRepeatEnabled, isShuffleEnabled, isQueueOpen, playedSongIndexes, volume, isMuted } = useAppSelector(
     (state) => state.player,
   )
   const [currentTime, setCurrentTime] = useState(0)
@@ -63,8 +67,9 @@ function Player() {
   useEffect(() => {
     if (audioRef.current !== null) {
       audioRef.current.volume = volume
+      audioRef.current.muted = isMuted
     }
-  }, [currentSongId, volume])
+  }, [currentSongId, volume, isMuted])
 
   useEffect(() => {
     if (!isPlaying) {
@@ -84,6 +89,32 @@ function Player() {
 
     return () => cancelAnimationFrame(animationFrameId)
   }, [currentSongId, isPlaying])
+
+  const handlePreviousClick = () => {
+    const audioElement = audioRef.current
+    if (audioElement !== null && (currentSongIndex === 0 || audioElement.currentTime > secondsBeforeRestartingSong)) {
+      audioElement.currentTime = 0
+      return
+    }
+
+    dispatch(playPreviousSong())
+  }
+
+  useMediaSession({
+    currentSong,
+    isPlaying,
+    audioRef,
+    onPlay: () => {
+      if (!isPlaying) {
+        dispatch(togglePlayback())
+      }
+    },
+    onPause: () => dispatch(pausePlayback()),
+    onPreviousSong: handlePreviousClick,
+    onNextSong: () => dispatch(playNextSong()),
+  })
+
+  usePlayerShortcuts({ isActive: currentSong !== null && currentSong !== undefined, audioRef, onPreviousSong: handlePreviousClick })
 
   if (currentSong === null || currentSong === undefined) {
     return null
@@ -115,6 +146,13 @@ function Player() {
       .catch(() => dispatch(pausePlayback()))
   }
 
+  // With the volume at zero nothing is heard, so the button shows the muted icon and brings the sound back
+  const isSilent = isMuted || volume === 0
+
+  const handleMuteClick = () => {
+    dispatch(volume === 0 ? setVolume(defaultVolume) : toggleMute())
+  }
+
   const allSongIndexes = queue.map((_song, songIndex) => songIndex)
   const upcomingSongIndexes = isShuffleEnabled
     ? allSongIndexes.filter((songIndex) => !playedSongIndexes.includes(songIndex))
@@ -135,16 +173,6 @@ function Player() {
     </button>
   )
 
-  const handlePreviousClick = () => {
-    const audioElement = audioRef.current
-    if (audioElement !== null && (currentSongIndex === 0 || audioElement.currentTime > secondsBeforeRestartingSong)) {
-      audioElement.currentTime = 0
-      return
-    }
-
-    dispatch(playPreviousSong())
-  }
-
   const handleProgressChange = (newTime: number) => {
     if (audioRef.current !== null) {
       audioRef.current.currentTime = newTime
@@ -159,6 +187,17 @@ function Player() {
         src={currentSong.preview}
         onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}
         onLoadedMetadata={(event) => setSongDuration(event.currentTarget.duration)}
+        onPlay={() => {
+          // Keeps the buttons right when the audio is started from outside the player
+          if (!isPlaying) {
+            dispatch(togglePlayback())
+          }
+        }}
+        onPause={(event) => {
+          if (isPlaying && !event.currentTarget.ended) {
+            dispatch(pausePlayback())
+          }
+        }}
         onEnded={handleSongEnded}
         onError={handleAudioError}
         onCanPlay={() => {
@@ -261,14 +300,21 @@ function Player() {
 
       <div className={styles.playerVolume}>
         {queueToggleButton()}
-        <LuVolume2 aria-hidden="true" />
+        <button
+          type="button"
+          className={styles.playerButton}
+          aria-label={isSilent ? 'Riattiva audio' : 'Disattiva audio'}
+          onClick={handleMuteClick}
+        >
+          {isSilent ? <LuVolumeX aria-hidden="true" /> : <LuVolume2 aria-hidden="true" />}
+        </button>
         <Form.Range
           aria-label="Volume"
           min={0}
           max={1}
           step={0.01}
-          value={volume}
-          style={{ '--range-progress': `${volume * 100}%` } as CSSProperties}
+          value={isMuted ? 0 : volume}
+          style={{ '--range-progress': `${isMuted ? 0 : volume * 100}%` } as CSSProperties}
           onChange={(event) => dispatch(setVolume(Number(event.target.value)))}
         />
       </div>

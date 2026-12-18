@@ -12,7 +12,10 @@ interface PlayerState {
   isQueueOpen: boolean
   playedSongIndexes: number[]
   volume: number
+  isMuted: boolean
 }
+
+export const defaultVolume = 0.25
 
 const initialState: PlayerState = {
   queue: [],
@@ -22,7 +25,8 @@ const initialState: PlayerState = {
   isShuffleEnabled: false,
   isQueueOpen: false,
   playedSongIndexes: [],
-  volume: 0.25,
+  volume: defaultVolume,
+  isMuted: false,
 }
 
 function pickRandomItem(items: number[]): number {
@@ -159,6 +163,11 @@ const playerSlice = createSlice({
     },
     setVolume: (state, action: PayloadAction<number>) => {
       state.volume = action.payload
+      // Moving the volume slider while muted turns the sound back on
+      state.isMuted = false
+    },
+    toggleMute: (state) => {
+      state.isMuted = !state.isMuted
     },
   },
 })
@@ -177,6 +186,7 @@ export const {
   toggleShuffle,
   updateSongPreview,
   setVolume,
+  toggleMute,
 } = playerSlice.actions
 
 export const selectCurrentSong = (state: RootState) =>
