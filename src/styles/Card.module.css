@@ -60,6 +60,7 @@
 }
 
 .songCard:hover .likeButton,
+.songCard:has(:focus-visible) .likeButton,
 .likeButton:focus-visible,
 .likeButtonActive {
   opacity: 1;
@@ -168,6 +169,7 @@
 }
 
 .songCard:hover .playButton,
+.songCard:has(:focus-visible) .playButton,
 .playButton:focus-visible,
 .playButtonVisible {
   opacity: 1;
@@ -236,6 +238,7 @@
     box-shadow 0.2s;
 }
 
+/* The same look with the mouse over the card and with the keyboard focus inside it */
 @media (hover: hover) {
   .songCard:hover {
       transform: translateY(-2px);
@@ -244,12 +247,19 @@
     }
 }
 
+.songCard:has(:focus-visible) {
+  transform: translateY(-2px);
+  background-color: color-mix(in oklch, var(--color-accent) 14%, var(--color-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--color-accent) 50%, transparent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .songCard {
       transition: background-color 0.2s, box-shadow 0.2s;
     }
 
-  .songCard:hover {
+  .songCard:hover,
+  .songCard:has(:focus-visible) {
       transform: none;
     }
 }

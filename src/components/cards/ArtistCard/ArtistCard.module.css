@@ -9,7 +9,8 @@
   text-align: center;
 }
 
-.artistCard:hover .artistCardTitle {
+.artistCard:hover .artistCardTitle,
+.artistCard:focus-visible .artistCardTitle {
   color: var(--color-accent);
 }
 
