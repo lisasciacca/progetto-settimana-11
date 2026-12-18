@@ -1,4 +1,4 @@
-import { LuMoon, LuSun } from 'react-icons/lu'
+import { LuEye, LuEyeOff, LuMoon, LuSun } from 'react-icons/lu'
 import { useExplicitFilter } from '../../../context/explicitFilterContext'
 import { useTheme } from '../../../context/themeContext'
 import styles from './MobileTopActions.module.css'
@@ -18,11 +18,11 @@ function MobileTopActions() {
         title={explicitButtonText}
         onClick={toggleExplicitHidden}
       >
-        {/* The same "E" as the badge on the cards, crossed out while explicit songs are hidden */}
-        <span
-          className={isExplicitHidden ? `${styles.explicitIcon} ${styles.explicitIconHidden}` : styles.explicitIcon}
-          aria-hidden="true"
-        />
+        {/* The eye shows the state (open: explicit songs visible, crossed: hidden); the small "E" says what it is about */}
+        {isExplicitHidden ? <LuEyeOff aria-hidden="true" /> : <LuEye aria-hidden="true" />}
+        <span className={styles.explicitLetter} aria-hidden="true">
+          E
+        </span>
       </button>
       <button
         type="button"
