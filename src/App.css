@@ -1083,12 +1083,24 @@
   scroll-snap-align: start;
 }
 
-.carousel-item-card .song-card {
+.song-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carousel-item-card .song-card,
+.song-grid .song-card {
   padding: 0.5rem;
 }
 
 .carousel-item-card .song-card-title,
-.carousel-item-card .song-card-artist {
+.carousel-item-card .song-card-artist,
+.song-grid .song-card-title,
+.song-grid .song-card-artist {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;

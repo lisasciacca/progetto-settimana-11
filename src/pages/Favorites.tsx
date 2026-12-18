@@ -1,4 +1,3 @@
-import { Col, Row } from 'react-bootstrap'
 import { LuPlay, LuTrash2 } from 'react-icons/lu'
 import { Link } from 'react-router-dom'
 import SongCard from '../components/SongCard'
@@ -52,16 +51,16 @@ function Favorites() {
             </button>
           </div>
 
-          <Row xs={2} md={3} xl={4} className="g-3">
+          <ul className="song-grid">
             {likedSongs.map((likedSong, likedSongIndex) => (
-              <Col key={likedSong.id}>
+              <li key={likedSong.id}>
                 <SongCard
                   song={likedSong}
                   onPlay={() => dispatch(playQueue({ songs: likedSongs, startIndex: likedSongIndex }))}
                 />
-              </Col>
+              </li>
             ))}
-          </Row>
+          </ul>
         </>
       )}
     </section>
