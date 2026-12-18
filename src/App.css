@@ -183,6 +183,29 @@
   color: var(--color-accent);
 }
 
+.like-button {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.song-card:hover .like-button,
+.like-button:focus-visible,
+.like-button-active {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .like-button {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .like-button {
+    transition: none;
+  }
+}
+
 .favorites-summary {
   display: flex;
   align-items: center;
