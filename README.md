@@ -49,12 +49,18 @@ L'interfaccia si ispira alle app di streaming musicale più diffuse: sidebar di 
 | Accento | `oklch(0.76 0.16 330)` | `oklch(0.60 0.18 330)` |
 | Testo | `oklch(0.95 0.012 295)` | `oklch(0.22 0.03 295)` |
 
+- **Layout mobile e tablet**: sotto i 1200px (smartphone e tablet) la navigazione passa in una barra fissa in basso con icone e scritte sotto; il player resta fisso sopra la barra, la ricerca si apre dall'icona e si chiude dopo l'invio, e tema e filtro espliciti diventano pulsanti con sola icona accanto al logo. Nel player, su tablet, titolo, artista e tempo stanno su una riga (il titolo scorre se è troppo lungo, artista e tempo sono allineati a destra); su smartphone il titolo sta sopra e artista e tempo sotto. Su smartphone le righe dei brani sono più spaziose e i pulsanti coda e cuore stanno in un menu con tre puntini; nei Preferiti titolo, conteggio e pulsanti sono centrati e "Riproduci tutti" diventa "Riproduci" (su tablet e PC i due pulsanti stanno a destra). Il responsive è stato testato su dispositivi reali, smartphone e tablet.
+- **Tema chiaro e scuro**: il pulsante sotto Preferiti cambia tema e la scelta resta anche dopo aver ricaricato la pagina.
+- **Effetto glass**: barra laterale, player, barra in alto e barra in basso (su mobile e tablet) e finestre di conferma sono semitrasparenti e sfocati, sopra uno sfondo con macchie di colore.
+- **Dettagli grafici**: logo animato e favicon, font Figtree, icone Lucide, barre animate sul brano in riproduzione, tasti play e cuore visibili al passaggio del mouse, effetto al passaggio del mouse su pulsanti principali e pulsanti del player, aree di clic più ampie su barra di avanzamento e volume, foto della hero con lieve sfocatura e grana, righe dei brani con effetto glass al passaggio del mouse, player come card flottante e barra laterale che resta fissa mentre si scorre.
+
 ---
 
 ## ✅ Funzionalità
 
 - **Home per generi**: sezioni di brani popolari (Metalcore, K-pop e Indie italiano), ordinate in base al `rank` di Deezer.
 - **Ricerca**: il form porta su `/search?q=`; la pagina legge il testo con `useSearchParams` e lo cerca con `searchSongs` (`createAsyncThunk`), annullando la ricerca precedente se ne parte una nuova.
+- **Filtri della ricerca**: chip Brani, Artisti e Album, come nelle app di streaming. Artisti e album sono ricavati dai brani trovati, senza doppioni.
 - **Preferiti**: il cuore su ogni brano lo salva in `likedSlice` (il brano intero, non solo l'id). La pagina Preferiti mostra conteggio, durata totale, "Riproduci tutti" e "Svuota".
 - **Persistenza**: preferiti, ascoltati di recente, album salvati e cronologia delle ricerche restano nel `localStorage`, anche dopo aver ricaricato la pagina.
 - **Player**: riproduzione dell'anteprima con un elemento `<audio>`, play/pausa, brano precedente e successivo, passaggio automatico al brano dopo, ripeti (il brano corrente si ripete in loop), barra di avanzamento cliccabile e volume.
@@ -69,7 +75,6 @@ L'interfaccia si ispira alle app di streaming musicale più diffuse: sidebar di 
 
 ## ✨ Extra e dettagli
 
-- **Filtri della ricerca**: chip Brani, Artisti e Album, come nelle app di streaming. Artisti e album sono ricavati dai brani trovati, senza doppioni.
 - **Ordinamento per popolarità e menu personalizzato**: oltre a rilevanza, titolo e durata, il menu "Ordina per" ha la voce Popolarità, ed è un menu personalizzato che si usa anche da tastiera.
 - **Ricerca senza accenti**: "jay-z" trova JAŸ-Z e "beyonce" trova Beyoncé.
 - **Barra laterale che si chiude**: si riduce alle sole icone e ricorda la scelta anche dopo aver ricaricato la pagina.
@@ -86,7 +91,6 @@ L'interfaccia si ispira alle app di streaming musicale più diffuse: sidebar di 
 - **Cronologia delle ricerche**: le ultime 8 ricerche compaiono sotto la barra di ricerca e restano anche dopo aver ricaricato la pagina.
 - **Nascondi espliciti**: voce nella barra laterale, sopra il tema, che toglie i brani con il badge "E" da home, ricerca, artista, album e preferiti. La scelta resta salvata. Le righe della home restano piene perché si scelgono i primi 12 brani dopo il filtro; lo stesso vale per i brani popolari dell'artista, che sono 50 richiesti e 10 mostrati. Su mobile e tablet il pulsante è un occhio con una piccola "E" (aperto: espliciti visibili, sbarrato: nascosti).
 - **Scorciatoie da tastiera e tasti multimediali**: Spazio o K per play/pausa, ←/→ per spostarsi di 5 secondi, Shift+←/→ o P/N per brano precedente e successivo, ↑/↓ per il volume, M per il muto, S per lo shuffle, R per il ripeti, Q per la coda. I tasti multimediali e le cuffie funzionano con la Media Session API, che mostra titolo e copertina anche nel sistema.
-- **Layout mobile e tablet**: sotto i 1200px (smartphone e tablet) la navigazione passa in una barra fissa in basso con icone e scritte sotto; il player resta fisso sopra la barra, la ricerca si apre dall'icona e si chiude dopo l'invio, e tema e filtro espliciti diventano pulsanti con sola icona accanto al logo. Nel player, su tablet, titolo, artista e tempo stanno su una riga (il titolo scorre se è troppo lungo, artista e tempo sono allineati a destra); su smartphone il titolo sta sopra e artista e tempo sotto. Su smartphone le righe dei brani sono più spaziose e i pulsanti coda e cuore stanno in un menu con tre puntini; nei Preferiti titolo, conteggio e pulsanti sono centrati e "Riproduci tutti" diventa "Riproduci" (su tablet e PC i due pulsanti stanno a destra). Il responsive è stato testato su dispositivi reali, smartphone e tablet.
 - **Messaggi di conferma**: un piccolo messaggio sopra il player, per 2 secondi, quando si aggiunge un brano alla coda o ai preferiti, si salva un album o si rimuove qualcosa (brano dalla coda, coda svuotata, preferiti e album salvati svuotati). Viene annunciato anche dagli screen reader.
 - **Titoli che scorrono**: quando un titolo è troppo lungo per il suo spazio scorre. Nelle card di brani, album e artisti scorre in loop mentre ci si passa sopra con il mouse o la card ha il focus; nel player, nelle righe dei brani e nella coda aspetta 3 secondi e scorre fino alla fine. Non scorre se nel sistema sono ridotte le animazioni. Gestito dal componente `ScrollingText`.
 - **Conferma prima di svuotare**: "Svuota" nei Preferiti (brani) e "Svuota album" (album salvati) aprono una finestra in stile glass che chiede se si è sicuri di voler cancellare tutto. Gestita dal componente `ConfirmDialog`.
@@ -97,10 +101,7 @@ L'interfaccia si ispira alle app di streaming musicale più diffuse: sidebar di 
 - **Muto**: pulsante nel player; l'icona cambia anche quando il volume arriva a zero.
 - **Navigazione con le frecce tra le card**: dalla tastiera ci si sposta da una card all'altra, e il focus ha lo stesso effetto del passaggio del mouse.
 - **Schermi molto larghi**: il contenuto si ferma a 100 rem (1600 px) e resta centrato.
-- **Tema chiaro e scuro**: il pulsante sotto Preferiti cambia tema e la scelta resta anche dopo aver ricaricato la pagina.
-- **Effetto glass**: barra laterale, player, barra in alto e barra in basso (su mobile e tablet) e finestre di conferma sono semitrasparenti e sfocati, sopra uno sfondo con macchie di colore.
 - **Anteprime rinnovate**: i link audio di Deezer scadono dopo circa 15 minuti, quindi il player ne chiede uno nuovo quando serve.
-- **Dettagli grafici**: logo animato e favicon, font Figtree, icone Lucide, barre animate sul brano in riproduzione, tasti play e cuore visibili al passaggio del mouse, effetto al passaggio del mouse su pulsanti principali e pulsanti del player, aree di clic più ampie su barra di avanzamento e volume, foto della hero con lieve sfocatura e grana, righe dei brani con effetto glass al passaggio del mouse, player come card flottante e barra laterale che resta fissa mentre si scorre.
 
 ### Punteggi Lighthouse
 
