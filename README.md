@@ -52,15 +52,15 @@ L'interfaccia si ispira alle app di streaming musicale più diffuse: sidebar di 
 
 ## ✅ Funzionalità
 
-- **Home per generi**: sezioni di brani popolari (Metalcore, K-pop e Indie italiano) in caroselli, ordinate in base al `rank` di Deezer.
+- **Home per generi**: sezioni di brani popolari (Metalcore, K-pop e Indie italiano), ordinate in base al `rank` di Deezer.
 - **Ricerca**: il form porta su `/search?q=`; la pagina legge il testo con `useSearchParams` e lo cerca con `searchSongs` (`createAsyncThunk`), annullando la ricerca precedente se ne parte una nuova.
 - **Preferiti**: il cuore su ogni brano lo salva in `likedSlice` (il brano intero, non solo l'id). La pagina Preferiti mostra conteggio, durata totale, "Riproduci tutti" e "Svuota".
 - **Persistenza**: preferiti, ascoltati di recente, album salvati e cronologia delle ricerche restano nel `localStorage`, anche dopo aver ricaricato la pagina.
-- **Player**: riproduzione dell'anteprima con un elemento `<audio>`, play/pausa, brano precedente e successivo, passaggio automatico al brano dopo, ripeti, shuffle, barra di avanzamento cliccabile e volume.
+- **Player**: riproduzione dell'anteprima con un elemento `<audio>`, play/pausa, brano precedente e successivo, passaggio automatico al brano dopo, ripeti (il brano corrente si ripete in loop), barra di avanzamento cliccabile e volume.
 - **Coda di riproduzione**: i brani da suonare, con il brano in corso evidenziato.
-- **Ascoltati di recente**: gli ultimi brani riprodotti, in `recentSlice`.
-- **Pagina Artista e pagina Album**: dati caricati con RTK Query, con brani, album e informazioni dell'artista.
-- **Ordinamento dei risultati**: per rilevanza, popolarità, titolo o durata.
+- **Ascoltati di recente e I tuoi preferiti nella home**: gli ultimi brani riprodotti (in `recentSlice`) e i brani con il cuore, in due sezioni che compaiono solo quando hanno dei brani.
+- **Pagina Artista**: si apre dal nome dell'artista in ogni card. Ha una foto grande che sfuma verso il contenuto, il numero di fan e di album, i brani popolari e un carosello con i suoi album. I dati arrivano da RTK Query.
+- **Ordinamento dei risultati**: per rilevanza, titolo o durata.
 - **Pagina 404**: per gli indirizzi che non esistono.
 - **Layout responsive**: sidebar su schermi larghi, barra di navigazione in basso sotto i 1200px.
 
@@ -69,39 +69,40 @@ L'interfaccia si ispira alle app di streaming musicale più diffuse: sidebar di 
 ## ✨ Extra e dettagli
 
 - **Filtri della ricerca**: chip Brani, Artisti e Album, come nelle app di streaming. Artisti e album sono ricavati dai brani trovati, senza doppioni.
-- **Ordinamento**: menu "Ordina per" con Rilevanza, Popolarità, Titolo e Durata, disponibile per i brani. Il menu è personalizzato e si usa anche da tastiera.
-- **Pagina Artista**: si apre dal nome dell'artista in ogni card. Ha una foto grande che sfuma verso il contenuto, il numero di fan e di album, i brani popolari e un carosello con i suoi album. I dati arrivano da RTK Query.
+- **Ordinamento per popolarità e menu personalizzato**: oltre a rilevanza, titolo e durata, il menu "Ordina per" ha la voce Popolarità, ed è un menu personalizzato che si usa anche da tastiera.
 - **Ricerca senza accenti**: "jay-z" trova JAŸ-Z e "beyonce" trova Beyoncé.
 - **Barra laterale che si chiude**: si riduce alle sole icone e ricorda la scelta anche dopo aver ricaricato la pagina.
 - **Badge "E"** per i brani con testo esplicito, nelle card, nelle righe dell'album e nel player.
 - **Pagina Album**: copertina, anno, durata totale e "Riproduci album", con l'elenco dei brani a righe.
 - **Shuffle**: ordine casuale senza ripetere brani finché non sono stati suonati tutti; "Indietro" torna al brano suonato prima.
-- **Ripeti brano**: il brano corrente si ripete in loop.
-- **Coda di riproduzione**: pannello nel player con il brano in corso e i prossimi, che si possono far partire con un clic. Si apre anche dalla voce "Coda" della barra laterale, che mostra quanti brani restano; il tasto "+" sulle card e nelle righe dei brani di album e artista aggiunge un brano e "Svuota coda" toglie i prossimi. Una ✕ accanto a ogni brano dei "Prossimi" ne toglie uno solo; il brano in riproduzione non si può togliere.
-- **Hero nella home**: in cima alla home un banner con cinque artisti consigliati da MusicHaze, con i pulsanti "Riproduci" e "Vai all'artista". Passa all'artista successivo ogni 7 secondi; si ferma quando il mouse o il focus sono sul banner, ha frecce, puntini e un pulsante di pausa, e non scorre da solo se nel sistema sono ridotte le animazioni.
+- **Pannello della coda**: pannello nel player con il brano in corso e i prossimi, che si possono far partire con un clic. Si apre anche dalla voce "Coda" della barra laterale, che mostra quanti brani restano; il tasto "+" sulle card e nelle righe dei brani di album e artista aggiunge un brano e "Svuota coda" toglie i prossimi. Una ✕ accanto a ogni brano dei "Prossimi" ne toglie uno solo; il brano in riproduzione non si può togliere. Su mobile e tablet il tasto della coda non è nel player ma nella barra in basso.
+- **Hero nella home**: in cima alla home un banner con cinque artisti consigliati da MusicHaze, con i pulsanti "Riproduci" e "Vai all'artista". Passa all'artista successivo ogni 7 secondi; si ferma quando il mouse o il focus sono sul banner, ha frecce, puntini e un pulsante di pausa, e non scorre da solo se nel sistema sono ridotte le animazioni. Su smartphone si scorre con uno swipe, l'etichetta "Consigliato da MusicHaze" sta in alto al centro e tutto il contenuto è centrato; su tablet l'etichetta sta in alto a sinistra.
 - **Album popolari**: un carosello sotto J-pop con gli album dei brani già mostrati nelle sezioni della home.
 - **Album salvati**: si salvano dalla card o dalla pagina dell'album e compaiono nei Preferiti. Le card degli album hanno la copertina "a pila" e l'etichetta "Album", per distinguerle dai brani.
 - **Navigazione dai brani**: il titolo di un brano apre il suo album, mentre un clic sulla card, fuori dai pulsanti, fa partire o mette in pausa il brano.
 - **Immagine di ripiego**: quando manca una copertina o la foto di un artista compare un segnaposto con il colore dell'accento.
-- **Carosello nella home**: sezioni con i brani più popolari (in base al `rank` di Deezer), card piccole e frecce per scorrere. Il carosello è infinito: dopo l'ultima card ricomincia dalla prima.
-- **Recenti e preferiti nella home**: le sezioni "Ascoltati di recente" e "I tuoi preferiti" sono caroselli e compaiono solo quando hanno dei brani.
+- **Carosello nella home**: sezioni con i brani più popolari (in base al `rank` di Deezer), card piccole e frecce per scorrere. Il carosello è infinito: dopo l'ultima card ricomincia dalla prima, anche con il dito (il primo swipe indietro dall'inizio funziona subito). Anche "Ascoltati di recente" e "I tuoi preferiti" sono caroselli: le card restano a sinistra mentre la lista si riempie e ogni card nuova entra con una leggera animazione.
 - **Cronologia delle ricerche**: le ultime 8 ricerche compaiono sotto la barra di ricerca e restano anche dopo aver ricaricato la pagina.
-- **Nascondi espliciti**: voce nella barra laterale, sopra il tema, che toglie i brani con il badge "E" da home, ricerca, artista, album e preferiti. La scelta resta salvata. Le righe della home restano piene perché si scelgono i primi 12 brani dopo il filtro.
+- **Nascondi espliciti**: voce nella barra laterale, sopra il tema, che toglie i brani con il badge "E" da home, ricerca, artista, album e preferiti. La scelta resta salvata. Le righe della home restano piene perché si scelgono i primi 12 brani dopo il filtro; lo stesso vale per i brani popolari dell'artista, che sono 50 richiesti e 10 mostrati. Su mobile e tablet il pulsante è un occhio con una piccola "E" (aperto: espliciti visibili, sbarrato: nascosti).
 - **Scorciatoie da tastiera e tasti multimediali**: Spazio o K per play/pausa, ←/→ per spostarsi di 5 secondi, Shift+←/→ o P/N per brano precedente e successivo, ↑/↓ per il volume, M per il muto, S per lo shuffle, R per il ripeti, Q per la coda. I tasti multimediali e le cuffie funzionano con la Media Session API, che mostra titolo e copertina anche nel sistema.
-- **Layout mobile e tablet**: sotto i 1200px (smartphone e tablet) la navigazione passa in una barra fissa in basso con icone e scritte sotto; il player resta fisso sopra la barra, la ricerca si apre dall'icona e si chiude dopo l'invio, e tema e filtro espliciti diventano pulsanti con sola icona accanto al logo.
-- **Messaggi di conferma**: un piccolo messaggio sopra il player, per 2 secondi, quando si aggiunge un brano alla coda o ai preferiti, si salva un album o si rimuove qualcosa (brano dalla coda, coda svuotata, preferiti svuotati). Viene annunciato anche dagli screen reader.
+- **Layout mobile e tablet**: sotto i 1200px (smartphone e tablet) la navigazione passa in una barra fissa in basso con icone e scritte sotto; il player resta fisso sopra la barra, la ricerca si apre dall'icona e si chiude dopo l'invio, e tema e filtro espliciti diventano pulsanti con sola icona accanto al logo. Nel player titolo, artista e tempo stanno su una riga: il titolo scorre se è troppo lungo, artista e tempo sono allineati a destra.
+- **Messaggi di conferma**: un piccolo messaggio sopra il player, per 2 secondi, quando si aggiunge un brano alla coda o ai preferiti, si salva un album o si rimuove qualcosa (brano dalla coda, coda svuotata, preferiti e album salvati svuotati). Viene annunciato anche dagli screen reader.
+- **Titoli che scorrono**: quando un titolo è troppo lungo per il suo spazio scorre. Nelle card di brani, album e artisti scorre in loop mentre ci si passa sopra con il mouse o la card ha il focus; nel player, nelle righe dei brani e nella coda aspetta 3 secondi e scorre fino alla fine. Non scorre se nel sistema sono ridotte le animazioni. Gestito dal componente `ScrollingText`.
+- **Conferma prima di svuotare**: "Svuota" nei Preferiti (brani) e "Svuota album" (album salvati) aprono una finestra in stile glass che chiede se si è sicuri di voler cancellare tutto. Gestita dal componente `ConfirmDialog`.
+- **Logo cliccabile**: il logo di MusicHaze, nella barra laterale e nell'header mobile, porta alla home.
+- **Caricamento**: lo spinner è rosa, come l'accento, e sta al centro (componente `LoadingSpinner`).
 - **Muto**: pulsante nel player; l'icona cambia anche quando il volume arriva a zero.
 - **Navigazione con le frecce tra le card**: dalla tastiera ci si sposta da una card all'altra, e il focus ha lo stesso effetto del passaggio del mouse.
 - **Schermi molto larghi**: il contenuto si ferma a 100 rem (1600 px) e resta centrato.
 - **Tema chiaro e scuro**: il pulsante sotto Preferiti cambia tema e la scelta resta anche dopo aver ricaricato la pagina.
-- **Effetto glass**: barra laterale e player sono semitrasparenti e sfocati, sopra uno sfondo con macchie di colore.
+- **Effetto glass**: barra laterale, player, barra in alto e barra in basso (su mobile e tablet) e finestre di conferma sono semitrasparenti e sfocati, sopra uno sfondo con macchie di colore.
 - **Anteprime rinnovate**: i link audio di Deezer scadono dopo circa 15 minuti, quindi il player ne chiede uno nuovo quando serve.
 - **Dettagli grafici**: logo animato e favicon, font Figtree, icone Lucide, barre animate sul brano in riproduzione, tasti play e cuore visibili al passaggio del mouse, effetto al passaggio del mouse su pulsanti principali e pulsanti del player, aree di clic più ampie su barra di avanzamento e volume, foto della hero con lieve sfocatura e grana, righe dei brani con effetto glass al passaggio del mouse, player come card flottante e barra laterale che resta fissa mentre si scorre.
 
 ### Limiti noti
 
 - L'API di Deezer restituisce al massimo 25 risultati per ricerca e non permette di cercare solo gli artisti. Con un nome molto corto, come "xcx", un artista può quindi non comparire tra i risultati.
-- Anche le sezioni "popolari" della home scelgono tra quei 25 risultati.
+- Anche le sezioni "popolari" della home scelgono tra quei 25 risultati; i brani popolari di un artista si scelgono tra i 50 richiesti, quindi con il filtro attivo un artista con pochi brani non espliciti ne mostra meno di 10.
 - Con il filtro sui contenuti espliciti attivo, la sezione di un genere con più di 13 brani espliciti su 25 mostra meno di 12 brani.
 - Il server non accetta lettere accentate nella ricerca, per questo accenti e dieresi vengono tolti prima di inviarla.
 
@@ -197,6 +198,7 @@ L'applicazione è una **single page application**: `Layout` contiene la sidebar,
 9. **Contesti (`context/`)**: `ThemeProvider` cambia l'attributo `data-bs-theme` e ricorda il tema; `ExplicitFilterProvider` offre `getVisibleSongs`, che toglie i brani espliciti quando il filtro è attivo.
 10. **Hook (`hooks/`)**: `usePlayerShortcuts` (tastiera), `useMediaSession` (tasti multimediali), `useCardArrowNavigation` (frecce tra le card), `useAddSongToQueue` e `useToggleLikedSong` (coda e preferiti con il messaggio di conferma), `useDocumentTitle` (titolo della pagina).
 11. **Utilità (`utils/`)**: ordinamento dei brani, raggruppamento dei risultati, formato della durata e lettura/salvataggio delle preferenze (tema, sidebar, filtro espliciti).
+12. **Componenti comuni (`components/common/`)**: `Carousel` (infinito, anche al tocco), `ScrollingText` (titoli che scorrono), `ConfirmDialog` (conferma prima di svuotare), `Toast` (messaggi) e `LoadingSpinner` (caricamento).
 
 ---
 
