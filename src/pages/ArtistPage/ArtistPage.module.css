@@ -53,3 +53,53 @@
 .artistBannerPicture {
   --cover-placeholder-icon-size: 6rem;
 }
+
+/* Phones: lower photo, name and details on the left, round play button on the right */
+@media (max-width: 575.98px) {
+  .artistBanner {
+      --artist-banner-overlap: 5rem;
+      height: 17rem;
+    }
+
+  .artistBannerText {
+      right: 1rem;
+      left: 1rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: 0.75rem;
+    }
+
+  .artistBannerHeading {
+      display: contents;
+    }
+
+  .artistBannerTitle {
+      font-size: 1.75rem;
+    }
+
+  .artistBannerHeading button {
+      grid-row: 1 / span 2;
+      grid-column: 2;
+      width: 3rem;
+      height: 3rem;
+      padding: 0;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 1.25rem;
+    }
+
+  /* Still read by screen readers, just not shown */
+  .artistPlayLabel {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+  .artistContent {
+      padding: 0 1rem;
+    }
+}

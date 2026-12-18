@@ -53,7 +53,7 @@ function ArtistPage() {
                 onClick={() => dispatch(playQueue({ songs: topSongs, startIndex: 0 }))}
               >
                 <LuPlay aria-hidden="true" fill="currentColor" />
-                Riproduci
+                <span className={styles.artistPlayLabel}>Riproduci</span>
               </button>
             )}
           </div>
