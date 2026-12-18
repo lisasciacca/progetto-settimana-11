@@ -23,8 +23,8 @@ L'interfaccia si ispira alle app di streaming musicale più diffuse: sidebar di 
 ## ✨ Extra e dettagli
 
 - **Filtri della ricerca**: chip Brani, Artisti e Album, come nelle app di streaming. Artisti e album sono ricavati dai brani trovati, senza doppioni.
-- **Ordinamento**: menu "Ordina per" con Rilevanza, Titolo e Durata, disponibile per i brani.
-- **Pagina Artista**: si apre dal nome dell'artista in ogni card e carica i suoi brani con RTK Query.
+- **Ordinamento**: menu "Ordina per" con Rilevanza, Popolarità, Titolo e Durata, disponibile per i brani. Il menu è personalizzato e si usa anche da tastiera.
+- **Pagina Artista**: si apre dal nome dell'artista in ogni card. Ha una foto grande che sfuma verso il contenuto, il numero di fan e di album, i brani popolari e un carosello con i suoi album. I dati arrivano da RTK Query.
 - **Ricerca senza accenti**: "jay-z" trova JAŸ-Z e "beyonce" trova Beyoncé.
 - **Barra laterale che si chiude**: si riduce alle sole icone e ricorda la scelta anche dopo aver ricaricato la pagina.
 - **Badge "E"** per i brani con testo esplicito, nelle card, nelle righe dell'album e nel player.
@@ -32,12 +32,17 @@ L'interfaccia si ispira alle app di streaming musicale più diffuse: sidebar di 
 - **Shuffle**: ordine casuale senza ripetere brani finché non sono stati suonati tutti; "Indietro" torna al brano suonato prima.
 - **Ripeti brano**: il brano corrente si ripete in loop.
 - **Coda di riproduzione**: pannello nel player con il brano in corso e i prossimi, che si possono far partire con un clic. Si apre anche dalla voce "Coda" della barra laterale, che mostra quanti brani restano; il tasto "+" sulle card aggiunge un brano e "Svuota coda" toglie i prossimi.
+- **Hero nella home**: in cima alla home un banner con cinque artisti consigliati da MusicHaze, con i pulsanti "Riproduci" e "Vai all'artista". Passa all'artista successivo ogni 7 secondi; si ferma quando il mouse o il focus sono sul banner, ha frecce, puntini e un pulsante di pausa, e non scorre da solo se nel sistema sono ridotte le animazioni.
+- **Album popolari**: un carosello sotto J-pop con gli album dei brani già mostrati nelle sezioni della home.
+- **Album salvati**: si salvano dalla card o dalla pagina dell'album e compaiono nei Preferiti. Le card degli album hanno la copertina "a pila" e l'etichetta "Album", per distinguerle dai brani.
+- **Navigazione dai brani**: il titolo di un brano apre il suo album, mentre un clic sulla card, fuori dai pulsanti, fa partire o mette in pausa il brano.
+- **Immagine di ripiego**: quando manca una copertina o la foto di un artista compare un segnaposto con il colore dell'accento.
 - **Carosello nella home**: sezioni con i brani più popolari (in base al `rank` di Deezer), card piccole e frecce per scorrere. Il carosello è infinito: dopo l'ultima card ricomincia dalla prima.
 - **Recenti e preferiti nella home**: le sezioni "Ascoltati di recente" e "I tuoi preferiti" sono caroselli e compaiono solo quando hanno dei brani.
 - **Tema chiaro e scuro**: il pulsante sotto Preferiti cambia tema e la scelta resta anche dopo aver ricaricato la pagina.
 - **Effetto glass**: barra laterale e player sono semitrasparenti e sfocati, sopra uno sfondo con macchie di colore.
 - **Anteprime rinnovate**: i link audio di Deezer scadono dopo circa 15 minuti, quindi il player ne chiede uno nuovo quando serve.
-- **Dettagli grafici**: logo animato e favicon, font Figtree, icone Lucide, barre animate sul brano in riproduzione, tasti play e cuore visibili al passaggio del mouse, player come card flottante e barra laterale che resta fissa mentre si scorre.
+- **Dettagli grafici**: logo animato e favicon, font Figtree, icone Lucide, barre animate sul brano in riproduzione, tasti play e cuore visibili al passaggio del mouse, righe dei brani con effetto glass al passaggio del mouse, player come card flottante e barra laterale che resta fissa mentre si scorre.
 
 ### Limiti noti
 
