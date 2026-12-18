@@ -183,7 +183,11 @@ function Player() {
           alt={`Copertina dell'album ${currentSong.album.title}`}
         />
         <div className="player-song-text">
-          <p className="player-song-title">{currentSong.title}</p>
+          <p className="player-song-title">
+            <Link to={`/album/${currentSong.album.id}`} className="song-card-artist-link">
+              {currentSong.title}
+            </Link>
+          </p>
           <p className="player-song-artist">
             {currentSong.explicit_lyrics && <ExplicitBadge />}
             <Link to={`/artista/${encodeURIComponent(currentSong.artist.name)}`} className="song-card-artist-link">

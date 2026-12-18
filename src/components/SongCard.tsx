@@ -84,7 +84,11 @@ function SongCard({ song, onPlay }: SongCardProps) {
           <LuHeart aria-hidden="true" fill={isLiked ? 'currentColor' : 'none'} />
         </button>
       </div>
-      <h3 className="song-card-title">{song.title}</h3>
+      <h3 className="song-card-title">
+        <Link to={`/album/${song.album.id}`} className="song-card-artist-link">
+          {song.title}
+        </Link>
+      </h3>
       <p className="song-card-artist">
         {song.explicit_lyrics && <ExplicitBadge />}
         <Link to={`/artista/${encodeURIComponent(song.artist.name)}`} className="song-card-artist-link">
