@@ -1188,6 +1188,8 @@
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   scrollbar-width: none;
+  /* Hides the thin sliver of the next card that the right edge would otherwise cut */
+  mask-image: linear-gradient(to right, black calc(100% - 8px), transparent);
 }
 
 .carousel-track::-webkit-scrollbar {
@@ -1585,4 +1587,184 @@
 
 .song-card-playable {
   cursor: pointer;
+}
+
+.hero {
+  position: relative;
+  height: 22rem;
+  margin-bottom: 2.5rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background-color: var(--color-surface);
+}
+
+.hero-slides {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+.hero-slide-active {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide {
+    transition: none;
+  }
+}
+
+.hero-slide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    color-mix(in oklch, var(--color-background) 85%, transparent),
+    transparent 65%
+  );
+}
+
+.hero-picture {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  filter: brightness(0.6);
+}
+
+.hero-picture.cover-placeholder svg {
+  width: 6rem;
+  height: 6rem;
+}
+
+.hero-content {
+  position: absolute;
+  bottom: 3.5rem;
+  left: 4.5rem;
+  z-index: 1;
+  max-width: min(32rem, 70%);
+}
+
+.hero-label {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.hero-title {
+  margin: 0.25rem 0 1rem;
+  font-size: 2.75rem;
+  font-weight: 700;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.hero-actions a {
+  text-decoration: none;
+}
+
+.hero-arrow,
+.hero-pause {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background-color: color-mix(in oklch, var(--color-background) 65%, transparent);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.hero-arrow:hover,
+.hero-pause:hover {
+  color: var(--color-accent);
+}
+
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.4rem;
+  transform: translateY(-50%);
+}
+
+.hero-arrow-previous {
+  left: 0.75rem;
+}
+
+.hero-arrow-next {
+  right: 0.75rem;
+}
+
+.hero-controls {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  transform: translateX(-50%);
+}
+
+.hero-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.hero-dot-mark {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background-color: color-mix(in oklch, var(--color-text) 45%, transparent);
+  transition: width 0.2s;
+}
+
+.hero-dot-active .hero-dot-mark {
+  width: 1.25rem;
+  background-color: var(--color-accent);
+}
+
+.hero-pause {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-left: 0.5rem;
+  font-size: 0.7rem;
+}
+
+@media (max-width: 575.98px) {
+  .hero {
+    height: 20rem;
+  }
+
+  .hero-content {
+    left: 3.75rem;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+  }
 }

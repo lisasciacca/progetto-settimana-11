@@ -77,4 +77,10 @@ export const deezerApi = createApi({
   }),
 })
 
-export const { useGetArtistQuery, useGetArtistTopSongsQuery, useGetArtistAlbumsQuery, useGetAlbumQuery } = deezerApi
+export const {
+  useGetArtistQuery,
+  useGetArtistTopSongsQuery,
+  useLazyGetArtistTopSongsQuery,
+  useGetArtistAlbumsQuery,
+  useGetAlbumQuery,
+} = deezerApi

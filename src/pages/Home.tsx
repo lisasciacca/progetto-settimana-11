@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import HeroBanner from '../components/HeroBanner'
 import LikedSongs from '../components/LikedSongs'
 import PopularAlbums from '../components/PopularAlbums'
 import RecentSongs from '../components/RecentSongs'
@@ -20,6 +21,7 @@ function Home() {
 
   return (
     <div>
+      <HeroBanner />
       <RecentSongs />
       {homeGenres.map((genre) => (
         <SongSection key={genre.genreId} title={genre.title} genreState={songsByGenre[genre.genreId]} />
