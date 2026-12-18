@@ -56,8 +56,9 @@ function Player() {
 
     if (isPlaying) {
       audioElement.play().catch((playError: DOMException) => {
-        // An expired preview link is handled by handleAudioError, which gets a new link and plays again
-        if (playError.name !== 'NotSupportedError') {
+        // An expired preview link is handled by handleAudioError, which gets a new link and plays again.
+        // The new link also interrupts this attempt (AbortError), which must not pause the player
+        if (playError.name !== 'NotSupportedError' && playError.name !== 'AbortError') {
           dispatch(pausePlayback())
         }
       })
