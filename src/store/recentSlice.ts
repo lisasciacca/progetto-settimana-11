@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { Song } from '../types/music'
-import { playQueue } from './playerSlice'
+import { playQueue, updateSongPreview } from './playerSlice'
 
 const maxRecentSongs = 10
 
@@ -24,6 +24,13 @@ const recentSlice = createSlice({
       )
 
       state.recentSongs = [playedSong, ...otherRecentSongs].slice(0, maxRecentSongs)
+    })
+    builder.addCase(updateSongPreview, (state, action) => {
+      state.recentSongs.forEach((recentSong) => {
+        if (recentSong.id === action.payload.songId) {
+          recentSong.preview = action.payload.preview
+        }
+      })
     })
   },
 })

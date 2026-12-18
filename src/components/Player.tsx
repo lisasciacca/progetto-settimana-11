@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react'
 import { Form } from 'react-bootstrap'
 import { LuPause, LuPlay, LuRepeat1, LuShuffle, LuSkipBack, LuSkipForward, LuVolume2 } from 'react-icons/lu'
 import ExplicitBadge from './ExplicitBadge'
+import { fetchFreshPreviewUrl } from '../api/deezerApi'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import {
   pausePlayback,
@@ -13,6 +14,7 @@ import {
   togglePlayback,
   toggleRepeat,
   toggleShuffle,
+  updateSongPreview,
 } from '../store/playerSlice'
 import { formatTrackTime } from '../utils/formatDuration'
 
@@ -21,6 +23,7 @@ const secondsBeforeRestartingSong = 3
 function Player() {
   const dispatch = useAppDispatch()
   const audioRef = useRef<HTMLAudioElement>(null)
+  const refreshedPreviewSongIdRef = useRef<number | null>(null)
   const currentSong = useAppSelector(selectCurrentSong)
   const { currentSongIndex, isPlaying, isRepeatEnabled, isShuffleEnabled, volume } = useAppSelector(
     (state) => state.player,
@@ -28,6 +31,7 @@ function Player() {
   const [currentTime, setCurrentTime] = useState(0)
   const [songDuration, setSongDuration] = useState(0)
   const currentSongId = currentSong?.id
+  const currentSongPreview = currentSong?.preview
 
   useEffect(() => {
     const audioElement = audioRef.current
@@ -36,11 +40,16 @@ function Player() {
     }
 
     if (isPlaying) {
-      audioElement.play().catch(() => dispatch(pausePlayback()))
+      audioElement.play().catch((playError: DOMException) => {
+        // An expired preview link is handled by handleAudioError, which gets a new link and plays again
+        if (playError.name !== 'NotSupportedError') {
+          dispatch(pausePlayback())
+        }
+      })
     } else {
       audioElement.pause()
     }
-  }, [currentSongId, isPlaying, dispatch])
+  }, [currentSongId, currentSongPreview, isPlaying, dispatch])
 
   useEffect(() => {
     if (audioRef.current !== null) {
@@ -84,6 +93,19 @@ function Player() {
     dispatch(playNextSong())
   }
 
+  const handleAudioError = () => {
+    // Second failure for the same song after a new link: stop instead of trying again
+    if (refreshedPreviewSongIdRef.current === currentSong.id) {
+      dispatch(pausePlayback())
+      return
+    }
+
+    refreshedPreviewSongIdRef.current = currentSong.id
+    fetchFreshPreviewUrl(currentSong.id)
+      .then((freshPreview) => dispatch(updateSongPreview({ songId: currentSong.id, preview: freshPreview })))
+      .catch(() => dispatch(pausePlayback()))
+  }
+
   const handlePreviousClick = () => {
     const audioElement = audioRef.current
     if (audioElement !== null && (currentSongIndex === 0 || audioElement.currentTime > secondsBeforeRestartingSong)) {
@@ -109,6 +131,10 @@ function Player() {
         onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}
         onLoadedMetadata={(event) => setSongDuration(event.currentTarget.duration)}
         onEnded={handleSongEnded}
+        onError={handleAudioError}
+        onCanPlay={() => {
+          refreshedPreviewSongIdRef.current = null
+        }}
       />
 
       <div className="player-song">

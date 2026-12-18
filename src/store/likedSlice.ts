@@ -2,6 +2,7 @@ import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
 import type { Song } from '../types/music'
 import type { RootState } from './index'
+import { updateSongPreview } from './playerSlice'
 
 interface LikedState {
   likedSongs: Song[]
@@ -29,6 +30,15 @@ const likedSlice = createSlice({
     clearLikedSongs: (state) => {
       state.likedSongs = []
     },
+  },
+  extraReducers: (builder) => {
+    builder.addCase(updateSongPreview, (state, action) => {
+      state.likedSongs.forEach((likedSong) => {
+        if (likedSong.id === action.payload.songId) {
+          likedSong.preview = action.payload.preview
+        }
+      })
+    })
   },
 })
 

@@ -100,6 +100,13 @@ const playerSlice = createSlice({
       // A new random round starts from the song that is playing now
       state.playedSongIndexes = state.currentSongIndex === null ? [] : [state.currentSongIndex]
     },
+    updateSongPreview: (state, action: PayloadAction<{ songId: number; preview: string }>) => {
+      state.queue.forEach((queuedSong, queuedSongIndex) => {
+        if (queuedSong.id === action.payload.songId) {
+          state.queue[queuedSongIndex] = { ...queuedSong, preview: action.payload.preview }
+        }
+      })
+    },
     setVolume: (state, action: PayloadAction<number>) => {
       state.volume = action.payload
     },
@@ -114,6 +121,7 @@ export const {
   playNextSong,
   toggleRepeat,
   toggleShuffle,
+  updateSongPreview,
   setVolume,
 } = playerSlice.actions
 
