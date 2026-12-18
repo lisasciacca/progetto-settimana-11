@@ -1052,7 +1052,20 @@
 
 .song-row:hover,
 .song-row:focus-within {
-  background-color: var(--color-surface);
+  background-color: color-mix(in oklch, var(--color-accent) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--color-accent) 35%, transparent);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .song-row:hover,
+  .song-row:focus-within {
+    backdrop-filter: blur(12px) saturate(140%);
+  }
+}
+
+.song-row:hover .song-row-play,
+.song-row:focus-within .song-row-play {
+  color: var(--color-accent);
 }
 
 .song-row-index {
@@ -1549,18 +1562,6 @@
 
 .artist-albums {
   margin-top: 2rem;
-}
-
-.artist-content .song-row:hover,
-.artist-content .song-row:focus-within {
-  background-color: var(--color-glass);
-}
-
-@supports (backdrop-filter: blur(1px)) {
-  .artist-content .song-row:hover,
-  .artist-content .song-row:focus-within {
-    backdrop-filter: blur(12px) saturate(140%);
-  }
 }
 
 .cover-placeholder {
