@@ -1,0 +1,83 @@
+# 🎵 Progetto Settimana 11
+
+Applicazione web per la ricerca e l'ascolto di brani musicali, sviluppata con React e Redux. I dati arrivano dall'API di Deezer.
+
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?logo=bootstrap&logoColor=white)
+![React Router](https://img.shields.io/badge/React_Router-CA4245?logo=reactrouter&logoColor=white)
+![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-764ABC?logo=redux&logoColor=white)
+
+## 🎨 Aspetto grafico e layout
+
+L'interfaccia si ispira alle app di streaming musicale più diffuse: sidebar di navigazione, griglia di brani e player di riproduzione. Il tema scuro è quello predefinito, con un accento rosa; è disponibile anche il tema chiaro. Sotto i 936px la sidebar lascia il posto a una barra con navigazione e ricerca.
+
+| Ruolo | Tema scuro | Tema chiaro |
+|-------|------------|-------------|
+| Sfondo | `oklch(0.17 0.03 295)` | `oklch(0.97 0.01 295)` |
+| Superficie | `oklch(0.24 0.05 295)` | `oklch(0.93 0.025 295)` |
+| Accento | `oklch(0.76 0.16 330)` | `oklch(0.60 0.18 330)` |
+| Testo | `oklch(0.95 0.012 295)` | `oklch(0.22 0.03 295)` |
+
+## 🗓️ Organizzazione del lavoro
+
+Il progetto è sviluppato in fasi, dalle funzionalità essenziali a quelle avanzate, chiudendo con le funzionalità aggiuntive. Ogni fase corrisponde a un gruppo di feature con il relativo commit.
+
+### Fasi
+
+| Fase | Obiettivo | Cosa si realizza |
+|------|-----------|------------------|
+| 0️⃣ Setup | Base del progetto | Vite + React + TypeScript, Bootstrap, React Router, Redux Toolkit; struttura cartelle; tipi dei dati (brano, artista) |
+| 1️⃣ Funzionalità essenziali | Navigazione, ricerca e preferiti | Rotte con `Layout` e `<Outlet />`; Home con le sezioni di brani; form di ricerca che porta su `/search?q=`; `SearchResults` con `useSearchParams` e `searchSongs` (`createAsyncThunk`, con annullamento della ricerca precedente); `likedSlice` che salva il brano intero; pagina Preferiti con conteggio, durata totale, "Riproduci tutti" e "Svuota" |
+| 2️⃣ Persistenza e rifiniture | Dati che restano e interfaccia curata | `loadState` in `preloadedState` e `saveState` in `store.subscribe`; badge con il numero di preferiti; ordinamento dei risultati (rilevanza, titolo, durata); pagina 404; layout responsive (sotto i 936px la sidebar lascia il posto alla barra mobile) |
+| 3️⃣ Player e artista | Riproduzione e pagina artista | Player con `useRef` sull'elemento `<audio>`: coda, Precedente/Successivo, passaggio automatico al brano dopo, ripeti, play/pausa, barra di avanzamento cliccabile, volume; "Ascoltati di recente" con `extraReducers`; pagina Artista `/artista/:nome` con RTK Query |
+| 4️⃣ Funzionalità aggiuntive | Funzioni in più | Riproduzione casuale (shuffle); pagina Album; tema chiaro/scuro con Context; progetto interamente in TypeScript |
+| 5️⃣ Rifinitura | Qualità e pubblicazione | Controllo di accessibilità e UX, verifica dei flussi principali, pulizia del codice, README finale, pubblicazione |
+
+### Diagramma di Gantt
+
+Le durate sono indicative; l'asse mostra il tempo trascorso dall'inizio del lavoro.
+
+```mermaid
+gantt
+    title Piano di lavoro
+    dateFormat HH:mm
+    axisFormat %H:%M
+
+    section Setup
+    Setup progetto e tipi           :s0, 00:00, 30m
+
+    section Funzionalità essenziali
+    Rotte, Layout e Home            :b1, after s0, 45m
+    Ricerca e SearchResults         :b2, after b1, 45m
+    Preferiti (likedSlice e pagina) :b3, after b2, 45m
+
+    section Persistenza e rifiniture
+    Persistenza localStorage        :i1, after b3, 30m
+    Badge e ordinamento             :i2, after i1, 30m
+    Pagina 404 e responsive         :i3, after i2, 30m
+
+    section Player e artista
+    Player e coda                   :a1, after i3, 60m
+    Ascoltati di recente            :a2, after a1, 30m
+    Pagina Artista (RTK Query)      :a3, after a2, 45m
+
+    section Funzionalità aggiuntive
+    Shuffle e pagina Album          :e1, after a3, 45m
+    Tema chiaro/scuro               :e2, after e1, 30m
+
+    section Rifinitura
+    Controlli finali e README       :r1, after e2, 30m
+```
+
+## 🚀 Avvio del progetto
+
+```bash
+npm install
+npm run dev
+```
+
+## 👩‍💻 Realizzato da
+
+[Lisa Irene Sciacca](https://github.com/lisasciacca)
