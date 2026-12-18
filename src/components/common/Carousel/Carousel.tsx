@@ -6,7 +6,7 @@ import styles from './Carousel.module.css'
 interface CarouselProps {
   label: string
   children: ReactNode
-  // For lists that fill up while the person listens: the cards start from the left and fade in when they are added
+  // For lists that fill up while the person listens: the cards start from the left
   isGrowingList?: boolean
 }
 

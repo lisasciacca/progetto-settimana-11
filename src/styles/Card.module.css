@@ -263,3 +263,17 @@
       transform: none;
     }
 }
+
+/* Every card slides in lightly when it appears */
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cardEnter {
+    animation: cardEnter 0.35s ease-out;
+  }
+}

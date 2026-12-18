@@ -153,22 +153,9 @@
     }
 }
 
-/* Few cards stay on the left, and each new card slides in lightly */
+/* Few cards stay on the left */
 .carouselTrackGrowing {
   justify-content: flex-start;
-}
-
-@keyframes carouselCardEnter {
-  from {
-    opacity: 0;
-    transform: translateY(0.75rem);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .carouselTrackGrowing .carouselItemCard {
-      animation: carouselCardEnter 0.35s ease-out;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {

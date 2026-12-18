@@ -37,7 +37,7 @@ function SongCard({ song, onPlay }: SongCardProps) {
   }
 
   return (
-    <article className={`${styles.songCard} ${styles.songCardPlayable}`} data-navigable-card onClick={handleCardClick}>
+    <article className={`${styles.songCard} ${styles.songCardPlayable} ${styles.cardEnter}`} data-navigable-card onClick={handleCardClick}>
       <div className={styles.songCardCoverWrapper}>
         <CoverImage
           className={styles.songCardCover}

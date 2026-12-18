@@ -43,7 +43,7 @@ function AlbumCard({ albumWithArtist }: AlbumCardProps) {
   }
 
   return (
-    <article className={`${styles.songCard} ${styles.songCardPlayable}`} data-navigable-card onClick={handleCardClick}>
+    <article className={`${styles.songCard} ${styles.songCardPlayable} ${styles.cardEnter}`} data-navigable-card onClick={handleCardClick}>
       <div className={`${styles.songCardCoverWrapper} ${styles.albumCoverStack}`}>
         <CoverImage
           className={styles.songCardCover}
