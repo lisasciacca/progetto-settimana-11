@@ -1,6 +1,7 @@
 import { Badge } from 'react-bootstrap'
-import { LuHeart, LuHouse, LuListMusic, LuMoon, LuSun } from 'react-icons/lu'
+import { LuEyeOff, LuHeart, LuHouse, LuListMusic, LuMoon, LuSun } from 'react-icons/lu'
 import { NavLink } from 'react-router-dom'
+import { useExplicitFilter } from '../../../context/explicitFilterContext'
 import { useTheme } from '../../../context/themeContext'
 import { useAppDispatch, useAppSelector } from '../../../store/hooks'
 import { selectLikedSongsCount } from '../../../store/likedSlice'
@@ -21,6 +22,7 @@ function NavigationLinks({ isCollapsed, isHorizontal = false }: NavigationLinksP
   const upcomingSongsCount = useAppSelector(selectUpcomingSongsCount)
   const isQueueOpen = useAppSelector((state) => state.player.isQueueOpen)
   const hasCurrentSong = useAppSelector(selectCurrentSong) !== null
+  const { isExplicitHidden, toggleExplicitHidden } = useExplicitFilter()
   const { theme, toggleTheme } = useTheme()
   const themeButtonText = theme === 'dark' ? 'Tema chiaro' : 'Tema scuro'
 
@@ -71,6 +73,22 @@ function NavigationLinks({ isCollapsed, isHorizontal = false }: NavigationLinksP
             <span className="visually-hidden"> brani in coda</span>
           </Badge>
         )}
+      </button>
+      <button
+        type="button"
+        className={
+          isExplicitHidden
+            ? `${styles.sidebarLink} ${styles.sidebarButton} active`
+            : `${styles.sidebarLink} ${styles.sidebarButton}`
+        }
+        title={isCollapsed ? 'Nascondi espliciti' : undefined}
+        aria-pressed={isExplicitHidden}
+        onClick={toggleExplicitHidden}
+      >
+        <span className={styles.sidebarLinkLabel}>
+          <LuEyeOff aria-hidden="true" />
+          <span className={styles.sidebarLinkText}>Nascondi espliciti</span>
+        </span>
       </button>
       <button
         type="button"

@@ -1,8 +1,10 @@
 import { Alert, Spinner } from 'react-bootstrap'
+import { useExplicitFilter } from '../../../context/explicitFilterContext'
 import { useAppDispatch } from '../../../store/hooks'
 import type { GenreSongsState } from '../../../store/homeSlice'
 import { playQueue } from '../../../store/playerSlice'
 import Carousel from '../../common/Carousel'
+import HiddenSongsNotice from '../../common/HiddenSongsNotice'
 import SongCard from '../../cards/SongCard'
 import sectionStyles from '../../../styles/Section.module.css'
 
@@ -13,6 +15,8 @@ interface SongSectionProps {
 
 function SongSection({ title, genreState }: SongSectionProps) {
   const dispatch = useAppDispatch()
+  const { getVisibleSongs } = useExplicitFilter()
+  const visibleSongs = getVisibleSongs(genreState.songs)
 
   return (
     <section className={sectionStyles.songSection}>
@@ -24,15 +28,19 @@ function SongSection({ title, genreState }: SongSectionProps) {
         <Alert variant="danger">Non è stato possibile caricare i brani. Riprova più tardi.</Alert>
       )}
 
-      <Carousel label={title}>
-        {genreState.songs.map((song, songIndex) => (
-          <SongCard
-            key={song.id}
-            song={song}
-            onPlay={() => dispatch(playQueue({ songs: genreState.songs, startIndex: songIndex }))}
-          />
-        ))}
-      </Carousel>
+      {genreState.songs.length > 0 && visibleSongs.length === 0 && <HiddenSongsNotice />}
+
+      {visibleSongs.length > 0 && (
+        <Carousel label={title}>
+          {visibleSongs.map((song, songIndex) => (
+            <SongCard
+              key={song.id}
+              song={song}
+              onPlay={() => dispatch(playQueue({ songs: visibleSongs, startIndex: songIndex }))}
+            />
+          ))}
+        </Carousel>
+      )}
     </section>
   )
 }

@@ -6,6 +6,7 @@ import '@fontsource-variable/figtree'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import './styles/index.css'
 import App from './App'
+import ExplicitFilterProvider from './context/ExplicitFilterProvider'
 import ThemeProvider from './context/ThemeProvider'
 import { store } from './store/index'
 
@@ -13,9 +14,11 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Provider store={store}>
       <ThemeProvider>
-        <BrowserRouter>
-          <App />
-        </BrowserRouter>
+        <ExplicitFilterProvider>
+          <BrowserRouter>
+            <App />
+          </BrowserRouter>
+        </ExplicitFilterProvider>
       </ThemeProvider>
     </Provider>
   </StrictMode>,

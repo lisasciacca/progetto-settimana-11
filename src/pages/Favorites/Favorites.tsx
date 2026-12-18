@@ -2,12 +2,13 @@ import { LuPlay, LuTrash2 } from 'react-icons/lu'
 import { Link } from 'react-router-dom'
 import AlbumCard from '../../components/cards/AlbumCard'
 import SongCard from '../../components/cards/SongCard'
+import { useExplicitFilter } from '../../context/explicitFilterContext'
+import HiddenSongsNotice from '../../components/common/HiddenSongsNotice'
 import { useAppDispatch, useAppSelector } from '../../store/hooks'
 import {
   clearLikedSongs,
   selectLikedSongs,
   selectLikedSongsCount,
-  selectLikedSongsTotalDuration,
 } from '../../store/likedSlice'
 import { playQueue } from '../../store/playerSlice'
 import { selectSavedAlbums } from '../../store/savedAlbumsSlice'
@@ -19,9 +20,11 @@ import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 
 function Favorites() {
   const dispatch = useAppDispatch()
-  const likedSongs = useAppSelector(selectLikedSongs)
+  const allLikedSongs = useAppSelector(selectLikedSongs)
   const likedSongsCount = useAppSelector(selectLikedSongsCount)
-  const likedSongsTotalDuration = useAppSelector(selectLikedSongsTotalDuration)
+  const { getVisibleSongs } = useExplicitFilter()
+  const likedSongs = getVisibleSongs(allLikedSongs)
+  const likedSongsTotalDuration = likedSongs.reduce((totalDuration, likedSong) => totalDuration + likedSong.duration, 0)
   const savedAlbums = useAppSelector(selectSavedAlbums)
 
   useDocumentTitle('Preferiti')
@@ -41,17 +44,19 @@ function Favorites() {
             <>
               <div className={styles.favoritesSummary}>
                 <p className={styles.favoritesSummaryText}>
-                  {likedSongsCount} {likedSongsCount === 1 ? 'brano' : 'brani'} ·{' '}
+                  {likedSongs.length} {likedSongs.length === 1 ? 'brano' : 'brani'} ·{' '}
                   {formatTotalDuration(likedSongsTotalDuration)}
                 </p>
-                <button
-                  type="button"
-                  className={`${buttonStyles.actionButton} ${buttonStyles.actionButtonPrimary}`}
-                  onClick={() => dispatch(playQueue({ songs: likedSongs, startIndex: 0 }))}
-                >
-                  <LuPlay aria-hidden="true" fill="currentColor" />
-                  Riproduci tutti
-                </button>
+                {likedSongs.length > 0 && (
+                  <button
+                    type="button"
+                    className={`${buttonStyles.actionButton} ${buttonStyles.actionButtonPrimary}`}
+                    onClick={() => dispatch(playQueue({ songs: likedSongs, startIndex: 0 }))}
+                  >
+                    <LuPlay aria-hidden="true" fill="currentColor" />
+                    Riproduci tutti
+                  </button>
+                )}
                 <button
                   type="button"
                   className={`${buttonStyles.actionButton} ${buttonStyles.actionButtonSecondary}`}
@@ -61,6 +66,8 @@ function Favorites() {
                   Svuota
                 </button>
               </div>
+
+              {likedSongs.length === 0 && <HiddenSongsNotice />}
 
               <ul className={sectionStyles.songGrid}>
                 {likedSongs.map((likedSong, likedSongIndex) => (

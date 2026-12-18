@@ -5,6 +5,8 @@ import AlbumCard from '../../components/cards/AlbumCard'
 import ArtistCard from '../../components/cards/ArtistCard'
 import SongCard from '../../components/cards/SongCard'
 import SortMenu from '../../components/common/SortMenu'
+import { useExplicitFilter } from '../../context/explicitFilterContext'
+import HiddenSongsNotice from '../../components/common/HiddenSongsNotice'
 import { useAppDispatch, useAppSelector } from '../../store/hooks'
 import { playQueue } from '../../store/playerSlice'
 import { searchSongs } from '../../store/searchSlice'
@@ -27,7 +29,9 @@ function SearchResults() {
   const dispatch = useAppDispatch()
   const [searchParams] = useSearchParams()
   const searchQuery = searchParams.get('q') ?? ''
-  const { songs, status, errorMessage } = useAppSelector((state) => state.search)
+  const { songs: foundSongs, status, errorMessage } = useAppSelector((state) => state.search)
+  const { getVisibleSongs } = useExplicitFilter()
+  const songs = getVisibleSongs(foundSongs)
   const [sortCriteria, setSortCriteria] = useState<SongSortCriteria>('relevance')
   const [activeFilter, setActiveFilter] = useState<SearchFilter>('songs')
 
@@ -65,9 +69,11 @@ function SearchResults() {
         </Alert>
       )}
 
-      {status === 'succeeded' && songs.length === 0 && (
+      {status === 'succeeded' && foundSongs.length === 0 && (
         <p>Nessun brano trovato per “{searchQuery}”.</p>
       )}
+
+      {status === 'succeeded' && foundSongs.length > 0 && songs.length === 0 && <HiddenSongsNotice />}
 
       {songs.length > 0 && (
         <div className={styles.searchToolbar}>

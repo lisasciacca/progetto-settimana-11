@@ -12,6 +12,8 @@ import sectionStyles from '../../styles/Section.module.css'
 import buttonStyles from '../../styles/Buttons.module.css'
 import cardStyles from '../../styles/Card.module.css'
 import styles from './AlbumPage.module.css'
+import { useExplicitFilter } from '../../context/explicitFilterContext'
+import HiddenSongsNotice from '../../components/common/HiddenSongsNotice'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import songRowStyles from '../../components/cards/SongRow/SongRow.module.css'
 
@@ -20,6 +22,7 @@ function AlbumPage() {
   const { albumId = '' } = useParams()
   const { data: album, isLoading, isError } = useGetAlbumQuery(albumId)
   const isAlbumSaved = useAppSelector((state) => selectIsAlbumSaved(state, album?.id ?? 0))
+  const { getVisibleSongs } = useExplicitFilter()
 
   useDocumentTitle(album?.title)
 
@@ -32,6 +35,7 @@ function AlbumPage() {
   }
 
   const releaseYear = album.release_date.slice(0, 4)
+  const visibleAlbumSongs = getVisibleSongs(album.songs)
 
   return (
     <section>
@@ -53,14 +57,16 @@ function AlbumPage() {
             {formatTotalDuration(album.duration)}
           </p>
           <div className={styles.albumHeaderActions}>
-            <button
-              type="button"
-              className={`${buttonStyles.actionButton} ${buttonStyles.actionButtonPrimary}`}
-              onClick={() => dispatch(playQueue({ songs: album.songs, startIndex: 0 }))}
-            >
-              <LuPlay aria-hidden="true" fill="currentColor" />
-              Riproduci album
-            </button>
+            {visibleAlbumSongs.length > 0 && (
+              <button
+                type="button"
+                className={`${buttonStyles.actionButton} ${buttonStyles.actionButtonPrimary}`}
+                onClick={() => dispatch(playQueue({ songs: visibleAlbumSongs, startIndex: 0 }))}
+              >
+                <LuPlay aria-hidden="true" fill="currentColor" />
+                Riproduci album
+              </button>
+            )}
             <button
               type="button"
               className={`${buttonStyles.actionButton} ${buttonStyles.actionButtonSecondary}`}
@@ -87,15 +93,16 @@ function AlbumPage() {
         <span className={songRowStyles.songRowHeaderDuration}>Durata</span>
       </div>
       <ol className={songRowStyles.songRowList}>
-        {album.songs.map((albumSong, albumSongIndex) => (
+        {visibleAlbumSongs.map((albumSong, albumSongIndex) => (
           <SongRow
             key={albumSong.id}
             song={albumSong}
             songNumber={albumSongIndex + 1}
-            onPlay={() => dispatch(playQueue({ songs: album.songs, startIndex: albumSongIndex }))}
+            onPlay={() => dispatch(playQueue({ songs: visibleAlbumSongs, startIndex: albumSongIndex }))}
           />
         ))}
       </ol>
+      {album.songs.length > 0 && visibleAlbumSongs.length === 0 && <HiddenSongsNotice />}
     </section>
   )
 }
