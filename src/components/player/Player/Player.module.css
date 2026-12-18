@@ -248,6 +248,8 @@
   .playerSongArtist {
       flex: 0 0 auto;
       max-width: 55%;
+      margin-left: auto;
+      text-align: right;
     }
 }
 
