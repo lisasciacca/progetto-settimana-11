@@ -79,3 +79,31 @@
 .search-form {
   margin-bottom: 1.5rem;
 }
+
+.like-button {
+  margin-top: 0.5rem;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.like-button:hover,
+.like-button-active {
+  color: var(--color-accent);
+}
+
+.favorites-summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.favorites-summary-text {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
