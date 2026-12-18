@@ -92,6 +92,7 @@ L'interfaccia si ispira alle app di streaming musicale più diffuse: sidebar di 
 - **Logo cliccabile**: il logo di MusicHaze, nella barra laterale e nell'header mobile, porta alla home.
 - **Caricamento**: lo spinner è rosa, come l'accento, e sta al centro (componente `LoadingSpinner`).
 - **SEO e anteprime**: titolo e descrizione della pagina, indirizzo canonico, tag Open Graph e Twitter card con un'immagine di anteprima (`og-image.png`) per i link condivisi, e un `robots.txt`.
+- **Nascondi il player**: una piccola freccia sul bordo alto del player lo nasconde senza fermare la musica; resta un pallino con la copertina del brano (con il bordo che pulsa mentre suona) che lo mostra di nuovo. La scelta resta salvata anche dopo aver ricaricato la pagina, e aprire la coda mostra di nuovo il player.
 - **Muto**: pulsante nel player; l'icona cambia anche quando il volume arriva a zero.
 - **Navigazione con le frecce tra le card**: dalla tastiera ci si sposta da una card all'altra, e il focus ha lo stesso effetto del passaggio del mouse.
 - **Schermi molto larghi**: il contenuto si ferma a 100 rem (1600 px) e resta centrato.
