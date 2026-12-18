@@ -305,11 +305,24 @@
   text-decoration: underline;
 }
 
+.search-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
 .filter-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 1rem;
+}
+
+.sort-select {
+  width: auto;
+  margin-left: auto;
 }
 
 .filter-chip {

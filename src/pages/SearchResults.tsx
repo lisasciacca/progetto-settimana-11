@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Alert, Button, ButtonGroup, Col, Row, Spinner } from 'react-bootstrap'
+import { Alert, Col, Form, Row, Spinner } from 'react-bootstrap'
 import { useSearchParams } from 'react-router-dom'
 import AlbumCard from '../components/AlbumCard'
 import ArtistCard from '../components/ArtistCard'
@@ -64,37 +64,38 @@ function SearchResults() {
       )}
 
       {songs.length > 0 && (
-        <div className="filter-chips" role="group" aria-label="Filtra i risultati">
-          {searchFilterOptions.map((filterOption) => (
-            <button
-              key={filterOption.filter}
-              type="button"
-              className={
-                activeFilter === filterOption.filter ? 'filter-chip filter-chip-active' : 'filter-chip'
-              }
-              aria-pressed={activeFilter === filterOption.filter}
-              onClick={() => setActiveFilter(filterOption.filter)}
-            >
-              {filterOption.label}
-            </button>
-          ))}
-        </div>
-      )}
+        <div className="search-toolbar">
+          <div className="filter-chips" role="group" aria-label="Filtra i risultati">
+            {searchFilterOptions.map((filterOption) => (
+              <button
+                key={filterOption.filter}
+                type="button"
+                className={
+                  activeFilter === filterOption.filter ? 'filter-chip filter-chip-active' : 'filter-chip'
+                }
+                aria-pressed={activeFilter === filterOption.filter}
+                onClick={() => setActiveFilter(filterOption.filter)}
+              >
+                {filterOption.label}
+              </button>
+            ))}
+          </div>
 
-      {songs.length > 0 && activeFilter === 'songs' && (
-        <ButtonGroup className="mb-3" role="group" aria-label="Ordina i risultati per">
-          {songSortOptions.map((sortOption) => (
-            <Button
-              key={sortOption.criteria}
-              variant="outline-light"
-              active={sortCriteria === sortOption.criteria}
-              aria-pressed={sortCriteria === sortOption.criteria}
-              onClick={() => setSortCriteria(sortOption.criteria)}
+          {activeFilter === 'songs' && (
+            <Form.Select
+              className="sort-select"
+              aria-label="Ordina i risultati per"
+              value={sortCriteria}
+              onChange={(event) => setSortCriteria(event.target.value as SongSortCriteria)}
             >
-              {sortOption.label}
-            </Button>
-          ))}
-        </ButtonGroup>
+              {songSortOptions.map((sortOption) => (
+                <option key={sortOption.criteria} value={sortOption.criteria}>
+                  {sortOption.label}
+                </option>
+              ))}
+            </Form.Select>
+          )}
+        </div>
       )}
 
       <Row xs={2} md={3} xl={4} className="g-3">
