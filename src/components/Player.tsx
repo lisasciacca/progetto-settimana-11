@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
 import { Form } from 'react-bootstrap'
 import { LuPause, LuPlay, LuRepeat, LuSkipBack, LuSkipForward, LuVolume2 } from 'react-icons/lu'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
@@ -48,6 +49,8 @@ function Player() {
   if (currentSong === null || currentSong === undefined) {
     return null
   }
+
+  const songProgressPercent = songDuration > 0 ? (currentTime / songDuration) * 100 : 0
 
   const handleSongEnded = () => {
     const audioElement = audioRef.current
@@ -138,6 +141,7 @@ function Player() {
             max={songDuration}
             step={0.1}
             value={currentTime}
+            style={{ '--range-progress': `${songProgressPercent}%` } as CSSProperties}
             onChange={(event) => handleProgressChange(Number(event.target.value))}
           />
           <span className="player-time">{formatTrackTime(songDuration)}</span>
@@ -152,6 +156,7 @@ function Player() {
           max={1}
           step={0.01}
           value={volume}
+          style={{ '--range-progress': `${volume * 100}%` } as CSSProperties}
           onChange={(event) => dispatch(setVolume(Number(event.target.value)))}
         />
       </div>
