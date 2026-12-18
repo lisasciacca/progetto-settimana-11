@@ -19,6 +19,7 @@ import {
   playQueue,
   removeSongFromQueue,
   selectCurrentSong,
+  selectUpcomingSongsCount,
   setVolume,
   toggleMute,
   togglePlayback,
@@ -42,6 +43,7 @@ function Player() {
   const audioRef = useRef<HTMLAudioElement>(null)
   const refreshedPreviewSongIdRef = useRef<number | null>(null)
   const currentSong = useAppSelector(selectCurrentSong)
+  const upcomingSongsCount = useAppSelector(selectUpcomingSongsCount)
   const { queue, currentSongIndex, isPlaying, isRepeatEnabled, isShuffleEnabled, isQueueOpen, playedSongIndexes, volume, isMuted } = useAppSelector(
     (state) => state.player,
   )
@@ -119,6 +121,16 @@ function Player() {
     dispatch(playPreviousSong())
   }
 
+  // Called only when the person asks for the next song: when a song ends on its own there is no notice
+  const handleNextClick = () => {
+    if (upcomingSongsCount === 0) {
+      dispatch(showToast('Non ci sono altri brani in coda'))
+      return
+    }
+
+    dispatch(playNextSong())
+  }
+
   useMediaSession({
     currentSong,
     isPlaying,
@@ -130,10 +142,15 @@ function Player() {
     },
     onPause: () => dispatch(pausePlayback()),
     onPreviousSong: handlePreviousClick,
-    onNextSong: () => dispatch(playNextSong()),
+    onNextSong: handleNextClick,
   })
 
-  usePlayerShortcuts({ isActive: currentSong !== null && currentSong !== undefined, audioRef, onPreviousSong: handlePreviousClick })
+  usePlayerShortcuts({
+    isActive: currentSong !== null && currentSong !== undefined,
+    audioRef,
+    onPreviousSong: handlePreviousClick,
+    onNextSong: handleNextClick,
+  })
 
   if (currentSong === null || currentSong === undefined) {
     return null
@@ -318,7 +335,7 @@ function Player() {
               <LuPlay aria-hidden="true" fill="currentColor" />
             )}
           </button>
-          <button type="button" className={styles.playerButton} aria-label="Brano successivo" onClick={() => dispatch(playNextSong())}>
+          <button type="button" className={styles.playerButton} aria-label="Brano successivo" onClick={handleNextClick}>
             <LuSkipForward aria-hidden="true" />
           </button>
           <button

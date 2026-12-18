@@ -3,7 +3,6 @@ import type { RefObject } from 'react'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import {
   defaultVolume,
-  playNextSong,
   setVolume,
   toggleMute,
   toggleQueuePanel,
@@ -19,6 +18,7 @@ interface PlayerShortcutsOptions {
   isActive: boolean
   audioRef: RefObject<HTMLAudioElement | null>
   onPreviousSong: () => void
+  onNextSong: () => void
 }
 
 // The shortcuts must not steal the keys that the focused element already uses
@@ -40,13 +40,13 @@ function isKeyUsedByFocusedElement(target: EventTarget | null, event: KeyboardEv
   return target.closest('button, a') !== null && event.code === 'Space'
 }
 
-export function usePlayerShortcuts({ isActive, audioRef, onPreviousSong }: PlayerShortcutsOptions) {
+export function usePlayerShortcuts({ isActive, audioRef, onPreviousSong, onNextSong }: PlayerShortcutsOptions) {
   const dispatch = useAppDispatch()
   const volume = useAppSelector((state) => state.player.volume)
-  const latestStateRef = useRef({ volume, onPreviousSong })
+  const latestStateRef = useRef({ volume, onPreviousSong, onNextSong })
 
   useEffect(() => {
-    latestStateRef.current = { volume, onPreviousSong }
+    latestStateRef.current = { volume, onPreviousSong, onNextSong }
   })
 
   useEffect(() => {
@@ -70,7 +70,7 @@ export function usePlayerShortcuts({ isActive, audioRef, onPreviousSong }: Playe
         return
       }
 
-      const { volume: currentVolume, onPreviousSong: playPreviousSong } = latestStateRef.current
+      const { volume: currentVolume, onPreviousSong: playPreviousSong, onNextSong: playNextSong } = latestStateRef.current
       const pressedKey = event.key.toLowerCase()
 
       switch (event.code === 'Space' ? 'space' : pressedKey) {
@@ -80,7 +80,7 @@ export function usePlayerShortcuts({ isActive, audioRef, onPreviousSong }: Playe
           break
         case 'arrowright':
           if (event.shiftKey) {
-            dispatch(playNextSong())
+            playNextSong()
           } else {
             seekBySeconds(secondsToSeek)
           }
@@ -93,7 +93,7 @@ export function usePlayerShortcuts({ isActive, audioRef, onPreviousSong }: Playe
           }
           break
         case 'n':
-          dispatch(playNextSong())
+          playNextSong()
           break
         case 'p':
           playPreviousSong()
