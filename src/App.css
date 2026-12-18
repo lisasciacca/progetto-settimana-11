@@ -395,3 +395,90 @@
   object-fit: cover;
   border-radius: 50%;
 }
+
+@keyframes logo-halo-expand {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+}
+
+@keyframes logo-core-pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+
+@keyframes logo-bar-rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes logo-name-fade {
+  from {
+    opacity: 0;
+    transform: translateX(-0.5rem);
+  }
+}
+
+.logo-halo,
+.logo-core,
+.logo-bar {
+  transform-box: fill-box;
+  animation-fill-mode: backwards;
+  animation-timing-function: ease-out;
+}
+
+.logo-halo,
+.logo-core {
+  transform-origin: center;
+}
+
+.logo-bar {
+  transform-origin: bottom;
+}
+
+.logo-halo-outer {
+  animation: logo-halo-expand 0.7s 0s;
+}
+
+.logo-halo-inner {
+  animation: logo-halo-expand 0.7s 0.15s;
+}
+
+.logo-core {
+  animation: logo-core-pop 0.4s 0.3s;
+}
+
+.logo-bar:nth-of-type(1) {
+  animation: logo-bar-rise 0.35s 0.5s;
+}
+
+.logo-bar:nth-of-type(2) {
+  animation: logo-bar-rise 0.35s 0.6s;
+}
+
+.logo-bar:nth-of-type(3) {
+  animation: logo-bar-rise 0.35s 0.7s;
+}
+
+.logo-name {
+  animation: logo-name-fade 0.5s 0.6s backwards;
+}
+
+.logo-name-accent {
+  display: inline-block;
+  animation: logo-name-fade 0.5s 0.8s backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-halo,
+  .logo-core,
+  .logo-bar,
+  .logo-name,
+  .logo-name-accent {
+    animation: none;
+  }
+}
