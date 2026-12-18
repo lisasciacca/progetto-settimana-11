@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router-dom'
+import Logo from './Logo'
 import NavigationLinks from './NavigationLinks'
 import Player from './Player'
 import SearchForm from './SearchForm'
@@ -7,11 +8,12 @@ function Layout() {
   return (
     <div className="app-layout">
       <header className="mobile-bar">
+        <Logo />
         <NavigationLinks />
         <SearchForm />
       </header>
       <aside className="sidebar">
-        <p className="sidebar-title">Musica</p>
+        <Logo />
         <SearchForm />
         <NavigationLinks />
       </aside>

@@ -1,4 +1,4 @@
-# 🎵 Progetto Settimana 11
+# 🎵 MusicHaze
 
 Applicazione web per la ricerca e l'ascolto di brani musicali, sviluppata con React e Redux. I dati arrivano dall'API di Deezer.
 

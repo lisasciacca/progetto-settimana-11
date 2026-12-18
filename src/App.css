@@ -9,10 +9,40 @@
   padding: 1.5rem 1rem;
 }
 
-.sidebar-title {
-  margin: 0 0 1.5rem;
-  font-size: 1.5rem;
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sidebar .logo {
+  margin-bottom: 1.5rem;
+}
+
+.logo-halo,
+.logo-core {
+  fill: var(--color-accent);
+}
+
+.logo-halo-outer {
+  opacity: 0.18;
+}
+
+.logo-halo-inner {
+  opacity: 0.4;
+}
+
+.logo-bar {
+  fill: var(--color-background);
+}
+
+.logo-name {
+  font-size: 1.35rem;
   font-weight: 700;
+  color: var(--color-text);
+}
+
+.logo-name-accent {
   color: var(--color-accent);
 }
 
