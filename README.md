@@ -15,7 +15,7 @@ Applicazione web per la ricerca e l'ascolto di brani musicali, sviluppata con Re
 
 ## 🎨 Aspetto grafico e layout
 
-L'interfaccia si ispira alle app di streaming musicale più diffuse: sidebar di navigazione, griglia di brani e player di riproduzione. Il tema scuro è quello predefinito, con un accento rosa; è disponibile anche il tema chiaro. Sotto i 936px la sidebar lascia il posto a una barra con navigazione e ricerca.
+L'interfaccia si ispira alle app di streaming musicale più diffuse: sidebar di navigazione, griglia di brani e player di riproduzione. Il tema scuro è quello predefinito, con un accento rosa; è disponibile anche il tema chiaro. Sotto i 936px la sidebar lascia il posto a una barra di navigazione in basso (Home, Cerca, Preferiti, Coda), con tema e filtro espliciti in alto vicino al logo.
 
 | Ruolo | Tema scuro | Tema chiaro |
 |-------|------------|-------------|
@@ -35,7 +35,7 @@ L'interfaccia si ispira alle app di streaming musicale più diffuse: sidebar di 
 - **Pagina Album**: copertina, anno, durata totale e "Riproduci album", con l'elenco dei brani a righe.
 - **Shuffle**: ordine casuale senza ripetere brani finché non sono stati suonati tutti; "Indietro" torna al brano suonato prima.
 - **Ripeti brano**: il brano corrente si ripete in loop.
-- **Coda di riproduzione**: pannello nel player con il brano in corso e i prossimi, che si possono far partire con un clic. Si apre anche dalla voce "Coda" della barra laterale, che mostra quanti brani restano; il tasto "+" sulle card aggiunge un brano e "Svuota coda" toglie i prossimi.
+- **Coda di riproduzione**: pannello nel player con il brano in corso e i prossimi, che si possono far partire con un clic. Si apre anche dalla voce "Coda" della barra laterale, che mostra quanti brani restano; il tasto "+" sulle card e nelle righe dei brani di album e artista aggiunge un brano e "Svuota coda" toglie i prossimi.
 - **Hero nella home**: in cima alla home un banner con cinque artisti consigliati da MusicHaze, con i pulsanti "Riproduci" e "Vai all'artista". Passa all'artista successivo ogni 7 secondi; si ferma quando il mouse o il focus sono sul banner, ha frecce, puntini e un pulsante di pausa, e non scorre da solo se nel sistema sono ridotte le animazioni.
 - **Album popolari**: un carosello sotto J-pop con gli album dei brani già mostrati nelle sezioni della home.
 - **Album salvati**: si salvano dalla card o dalla pagina dell'album e compaiono nei Preferiti. Le card degli album hanno la copertina "a pila" e l'etichetta "Album", per distinguerle dai brani.
@@ -46,6 +46,7 @@ L'interfaccia si ispira alle app di streaming musicale più diffuse: sidebar di 
 - **Cronologia delle ricerche**: le ultime 8 ricerche compaiono sotto la barra di ricerca e restano anche dopo aver ricaricato la pagina.
 - **Nascondi espliciti**: voce nella barra laterale, sopra il tema, che toglie i brani con il badge "E" da home, ricerca, artista, album e preferiti. La scelta resta salvata. Le righe della home restano piene perché si scelgono i primi 12 brani dopo il filtro.
 - **Scorciatoie da tastiera e tasti multimediali**: Spazio o K per play/pausa, ←/→ per spostarsi di 5 secondi, Shift+←/→ o P/N per brano precedente e successivo, ↑/↓ per il volume, M per il muto, S per lo shuffle, R per il ripeti, Q per la coda. I tasti multimediali e le cuffie funzionano con la Media Session API, che mostra titolo e copertina anche nel sistema.
+- **Layout mobile**: sotto i 936px la navigazione passa in una barra fissa in basso con icone e scritte sotto; il player resta fisso sopra la barra, la ricerca si apre dall'icona e si chiude dopo l'invio, e tema e filtro espliciti diventano pulsanti con sola icona accanto al logo.
 - **Muto**: pulsante nel player; l'icona cambia anche quando il volume arriva a zero.
 - **Navigazione con le frecce tra le card**: dalla tastiera ci si sposta da una card all'altra, e il focus ha lo stesso effetto del passaggio del mouse.
 - **Schermi molto larghi**: il contenuto si ferma a 100 rem (1600 px) e resta centrato.
@@ -71,10 +72,10 @@ Il progetto è sviluppato in fasi, dalle funzionalità essenziali a quelle avanz
 |------|-----------|------------------|
 | 0️⃣ Setup | Base del progetto | Vite + React + TypeScript, Bootstrap, React Router, Redux Toolkit; struttura cartelle; tipi dei dati (brano, artista) |
 | 1️⃣ Funzionalità essenziali | Navigazione, ricerca e preferiti | Rotte con `Layout` e `<Outlet />`; Home con le sezioni di brani; form di ricerca che porta su `/search?q=`; `SearchResults` con `useSearchParams` e `searchSongs` (`createAsyncThunk`, con annullamento della ricerca precedente); `likedSlice` che salva il brano intero; pagina Preferiti con conteggio, durata totale, "Riproduci tutti" e "Svuota" |
-| 2️⃣ Persistenza e rifiniture | Dati che restano e interfaccia curata | `loadState` in `preloadedState` e `saveState` in `store.subscribe`; badge con il numero di preferiti; ordinamento dei risultati (rilevanza, titolo, durata); pagina 404; layout responsive (sotto i 936px la sidebar lascia il posto alla barra mobile) |
+| 2️⃣ Persistenza e rifiniture | Dati che restano e interfaccia curata | `loadState` in `preloadedState` e `saveState` in `store.subscribe`; badge con il numero di preferiti; ordinamento dei risultati (rilevanza, titolo, durata); pagina 404; layout responsive (sotto i 936px la sidebar lascia il posto a una barra di navigazione in basso, con il player fisso sopra di essa) |
 | 3️⃣ Player e artista | Riproduzione e pagina artista | Player con `useRef` sull'elemento `<audio>`: coda, Precedente/Successivo, passaggio automatico al brano dopo, ripeti, play/pausa, barra di avanzamento cliccabile, volume; "Ascoltati di recente" con `extraReducers`; pagina Artista `/artista/:nome` con RTK Query |
-| 4️⃣ Funzionalità aggiuntive | Funzioni in più | Riproduzione casuale (shuffle); pagina Album; tema chiaro/scuro con Context; progetto interamente in TypeScript |
-| 5️⃣ Rifinitura | Qualità e pubblicazione | Controllo di accessibilità e UX, verifica dei flussi principali, pulizia del codice, README finale, pubblicazione |
+| 4️⃣ Funzionalità aggiuntive | Funzioni in più | Riproduzione casuale (shuffle); pagina Album; tema chiaro/scuro con Context; cronologia delle ricerche; filtro sui brani espliciti; scorciatoie da tastiera e tasti multimediali; progetto interamente in TypeScript |
+| 5️⃣ Rifinitura | Qualità e pubblicazione | Controllo di accessibilità e UX, verifica dei flussi principali, test con Vitest e Testing Library, pulizia del codice, README finale, pubblicazione online su Vercel |
 
 ### Diagramma di Gantt
 
