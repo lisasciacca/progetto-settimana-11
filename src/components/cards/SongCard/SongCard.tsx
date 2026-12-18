@@ -87,7 +87,7 @@ function SongCard({ song, onPlay }: SongCardProps) {
         </button>
       </div>
       <h3 className={styles.songCardTitle}>
-        <ScrollingText scrollKey={song.id}>
+        <ScrollingText scrollKey={song.id} playOnHover>
           <Link to={`/album/${song.album.id}`} className={styles.songCardArtistLink}>
             {song.title}
           </Link>

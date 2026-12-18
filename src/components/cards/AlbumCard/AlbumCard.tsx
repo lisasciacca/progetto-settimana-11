@@ -74,7 +74,7 @@ function AlbumCard({ albumWithArtist }: AlbumCardProps) {
         </button>
       </div>
       <h3 className={styles.songCardTitle}>
-        <ScrollingText scrollKey={album.id}>
+        <ScrollingText scrollKey={album.id} playOnHover>
           <Link to={`/album/${album.id}`} className={styles.albumCardLink}>
             {album.title}
           </Link>

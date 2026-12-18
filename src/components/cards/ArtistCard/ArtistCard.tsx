@@ -20,7 +20,7 @@ function ArtistCard({ artist }: ArtistCardProps) {
         loading="lazy"
       />
       <h3 className={`${cardStyles.songCardTitle} ${styles.artistCardTitle}`}>
-        <ScrollingText scrollKey={artist.id}>{artist.name}</ScrollingText>
+        <ScrollingText scrollKey={artist.id} playOnHover>{artist.name}</ScrollingText>
       </h3>
       <p className={cardStyles.songCardArtist}>Artista</p>
     </Link>
