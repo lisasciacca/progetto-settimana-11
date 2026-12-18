@@ -17,6 +17,7 @@ import {
   closeQueuePanel,
   defaultVolume,
   playQueue,
+  removeSongFromQueue,
   selectCurrentSong,
   setVolume,
   toggleMute,
@@ -26,6 +27,7 @@ import {
   toggleShuffle,
   updateSongPreview,
 } from '../../../store/playerSlice'
+import { showToast } from '../../../store/toastSlice'
 import { formatTrackTime } from '../../../utils/formatDuration'
 import CoverImage from '../../common/CoverImage'
 import cardStyles from '../../../styles/Card.module.css'
@@ -293,7 +295,14 @@ function Player() {
           currentSongIndex={currentSongIndex}
           upcomingSongIndexes={upcomingSongIndexes}
           onSelectSong={(songIndex) => dispatch(playQueue({ songs: queue, startIndex: songIndex }))}
-          onClearQueue={() => dispatch(clearUpcomingSongs())}
+          onRemoveSong={(songIndex) => {
+            dispatch(removeSongFromQueue(songIndex))
+            dispatch(showToast('Rimosso dalla coda'))
+          }}
+          onClearQueue={() => {
+            dispatch(clearUpcomingSongs())
+            dispatch(showToast('Coda svuotata'))
+          }}
           onClose={() => dispatch(closeQueuePanel())}
         />
       )}

@@ -5,6 +5,7 @@ import { useLazyGetAlbumQuery } from '../../../store/deezerApi'
 import { useAppDispatch, useAppSelector } from '../../../store/hooks'
 import { playQueue } from '../../../store/playerSlice'
 import { selectIsAlbumSaved, toggleSavedAlbum } from '../../../store/savedAlbumsSlice'
+import { showToast } from '../../../store/toastSlice'
 import type { AlbumWithArtist } from '../../../types/music'
 import CoverImage from '../../common/CoverImage'
 import styles from '../../../styles/Card.module.css'
@@ -63,7 +64,10 @@ function AlbumCard({ albumWithArtist }: AlbumCardProps) {
           className={isSaved ? `${styles.likeButton} ${styles.likeButtonActive}` : styles.likeButton}
           aria-pressed={isSaved}
           aria-label={isSaved ? `Rimuovi l'album ${album.title} dai salvati` : `Salva l'album ${album.title}`}
-          onClick={() => dispatch(toggleSavedAlbum(albumWithArtist))}
+          onClick={() => {
+            dispatch(toggleSavedAlbum(albumWithArtist))
+            dispatch(showToast(isSaved ? 'Album rimosso dai salvati' : 'Album salvato'))
+          }}
         >
           <LuHeart aria-hidden="true" fill={isSaved ? 'currentColor' : 'none'} />
         </button>

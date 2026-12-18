@@ -55,6 +55,22 @@ const playerSlice = createSlice({
 
       state.queue.push(action.payload)
     },
+    removeSongFromQueue: (state, action: PayloadAction<number>) => {
+      const removedIndex = action.payload
+      // The song that is playing can't be removed, only the other ones
+      if (state.currentSongIndex === null || removedIndex === state.currentSongIndex || !(removedIndex in state.queue)) {
+        return
+      }
+
+      state.queue.splice(removedIndex, 1)
+      // The songs after the removed one move up by one position, so the saved positions follow them
+      if (removedIndex < state.currentSongIndex) {
+        state.currentSongIndex -= 1
+      }
+      state.playedSongIndexes = state.playedSongIndexes
+        .filter((playedIndex) => playedIndex !== removedIndex)
+        .map((playedIndex) => (playedIndex > removedIndex ? playedIndex - 1 : playedIndex))
+    },
     clearUpcomingSongs: (state) => {
       if (state.currentSongIndex === null) {
         return
@@ -175,6 +191,7 @@ const playerSlice = createSlice({
 export const {
   playQueue,
   addSongToQueue,
+  removeSongFromQueue,
   clearUpcomingSongs,
   toggleQueuePanel,
   closeQueuePanel,

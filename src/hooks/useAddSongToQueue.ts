@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useAppDispatch } from '../store/hooks'
 import { addSongToQueue } from '../store/playerSlice'
+import { showToast } from '../store/toastSlice'
 import type { Song } from '../types/music'
 
 const addedMessageMilliseconds = 1500
@@ -15,6 +16,7 @@ export function useAddSongToQueue(song: Song) {
 
   const handleAddToQueueClick = () => {
     dispatch(addSongToQueue(song))
+    dispatch(showToast('Aggiunto alla coda'))
     setIsJustAddedToQueue(true)
     window.clearTimeout(addedMessageTimeoutRef.current)
     addedMessageTimeoutRef.current = window.setTimeout(() => setIsJustAddedToQueue(false), addedMessageMilliseconds)

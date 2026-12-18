@@ -3,6 +3,7 @@ import { LuChevronsLeft, LuChevronsRight, LuSearch } from 'react-icons/lu'
 import { Outlet } from 'react-router-dom'
 import { useCardArrowNavigation } from '../../../hooks/useCardArrowNavigation'
 import { loadIsSidebarCollapsed, saveIsSidebarCollapsed } from '../../../utils/sidebarPreference'
+import Toast from '../../common/Toast'
 import Logo from '../Logo'
 import MobileBottomNav from '../MobileBottomNav'
 import MobileTopActions from '../MobileTopActions'
@@ -76,6 +77,7 @@ function Layout() {
         <Outlet />
       </main>
       <Player />
+      <Toast />
       <MobileBottomNav
         isSearchOpen={isMobileSearchOpen}
         onSearchToggle={() => setIsMobileSearchOpen((isOpen) => !isOpen)}

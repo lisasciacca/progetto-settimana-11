@@ -6,6 +6,7 @@ import { useAppDispatch, useAppSelector } from '../../store/hooks'
 import { useGetAlbumQuery } from '../../store/deezerApi'
 import { playQueue } from '../../store/playerSlice'
 import { selectIsAlbumSaved, toggleSavedAlbum } from '../../store/savedAlbumsSlice'
+import { showToast } from '../../store/toastSlice'
 import { formatTotalDuration } from '../../utils/formatDuration'
 import CoverImage from '../../components/common/CoverImage'
 import sectionStyles from '../../styles/Section.module.css'
@@ -71,14 +72,15 @@ function AlbumPage() {
               type="button"
               className={`${buttonStyles.actionButton} ${buttonStyles.actionButtonSecondary}`}
               aria-pressed={isAlbumSaved}
-              onClick={() =>
+              onClick={() => {
                 dispatch(
                   toggleSavedAlbum({
                     album: { id: album.id, title: album.title, cover_medium: album.cover_medium },
                     artist: album.artist,
                   }),
                 )
-              }
+                dispatch(showToast(isAlbumSaved ? 'Album rimosso dai salvati' : 'Album salvato'))
+              }}
             >
               <LuHeart aria-hidden="true" fill={isAlbumSaved ? 'currentColor' : 'none'} />
               {isAlbumSaved ? 'Album salvato' : 'Salva album'}

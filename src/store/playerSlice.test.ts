@@ -5,6 +5,7 @@ import playerReducer, {
   playNextSong,
   playPreviousSong,
   playQueue,
+  removeSongFromQueue,
   togglePlayback,
   toggleShuffle,
 } from './playerSlice'
@@ -63,6 +64,27 @@ describe('playerSlice', () => {
 
     expect(playerState.queue.map((song) => song.id)).toEqual([1, 2])
     expect(playerState.currentSongIndex).toBe(1)
+  })
+
+  it('removes a single upcoming song from the queue', () => {
+    const playerState = playerReducer(startPlaying(4, 1), removeSongFromQueue(2))
+
+    expect(playerState.queue.map((song) => song.id)).toEqual([1, 2, 4])
+    expect(playerState.currentSongIndex).toBe(1)
+  })
+
+  it('keeps the current song when a song before it is removed', () => {
+    const playerState = playerReducer(startPlaying(4, 2), removeSongFromQueue(0))
+
+    expect(playerState.queue.map((song) => song.id)).toEqual([2, 3, 4])
+    expect(playerState.currentSongIndex).toBe(1)
+    expect(playerState.playedSongIndexes).toEqual([1])
+  })
+
+  it('does not remove the song that is playing', () => {
+    const playerState = playerReducer(startPlaying(3, 1), removeSongFromQueue(1))
+
+    expect(playerState.queue).toHaveLength(3)
   })
 
   it('pauses and resumes the song', () => {

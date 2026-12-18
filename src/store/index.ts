@@ -8,6 +8,7 @@ import recentReducer from './recentSlice'
 import savedAlbumsReducer from './savedAlbumsSlice'
 import searchHistoryReducer from './searchHistorySlice'
 import searchReducer from './searchSlice'
+import toastReducer from './toastSlice'
 
 const rootReducer = combineReducers({
   home: homeReducer,
@@ -17,6 +18,7 @@ const rootReducer = combineReducers({
   recent: recentReducer,
   savedAlbums: savedAlbumsReducer,
   searchHistory: searchHistoryReducer,
+  toast: toastReducer,
   [deezerApi.reducerPath]: deezerApi.reducer,
 })
 

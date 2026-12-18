@@ -11,11 +11,12 @@ interface QueuePanelProps {
   currentSongIndex: number
   upcomingSongIndexes: number[]
   onSelectSong: (songIndex: number) => void
+  onRemoveSong: (songIndex: number) => void
   onClearQueue: () => void
   onClose: () => void
 }
 
-function QueuePanel({ queue, currentSongIndex, upcomingSongIndexes, onSelectSong, onClearQueue, onClose }: QueuePanelProps) {
+function QueuePanel({ queue, currentSongIndex, upcomingSongIndexes, onSelectSong, onRemoveSong, onClearQueue, onClose }: QueuePanelProps) {
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -91,7 +92,7 @@ function QueuePanel({ queue, currentSongIndex, upcomingSongIndexes, onSelectSong
             const upcomingSong = queue[songIndex]
 
             return (
-              <li key={songIndex}>
+              <li key={songIndex} className={styles.queuePanelRow}>
                 <button type="button" className={styles.queuePanelItem} onClick={() => onSelectSong(songIndex)}>
                   <CoverImage className={styles.queuePanelCover} src={upcomingSong.album.cover_medium} alt="" loading="lazy" />
                   <span className={styles.queuePanelText}>
@@ -102,6 +103,15 @@ function QueuePanel({ queue, currentSongIndex, upcomingSongIndexes, onSelectSong
                     </span>
                   </span>
                   <span className={styles.queuePanelDuration}>{formatTrackTime(upcomingSong.duration)}</span>
+                </button>
+                <button
+                  type="button"
+                  className={styles.queuePanelRemove}
+                  aria-label={`Rimuovi ${upcomingSong.title} dalla coda`}
+                  title="Rimuovi dalla coda"
+                  onClick={() => onRemoveSong(songIndex)}
+                >
+                  <LuX aria-hidden="true" />
                 </button>
               </li>
             )

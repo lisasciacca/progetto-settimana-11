@@ -12,6 +12,7 @@ import {
 } from '../../store/likedSlice'
 import { playQueue } from '../../store/playerSlice'
 import { selectSavedAlbums } from '../../store/savedAlbumsSlice'
+import { showToast } from '../../store/toastSlice'
 import { formatTotalDuration } from '../../utils/formatDuration'
 import sectionStyles from '../../styles/Section.module.css'
 import buttonStyles from '../../styles/Buttons.module.css'
@@ -60,7 +61,10 @@ function Favorites() {
                 <button
                   type="button"
                   className={`${buttonStyles.actionButton} ${buttonStyles.actionButtonSecondary}`}
-                  onClick={() => dispatch(clearLikedSongs())}
+                  onClick={() => {
+                    dispatch(clearLikedSongs())
+                    dispatch(showToast('Preferiti svuotati'))
+                  }}
                 >
                   <LuTrash2 aria-hidden="true" />
                   Svuota
