@@ -1104,6 +1104,7 @@
 
 .carousel {
   position: relative;
+  padding: 0 3rem;
 }
 
 .carousel-track {
@@ -1124,8 +1125,8 @@
 }
 
 .carousel-item-card {
-  flex: 0 0 10rem;
-  width: 10rem;
+  flex: 0 0 9rem;
+  width: 9rem;
   min-width: 0;
   scroll-snap-align: start;
 }
@@ -1155,7 +1156,8 @@
 
 .carousel-arrow {
   position: absolute;
-  top: 35%;
+  top: 4.5rem;
+  transform: translateY(-50%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1173,11 +1175,11 @@
 }
 
 .carousel-arrow-left {
-  left: -0.5rem;
+  left: 0.25rem;
 }
 
 .carousel-arrow-right {
-  right: -0.5rem;
+  right: 0.25rem;
 }
 
 .carousel:hover .carousel-arrow,
@@ -1190,6 +1192,10 @@
 }
 
 @media (hover: none) {
+  .carousel {
+    padding: 0;
+  }
+
   .carousel-arrow {
     display: none;
   }
