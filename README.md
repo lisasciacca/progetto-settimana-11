@@ -21,6 +21,7 @@ Applicazione web per la ricerca e l'ascolto di brani musicali, sviluppata con Re
 
 ## 📑 Indice
 
+- [Anteprime](#-anteprime)
 - [Aspetto grafico e layout](#-aspetto-grafico-e-layout)
 - [Funzionalità](#-funzionalità)
 - [Extra e dettagli](#-extra-e-dettagli)
@@ -35,6 +36,16 @@ Applicazione web per la ricerca e l'ascolto di brani musicali, sviluppata con Re
 - [Risoluzione dei problemi](#-risoluzione-dei-problemi)
 - [Organizzazione del lavoro](#-organizzazione-del-lavoro)
 - [Realizzato da](#-realizzato-da)
+
+---
+
+## 🖼️ Anteprime
+
+| Home (PC) | Pagina Artista (PC) |
+| :---: | :---: |
+| ![Home su PC con il banner e il player](https://raw.githubusercontent.com/lisasciacca/progetto-settimana-11/main/docs/home-desktop.png) | ![Pagina di un artista su PC](https://raw.githubusercontent.com/lisasciacca/progetto-settimana-11/main/docs/artista-desktop.png) |
+| **Tablet** | **Mobile** |
+| ![Home su tablet](https://raw.githubusercontent.com/lisasciacca/progetto-settimana-11/main/docs/home-tablet.jpeg) | ![Home su smartphone](https://raw.githubusercontent.com/lisasciacca/progetto-settimana-11/main/docs/home-mobile.jpeg) |
 
 ---
 
