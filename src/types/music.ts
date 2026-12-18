@@ -23,3 +23,8 @@ export interface SearchResponse {
   data: Song[]
   total: number
 }
+
+export interface AlbumWithArtist {
+  album: Album
+  artist: Artist
+}

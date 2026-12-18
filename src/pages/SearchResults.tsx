@@ -1,12 +1,23 @@
 import { useEffect, useState } from 'react'
 import { Alert, Button, ButtonGroup, Col, Row, Spinner } from 'react-bootstrap'
 import { useSearchParams } from 'react-router-dom'
+import AlbumCard from '../components/AlbumCard'
+import ArtistCard from '../components/ArtistCard'
 import SongCard from '../components/SongCard'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import { playQueue } from '../store/playerSlice'
 import { searchSongs } from '../store/searchSlice'
+import { getUniqueAlbums, getUniqueArtists } from '../utils/groupSearchResults'
 import { songSortOptions, sortSongs } from '../utils/sortSongs'
 import type { SongSortCriteria } from '../utils/sortSongs'
+
+type SearchFilter = 'songs' | 'artists' | 'albums'
+
+const searchFilterOptions: { filter: SearchFilter; label: string }[] = [
+  { filter: 'songs', label: 'Brani' },
+  { filter: 'artists', label: 'Artisti' },
+  { filter: 'albums', label: 'Album' },
+]
 
 function SearchResults() {
   const dispatch = useAppDispatch()
@@ -14,6 +25,7 @@ function SearchResults() {
   const searchQuery = searchParams.get('q') ?? ''
   const { songs, status, errorMessage } = useAppSelector((state) => state.search)
   const [sortCriteria, setSortCriteria] = useState<SongSortCriteria>('relevance')
+  const [activeFilter, setActiveFilter] = useState<SearchFilter>('songs')
 
   useEffect(() => {
     if (searchQuery === '') {
@@ -32,6 +44,8 @@ function SearchResults() {
   }
 
   const sortedSongs = sortSongs(songs, sortCriteria)
+  const uniqueArtists = getUniqueArtists(songs)
+  const uniqueAlbums = getUniqueAlbums(songs)
 
   return (
     <section>
@@ -50,6 +64,24 @@ function SearchResults() {
       )}
 
       {songs.length > 0 && (
+        <div className="filter-chips" role="group" aria-label="Filtra i risultati">
+          {searchFilterOptions.map((filterOption) => (
+            <button
+              key={filterOption.filter}
+              type="button"
+              className={
+                activeFilter === filterOption.filter ? 'filter-chip filter-chip-active' : 'filter-chip'
+              }
+              aria-pressed={activeFilter === filterOption.filter}
+              onClick={() => setActiveFilter(filterOption.filter)}
+            >
+              {filterOption.label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {songs.length > 0 && activeFilter === 'songs' && (
         <ButtonGroup className="mb-3" role="group" aria-label="Ordina i risultati per">
           {songSortOptions.map((sortOption) => (
             <Button
@@ -66,14 +98,29 @@ function SearchResults() {
       )}
 
       <Row xs={2} md={3} xl={4} className="g-3">
-        {sortedSongs.map((song, songIndex) => (
-          <Col key={song.id}>
-            <SongCard
-              song={song}
-              onPlay={() => dispatch(playQueue({ songs: sortedSongs, startIndex: songIndex }))}
-            />
-          </Col>
-        ))}
+        {activeFilter === 'songs' &&
+          sortedSongs.map((song, songIndex) => (
+            <Col key={song.id}>
+              <SongCard
+                song={song}
+                onPlay={() => dispatch(playQueue({ songs: sortedSongs, startIndex: songIndex }))}
+              />
+            </Col>
+          ))}
+
+        {activeFilter === 'artists' &&
+          uniqueArtists.map((artist) => (
+            <Col key={artist.id}>
+              <ArtistCard artist={artist} />
+            </Col>
+          ))}
+
+        {activeFilter === 'albums' &&
+          uniqueAlbums.map((albumWithArtist) => (
+            <Col key={albumWithArtist.album.id}>
+              <AlbumCard albumWithArtist={albumWithArtist} />
+            </Col>
+          ))}
       </Row>
     </section>
   )
