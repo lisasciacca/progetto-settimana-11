@@ -1,10 +1,24 @@
 import type { Album, AlbumWithArtist, Artist, Song } from '../types/music'
 
-export function getUniqueArtists(songs: Song[]): Artist[] {
+export function removeAccents(text: string): string {
+  return text.normalize('NFD').replace(/\p{M}/gu, '')
+}
+
+export function normalizeText(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[^\p{L}\p{N}]/gu, '')
+}
+
+export function getUniqueArtists(songs: Song[], searchQuery: string): Artist[] {
   const artistsById = new Map<number, Artist>()
+  const normalizedSearchQuery = normalizeText(searchQuery)
 
   songs.forEach((song) => {
-    if (!artistsById.has(song.artist.id)) {
+    const isArtistNameMatching = normalizeText(song.artist.name).includes(normalizedSearchQuery)
+
+    if (isArtistNameMatching && !artistsById.has(song.artist.id)) {
       artistsById.set(song.artist.id, song.artist)
     }
   })

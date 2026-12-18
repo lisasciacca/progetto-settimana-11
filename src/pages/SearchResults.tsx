@@ -44,7 +44,7 @@ function SearchResults() {
   }
 
   const sortedSongs = sortSongs(songs, sortCriteria)
-  const uniqueArtists = getUniqueArtists(songs)
+  const uniqueArtists = getUniqueArtists(songs, searchQuery)
   const uniqueAlbums = getUniqueAlbums(songs)
 
   return (
