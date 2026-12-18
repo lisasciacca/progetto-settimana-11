@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { Form } from 'react-bootstrap'
-import { LuPause, LuPlay, LuRepeat, LuSkipBack, LuSkipForward, LuVolume2 } from 'react-icons/lu'
+import { LuPause, LuPlay, LuRepeat, LuShuffle, LuSkipBack, LuSkipForward, LuVolume2 } from 'react-icons/lu'
 import ExplicitBadge from './ExplicitBadge'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import {
@@ -12,6 +12,7 @@ import {
   setVolume,
   togglePlayback,
   toggleRepeat,
+  toggleShuffle,
 } from '../store/playerSlice'
 import { formatTrackTime } from '../utils/formatDuration'
 
@@ -21,7 +22,7 @@ function Player() {
   const dispatch = useAppDispatch()
   const audioRef = useRef<HTMLAudioElement>(null)
   const currentSong = useAppSelector(selectCurrentSong)
-  const { queue, currentSongIndex, isPlaying, isRepeatEnabled, volume } = useAppSelector(
+  const { queue, currentSongIndex, isPlaying, isRepeatEnabled, isShuffleEnabled, volume } = useAppSelector(
     (state) => state.player,
   )
   const [currentTime, setCurrentTime] = useState(0)
@@ -127,6 +128,15 @@ function Player() {
 
       <div className="player-controls">
         <div className="player-buttons">
+          <button
+            type="button"
+            className={isShuffleEnabled ? 'player-button player-button-active' : 'player-button'}
+            aria-label="Riproduzione casuale"
+            aria-pressed={isShuffleEnabled}
+            onClick={() => dispatch(toggleShuffle())}
+          >
+            <LuShuffle aria-hidden="true" />
+          </button>
           <button type="button" className="player-button" aria-label="Brano precedente" onClick={handlePreviousClick}>
             <LuSkipBack aria-hidden="true" />
           </button>

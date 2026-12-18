@@ -8,6 +8,8 @@ interface PlayerState {
   currentSongIndex: number | null
   isPlaying: boolean
   isRepeatEnabled: boolean
+  isShuffleEnabled: boolean
+  playedSongIndexes: number[]
   volume: number
 }
 
@@ -16,7 +18,13 @@ const initialState: PlayerState = {
   currentSongIndex: null,
   isPlaying: false,
   isRepeatEnabled: false,
+  isShuffleEnabled: false,
+  playedSongIndexes: [],
   volume: 0.25,
+}
+
+function pickRandomItem(items: number[]): number {
+  return items[Math.floor(Math.random() * items.length)]
 }
 
 const playerSlice = createSlice({
@@ -26,6 +34,7 @@ const playerSlice = createSlice({
     playQueue: (state, action: PayloadAction<{ songs: Song[]; startIndex: number }>) => {
       state.queue = action.payload.songs
       state.currentSongIndex = action.payload.startIndex
+      state.playedSongIndexes = [action.payload.startIndex]
       state.isPlaying = true
     },
     togglePlayback: (state) => {
@@ -41,13 +50,43 @@ const playerSlice = createSlice({
         return
       }
 
-      if (state.currentSongIndex > 0) {
+      if (state.isShuffleEnabled) {
+        // Go back to the song played before this one, if there is one
+        if (state.playedSongIndexes.length > 1) {
+          state.playedSongIndexes.pop()
+          state.currentSongIndex = state.playedSongIndexes[state.playedSongIndexes.length - 1]
+        }
+      } else if (state.currentSongIndex > 0) {
         state.currentSongIndex -= 1
       }
       state.isPlaying = true
     },
     playNextSong: (state) => {
       if (state.currentSongIndex === null) {
+        return
+      }
+
+      if (state.isShuffleEnabled) {
+        const allSongIndexes = state.queue.map((_song, songIndex) => songIndex)
+        const notPlayedSongIndexes = allSongIndexes.filter(
+          (songIndex) => !state.playedSongIndexes.includes(songIndex),
+        )
+
+        if (notPlayedSongIndexes.length > 0) {
+          const nextSongIndex = pickRandomItem(notPlayedSongIndexes)
+          state.currentSongIndex = nextSongIndex
+          state.playedSongIndexes.push(nextSongIndex)
+          state.isPlaying = true
+        } else if (state.isRepeatEnabled) {
+          // Every song has been played: start a new round, avoiding the song that just ended
+          const otherSongIndexes = allSongIndexes.filter((songIndex) => songIndex !== state.currentSongIndex)
+          const nextSongIndex = pickRandomItem(otherSongIndexes.length > 0 ? otherSongIndexes : allSongIndexes)
+          state.currentSongIndex = nextSongIndex
+          state.playedSongIndexes = [nextSongIndex]
+          state.isPlaying = true
+        } else {
+          state.isPlaying = false
+        }
         return
       }
 
@@ -66,6 +105,11 @@ const playerSlice = createSlice({
     toggleRepeat: (state) => {
       state.isRepeatEnabled = !state.isRepeatEnabled
     },
+    toggleShuffle: (state) => {
+      state.isShuffleEnabled = !state.isShuffleEnabled
+      // A new random round starts from the song that is playing now
+      state.playedSongIndexes = state.currentSongIndex === null ? [] : [state.currentSongIndex]
+    },
     setVolume: (state, action: PayloadAction<number>) => {
       state.volume = action.payload
     },
@@ -79,6 +123,7 @@ export const {
   playPreviousSong,
   playNextSong,
   toggleRepeat,
+  toggleShuffle,
   setVolume,
 } = playerSlice.actions
 
