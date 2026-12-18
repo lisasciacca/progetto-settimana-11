@@ -585,3 +585,31 @@
     animation: none;
   }
 }
+
+.play-button {
+  opacity: 0;
+  transform: translateY(0.5rem);
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+
+.song-card:hover .play-button,
+.play-button:focus-visible,
+.play-button-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  .play-button {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .play-button {
+    transition: none;
+  }
+}

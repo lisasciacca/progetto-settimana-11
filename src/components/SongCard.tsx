@@ -36,7 +36,7 @@ function SongCard({ song, onPlay }: SongCardProps) {
         )}
         <button
           type="button"
-          className="play-button"
+          className={isCurrentSong ? 'play-button play-button-visible' : 'play-button'}
           aria-label={isSongPlaying ? `Metti in pausa ${song.title}` : `Riproduci ${song.title}`}
           onClick={isCurrentSong ? () => dispatch(togglePlayback()) : onPlay}
         >
