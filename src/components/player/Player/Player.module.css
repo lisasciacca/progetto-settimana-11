@@ -231,8 +231,10 @@
   .playerVolume {
       display: none;
     }
+}
 
-  /* Title, artist and time on one line: the title gives way first and scrolls when it is too long */
+/* Tablet: title, artist and time on one line; the title gives way first and scrolls when it is too long */
+@media (min-width: 576px) and (max-width: 1199.98px) {
   .playerSongText {
       display: flex;
       flex: 1;
