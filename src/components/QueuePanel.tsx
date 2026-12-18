@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { LuX } from 'react-icons/lu'
+import { LuTrash2, LuX } from 'react-icons/lu'
 import type { Song } from '../types/music'
 import { formatTrackTime } from '../utils/formatDuration'
 import ExplicitBadge from './ExplicitBadge'
@@ -9,10 +9,11 @@ interface QueuePanelProps {
   currentSongIndex: number
   upcomingSongIndexes: number[]
   onSelectSong: (songIndex: number) => void
+  onClearQueue: () => void
   onClose: () => void
 }
 
-function QueuePanel({ queue, currentSongIndex, upcomingSongIndexes, onSelectSong, onClose }: QueuePanelProps) {
+function QueuePanel({ queue, currentSongIndex, upcomingSongIndexes, onSelectSong, onClearQueue, onClose }: QueuePanelProps) {
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -56,7 +57,15 @@ function QueuePanel({ queue, currentSongIndex, upcomingSongIndexes, onSelectSong
         </li>
       </ul>
 
-      <h3 className="queue-panel-label">Prossimi</h3>
+      <div className="queue-panel-upcoming-header">
+        <h3 className="queue-panel-label">Prossimi</h3>
+        {upcomingSongIndexes.length > 0 && (
+          <button type="button" className="queue-panel-clear" onClick={onClearQueue}>
+            <LuTrash2 aria-hidden="true" />
+            Svuota coda
+          </button>
+        )}
+      </div>
       {upcomingSongIndexes.length === 0 ? (
         <p className="queue-panel-empty">Nessun altro brano in coda.</p>
       ) : (

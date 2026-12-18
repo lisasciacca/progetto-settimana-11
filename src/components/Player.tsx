@@ -10,6 +10,7 @@ import {
   pausePlayback,
   playNextSong,
   playPreviousSong,
+  clearUpcomingSongs,
   playQueue,
   selectCurrentSong,
   setVolume,
@@ -240,6 +241,7 @@ function Player() {
           currentSongIndex={currentSongIndex}
           upcomingSongIndexes={upcomingSongIndexes}
           onSelectSong={(songIndex) => dispatch(playQueue({ songs: queue, startIndex: songIndex }))}
+          onClearQueue={() => dispatch(clearUpcomingSongs())}
           onClose={() => setIsQueueOpen(false)}
         />
       )}

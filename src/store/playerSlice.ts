@@ -49,6 +49,33 @@ const playerSlice = createSlice({
 
       state.queue.push(action.payload)
     },
+    clearUpcomingSongs: (state) => {
+      if (state.currentSongIndex === null) {
+        return
+      }
+
+      const currentSongIndex = state.currentSongIndex
+      const songIndexesToKeep = state.isShuffleEnabled
+        ? new Set([...state.playedSongIndexes, currentSongIndex])
+        : new Set(state.queue.map((_song, songIndex) => songIndex).filter((songIndex) => songIndex <= currentSongIndex))
+
+      // Removing songs changes the position of the ones after them, so the saved positions are recalculated
+      const newIndexByOldIndex = new Map<number, number>()
+      const keptSongs: Song[] = []
+      state.queue.forEach((queuedSong, oldIndex) => {
+        if (songIndexesToKeep.has(oldIndex)) {
+          newIndexByOldIndex.set(oldIndex, keptSongs.length)
+          keptSongs.push(queuedSong)
+        }
+      })
+
+      state.queue = keptSongs
+      state.currentSongIndex = newIndexByOldIndex.get(currentSongIndex) ?? null
+      state.playedSongIndexes = state.playedSongIndexes.flatMap((oldIndex) => {
+        const newIndex = newIndexByOldIndex.get(oldIndex)
+        return newIndex === undefined ? [] : [newIndex]
+      })
+    },
     togglePlayback: (state) => {
       if (state.currentSongIndex !== null) {
         state.isPlaying = !state.isPlaying
@@ -128,6 +155,7 @@ const playerSlice = createSlice({
 export const {
   playQueue,
   addSongToQueue,
+  clearUpcomingSongs,
   togglePlayback,
   pausePlayback,
   playPreviousSong,
