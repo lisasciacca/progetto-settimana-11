@@ -22,6 +22,13 @@ export function loadState(): Partial<RootState> | undefined {
       loadedState.savedAlbums = parsedState.savedAlbums
     }
 
+    if (
+      Array.isArray(parsedState?.searchHistory?.searchTerms) &&
+      parsedState.searchHistory.searchTerms.every((searchTerm: unknown) => typeof searchTerm === 'string')
+    ) {
+      loadedState.searchHistory = parsedState.searchHistory
+    }
+
     return loadedState
   } catch {
     return undefined
@@ -30,7 +37,13 @@ export function loadState(): Partial<RootState> | undefined {
 
 export function saveState(state: RootState) {
   try {
-    localStorage.setItem(storageKey, JSON.stringify({ liked: state.liked, recent: state.recent, savedAlbums: state.savedAlbums }))
+    const stateToSave = {
+      liked: state.liked,
+      recent: state.recent,
+      savedAlbums: state.savedAlbums,
+      searchHistory: state.searchHistory,
+    }
+    localStorage.setItem(storageKey, JSON.stringify(stateToSave))
   } catch {
     // Saving is optional: if the storage is full or blocked, the app keeps working
   }

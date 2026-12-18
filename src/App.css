@@ -1768,3 +1768,73 @@
     font-size: 2rem;
   }
 }
+
+.search-field {
+  position: relative;
+}
+
+.search-history {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  left: 0;
+  z-index: 20;
+  padding: 0.4rem;
+  border-radius: 0.75rem;
+  background-color: var(--color-surface);
+  box-shadow: 0 0.5rem 1.5rem var(--color-shadow);
+}
+
+.search-history-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.search-history-option {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.5rem;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.search-history-option-highlighted {
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+.search-history-icon {
+  flex: none;
+}
+
+.search-history-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-history-remove {
+  display: flex;
+  flex: none;
+  padding: 0.2rem;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.search-history-remove:hover {
+  color: var(--color-accent);
+}
+
+.search-history-clear {
+  margin-top: 0.25rem;
+  border-top: 0.0625rem solid color-mix(in oklch, var(--color-text) 12%, transparent);
+  border-radius: 0 0 0.5rem 0.5rem;
+}
