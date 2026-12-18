@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { Form } from 'react-bootstrap'
-import { LuListMusic, LuPause, LuPlay, LuRepeat1, LuShuffle, LuSkipBack, LuSkipForward, LuVolume2, LuVolumeX } from 'react-icons/lu'
+import { LuChevronDown, LuChevronUp, LuListMusic, LuPause, LuPlay, LuRepeat1, LuShuffle, LuSkipBack, LuSkipForward, LuVolume2, LuVolumeX } from 'react-icons/lu'
 import { Link } from 'react-router-dom'
 import ExplicitBadge from '../../common/ExplicitBadge'
 import QueuePanel from '../QueuePanel'
@@ -29,6 +29,7 @@ import {
 } from '../../../store/playerSlice'
 import { showToast } from '../../../store/toastSlice'
 import { formatTrackTime } from '../../../utils/formatDuration'
+import { loadIsPlayerHidden, saveIsPlayerHidden } from '../../../utils/playerVisibilityPreference'
 import CoverImage from '../../common/CoverImage'
 import ScrollingText from '../../common/ScrollingText'
 import cardStyles from '../../../styles/Card.module.css'
@@ -46,6 +47,7 @@ function Player() {
   )
   const [currentTime, setCurrentTime] = useState(0)
   const [songDuration, setSongDuration] = useState(0)
+  const [isPlayerHidden, setIsPlayerHidden] = useState(loadIsPlayerHidden)
   const currentSongId = currentSong?.id
   const currentSongPreview = currentSong?.preview
 
@@ -67,6 +69,19 @@ function Player() {
       audioElement.pause()
     }
   }, [currentSongId, currentSongPreview, isPlaying, dispatch])
+
+  const changePlayerHidden = (shouldHide: boolean) => {
+    setIsPlayerHidden(shouldHide)
+    saveIsPlayerHidden(shouldHide)
+  }
+
+  // The queue opens inside the player, so opening it from the menus shows the player again
+  useEffect(() => {
+    if (isQueueOpen) {
+      setIsPlayerHidden(false)
+      saveIsPlayerHidden(false)
+    }
+  }, [isQueueOpen])
 
   useEffect(() => {
     if (audioRef.current !== null) {
@@ -183,7 +198,35 @@ function Player() {
   }
 
   return (
-    <footer className={styles.player}>
+    <>
+    {isPlayerHidden && (
+      <button
+        type="button"
+        className={isPlaying ? `${styles.playerShowButton} ${styles.playerShowButtonPlaying}` : styles.playerShowButton}
+        aria-label="Mostra il player"
+        title="Mostra il player"
+        onClick={() => changePlayerHidden(false)}
+      >
+        <CoverImage
+          className={styles.playerShowButtonCover}
+          src={currentSong.album.cover_medium}
+          alt=""
+        />
+        <span className={styles.playerShowButtonBadge} aria-hidden="true">
+          <LuChevronUp />
+        </span>
+      </button>
+    )}
+    <footer className={isPlayerHidden ? `${styles.player} ${styles.playerHidden}` : styles.player}>
+      <button
+        type="button"
+        className={styles.playerHideButton}
+        aria-label="Nascondi il player"
+        title="Nascondi il player"
+        onClick={() => changePlayerHidden(true)}
+      >
+        <LuChevronDown aria-hidden="true" />
+      </button>
       <audio
         ref={audioRef}
         src={currentSong.preview}
@@ -329,6 +372,7 @@ function Player() {
         />
       </div>
     </footer>
+    </>
   )
 }
 
