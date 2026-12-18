@@ -50,8 +50,10 @@
 }
 
 @media (max-width: 1199.98px) {
+  /* The header takes only its own height; the free space of short pages goes to the content */
   .appLayout {
       grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr);
     }
 
   .sidebar {
