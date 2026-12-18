@@ -46,6 +46,15 @@ function SongCard({ song, onPlay }: SongCardProps) {
             <LuPlay aria-hidden="true" fill="currentColor" className="play-button-icon" />
           )}
         </button>
+        <button
+          type="button"
+          className={isLiked ? 'like-button like-button-active' : 'like-button'}
+          aria-pressed={isLiked}
+          aria-label={isLiked ? `Rimuovi ${song.title} dai preferiti` : `Aggiungi ${song.title} ai preferiti`}
+          onClick={() => dispatch(toggleLikedSong(song))}
+        >
+          <LuHeart aria-hidden="true" fill={isLiked ? 'currentColor' : 'none'} />
+        </button>
       </div>
       <h3 className="song-card-title">{song.title}</h3>
       <p className="song-card-artist">
@@ -53,15 +62,6 @@ function SongCard({ song, onPlay }: SongCardProps) {
           {song.artist.name}
         </Link>
       </p>
-      <button
-        type="button"
-        className={isLiked ? 'like-button like-button-active' : 'like-button'}
-        aria-pressed={isLiked}
-        aria-label={isLiked ? `Rimuovi ${song.title} dai preferiti` : `Aggiungi ${song.title} ai preferiti`}
-        onClick={() => dispatch(toggleLikedSong(song))}
-      >
-        <LuHeart aria-hidden="true" fill={isLiked ? 'currentColor' : 'none'} />
-      </button>
     </article>
   )
 }
