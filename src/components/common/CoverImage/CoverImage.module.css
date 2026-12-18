@@ -3,8 +3,9 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  background: var(--gradient-accent);
-  color: var(--color-on-accent);
+  /* A muted color, so the placeholder is not mistaken for the pink play button */
+  background-color: var(--color-cover-placeholder);
+  color: var(--color-accent);
 }
 
 .coverPlaceholder svg {
