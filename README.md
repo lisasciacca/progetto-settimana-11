@@ -2,6 +2,8 @@
 
 Applicazione web per la ricerca e l'ascolto di brani musicali, sviluppata con React e Redux. I dati arrivano dall'API di Deezer.
 
+🔗 **Demo online:** [musichaze.vercel.app](https://musichaze.vercel.app)
+
 ![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
