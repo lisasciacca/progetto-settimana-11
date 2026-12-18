@@ -1,0 +1,27 @@
+import { useEffect } from 'react'
+import SongSection from '../components/SongSection'
+import { useAppDispatch, useAppSelector } from '../store/hooks'
+import { fetchGenreSongs, homeGenres } from '../store/homeSlice'
+
+function Home() {
+  const dispatch = useAppDispatch()
+  const songsByGenre = useAppSelector((state) => state.home.songsByGenre)
+
+  useEffect(() => {
+    for (const genre of homeGenres) {
+      if (songsByGenre[genre.genreId].status === 'idle') {
+        dispatch(fetchGenreSongs(genre))
+      }
+    }
+  }, [dispatch, songsByGenre])
+
+  return (
+    <div>
+      {homeGenres.map((genre) => (
+        <SongSection key={genre.genreId} title={genre.title} genreState={songsByGenre[genre.genreId]} />
+      ))}
+    </div>
+  )
+}
+
+export default Home
