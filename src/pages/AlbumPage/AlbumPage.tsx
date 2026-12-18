@@ -1,4 +1,5 @@
-import { Alert, Spinner } from 'react-bootstrap'
+import { Alert } from 'react-bootstrap'
+import LoadingSpinner from '../../components/common/LoadingSpinner'
 import { LuHeart, LuPlay } from 'react-icons/lu'
 import { Link, useParams } from 'react-router-dom'
 import SongRow from '../../components/cards/SongRow'
@@ -28,7 +29,7 @@ function AlbumPage() {
   useDocumentTitle(album?.title)
 
   if (isLoading) {
-    return <Spinner animation="border" role="status" />
+    return <LoadingSpinner />
   }
 
   if (isError || !album) {

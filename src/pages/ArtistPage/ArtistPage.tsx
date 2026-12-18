@@ -1,4 +1,5 @@
-import { Alert, Spinner } from 'react-bootstrap'
+import { Alert } from 'react-bootstrap'
+import LoadingSpinner from '../../components/common/LoadingSpinner'
 import { LuPlay } from 'react-icons/lu'
 import { useParams } from 'react-router-dom'
 import AlbumCard from '../../components/cards/AlbumCard'
@@ -28,7 +29,7 @@ function ArtistPage() {
   useDocumentTitle(artist?.name)
 
   if (isLoading) {
-    return <Spinner animation="border" role="status" />
+    return <LoadingSpinner />
   }
 
   if (isError || !artist) {

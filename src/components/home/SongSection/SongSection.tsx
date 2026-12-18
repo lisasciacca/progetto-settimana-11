@@ -1,4 +1,5 @@
-import { Alert, Spinner } from 'react-bootstrap'
+import { Alert } from 'react-bootstrap'
+import LoadingSpinner from '../../common/LoadingSpinner'
 import { useExplicitFilter } from '../../../context/explicitFilterContext'
 import { useAppDispatch } from '../../../store/hooks'
 import { songsPerGenre } from '../../../store/homeSlice'
@@ -23,7 +24,7 @@ function SongSection({ title, genreState }: SongSectionProps) {
     <section className={sectionStyles.songSection}>
       <h2 className={sectionStyles.sectionTitle}>{title}</h2>
 
-      {genreState.status === 'loading' && <Spinner animation="border" role="status" />}
+      {genreState.status === 'loading' && <LoadingSpinner />}
 
       {genreState.status === 'failed' && (
         <Alert variant="danger">Non è stato possibile caricare i brani. Riprova più tardi.</Alert>

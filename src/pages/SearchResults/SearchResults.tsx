@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Alert, Col, Row, Spinner } from 'react-bootstrap'
+import { Alert, Col, Row } from 'react-bootstrap'
+import LoadingSpinner from '../../components/common/LoadingSpinner'
 import { useSearchParams } from 'react-router-dom'
 import AlbumCard from '../../components/cards/AlbumCard'
 import ArtistCard from '../../components/cards/ArtistCard'
@@ -61,7 +62,7 @@ function SearchResults() {
     <section>
       <h1 className={sectionStyles.pageTitle}>Risultati per “{searchQuery}”</h1>
 
-      {status === 'loading' && <Spinner animation="border" role="status" />}
+      {status === 'loading' && <LoadingSpinner />}
 
       {status === 'failed' && (
         <Alert variant="danger">
