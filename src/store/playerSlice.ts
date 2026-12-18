@@ -77,13 +77,6 @@ const playerSlice = createSlice({
           state.currentSongIndex = nextSongIndex
           state.playedSongIndexes.push(nextSongIndex)
           state.isPlaying = true
-        } else if (state.isRepeatEnabled) {
-          // Every song has been played: start a new round, avoiding the song that just ended
-          const otherSongIndexes = allSongIndexes.filter((songIndex) => songIndex !== state.currentSongIndex)
-          const nextSongIndex = pickRandomItem(otherSongIndexes.length > 0 ? otherSongIndexes : allSongIndexes)
-          state.currentSongIndex = nextSongIndex
-          state.playedSongIndexes = [nextSongIndex]
-          state.isPlaying = true
         } else {
           state.isPlaying = false
         }
@@ -94,9 +87,6 @@ const playerSlice = createSlice({
 
       if (state.currentSongIndex < lastSongIndex) {
         state.currentSongIndex += 1
-        state.isPlaying = true
-      } else if (state.isRepeatEnabled) {
-        state.currentSongIndex = 0
         state.isPlaying = true
       } else {
         state.isPlaying = false

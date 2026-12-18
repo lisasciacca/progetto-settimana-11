@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { Form } from 'react-bootstrap'
-import { LuPause, LuPlay, LuRepeat, LuShuffle, LuSkipBack, LuSkipForward, LuVolume2 } from 'react-icons/lu'
+import { LuPause, LuPlay, LuRepeat1, LuShuffle, LuSkipBack, LuSkipForward, LuVolume2 } from 'react-icons/lu'
 import ExplicitBadge from './ExplicitBadge'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import {
@@ -22,7 +22,7 @@ function Player() {
   const dispatch = useAppDispatch()
   const audioRef = useRef<HTMLAudioElement>(null)
   const currentSong = useAppSelector(selectCurrentSong)
-  const { queue, currentSongIndex, isPlaying, isRepeatEnabled, isShuffleEnabled, volume } = useAppSelector(
+  const { currentSongIndex, isPlaying, isRepeatEnabled, isShuffleEnabled, volume } = useAppSelector(
     (state) => state.player,
   )
   const [currentTime, setCurrentTime] = useState(0)
@@ -75,7 +75,7 @@ function Player() {
 
   const handleSongEnded = () => {
     const audioElement = audioRef.current
-    if (audioElement !== null && isRepeatEnabled && queue.length === 1) {
+    if (audioElement !== null && isRepeatEnabled) {
       audioElement.currentTime = 0
       audioElement.play()
       return
@@ -158,11 +158,11 @@ function Player() {
           <button
             type="button"
             className={isRepeatEnabled ? 'player-button player-button-active' : 'player-button'}
-            aria-label="Ripeti"
+            aria-label="Ripeti brano"
             aria-pressed={isRepeatEnabled}
             onClick={() => dispatch(toggleRepeat())}
           >
-            <LuRepeat aria-hidden="true" />
+            <LuRepeat1 aria-hidden="true" />
           </button>
         </div>
 
