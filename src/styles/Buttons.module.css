@@ -11,6 +11,8 @@
 
 .actionButtonPrimary {
   background: var(--gradient-accent);
+  /* The gradient also covers the transparent border, so it does not repeat as a pink strip on the right */
+  background-origin: border-box;
   color: var(--color-on-accent);
   font-weight: 700;
 }
