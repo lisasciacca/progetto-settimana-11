@@ -20,6 +20,9 @@ function Layout() {
 
   return (
     <div className={isSidebarCollapsed ? `${styles.appLayout} ${styles.appLayoutCollapsed}` : styles.appLayout}>
+      <a href="#main-content" className={styles.skipLink}>
+        Vai al contenuto
+      </a>
       <header className={styles.mobileBar}>
         <Logo />
         <NavigationLinks isCollapsed={false} isHorizontal />
@@ -58,7 +61,7 @@ function Layout() {
         )}
         <NavigationLinks isCollapsed={isSidebarCollapsed} />
       </aside>
-      <main className={styles.mainContent}>
+      <main id="main-content" tabIndex={-1} className={styles.mainContent}>
         <Outlet />
       </main>
       <Player />

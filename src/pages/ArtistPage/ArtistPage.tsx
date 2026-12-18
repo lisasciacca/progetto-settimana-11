@@ -12,6 +12,7 @@ import CoverImage from '../../components/common/CoverImage'
 import sectionStyles from '../../styles/Section.module.css'
 import buttonStyles from '../../styles/Buttons.module.css'
 import styles from './ArtistPage.module.css'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import songRowStyles from '../../components/cards/SongRow/SongRow.module.css'
 
 function ArtistPage() {
@@ -20,6 +21,8 @@ function ArtistPage() {
   const { data: artist, isLoading, isError } = useGetArtistQuery(artistId)
   const { data: topSongsWithoutArtist = [] } = useGetArtistTopSongsQuery(artistId)
   const { data: artistAlbums = [] } = useGetArtistAlbumsQuery(artistId)
+
+  useDocumentTitle(artist?.name)
 
   if (isLoading) {
     return <Spinner animation="border" role="status" />
@@ -37,7 +40,7 @@ function ArtistPage() {
         <CoverImage className={styles.artistBannerPicture} icon="person" src={artist.picture_xl} alt={`Foto di ${artist.name}`} />
         <div className={styles.artistBannerText}>
           <div className={styles.artistBannerHeading}>
-            <h2 className={`${sectionStyles.pageTitle} ${styles.artistBannerTitle}`}>{artist.name}</h2>
+            <h1 className={`${sectionStyles.pageTitle} ${styles.artistBannerTitle}`}>{artist.name}</h1>
             {topSongs.length > 0 && (
               <button
                 type="button"

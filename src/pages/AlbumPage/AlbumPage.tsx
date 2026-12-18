@@ -12,6 +12,7 @@ import sectionStyles from '../../styles/Section.module.css'
 import buttonStyles from '../../styles/Buttons.module.css'
 import cardStyles from '../../styles/Card.module.css'
 import styles from './AlbumPage.module.css'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import songRowStyles from '../../components/cards/SongRow/SongRow.module.css'
 
 function AlbumPage() {
@@ -19,6 +20,8 @@ function AlbumPage() {
   const { albumId = '' } = useParams()
   const { data: album, isLoading, isError } = useGetAlbumQuery(albumId)
   const isAlbumSaved = useAppSelector((state) => selectIsAlbumSaved(state, album?.id ?? 0))
+
+  useDocumentTitle(album?.title)
 
   if (isLoading) {
     return <Spinner animation="border" role="status" />
@@ -40,7 +43,7 @@ function AlbumPage() {
         />
         <div className={styles.albumHeaderText}>
           <p className={styles.albumHeaderLabel}>Album</p>
-          <h2 className={`${sectionStyles.pageTitle} ${styles.albumHeaderTitle}`}>{album.title}</h2>
+          <h1 className={`${sectionStyles.pageTitle} ${styles.albumHeaderTitle}`}>{album.title}</h1>
           <p className={styles.albumHeaderDetails}>
             <Link to={`/artista/${album.artist.id}`} className={cardStyles.songCardArtistLink}>
               {album.artist.name}

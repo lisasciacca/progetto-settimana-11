@@ -4,10 +4,12 @@ import LikedSongs from '../../components/home/LikedSongs'
 import PopularAlbums from '../../components/home/PopularAlbums'
 import RecentSongs from '../../components/home/RecentSongs'
 import SongSection from '../../components/home/SongSection'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { useAppDispatch, useAppSelector } from '../../store/hooks'
 import { fetchGenreSongs, homeGenres } from '../../store/homeSlice'
 
 function Home() {
+  useDocumentTitle()
   const dispatch = useAppDispatch()
   const songsByGenre = useAppSelector((state) => state.home.songsByGenre)
 
@@ -21,6 +23,7 @@ function Home() {
 
   return (
     <div>
+      <h1 className="visually-hidden">MusicHaze</h1>
       <HeroBanner />
       <RecentSongs />
       {homeGenres.map((genre) => (

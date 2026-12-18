@@ -15,6 +15,7 @@ import { formatTotalDuration } from '../../utils/formatDuration'
 import sectionStyles from '../../styles/Section.module.css'
 import buttonStyles from '../../styles/Buttons.module.css'
 import styles from './Favorites.module.css'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 
 function Favorites() {
   const dispatch = useAppDispatch()
@@ -23,9 +24,11 @@ function Favorites() {
   const likedSongsTotalDuration = useAppSelector(selectLikedSongsTotalDuration)
   const savedAlbums = useAppSelector(selectSavedAlbums)
 
+  useDocumentTitle('Preferiti')
+
   return (
     <section>
-      <h2 className={sectionStyles.pageTitle}>I tuoi preferiti</h2>
+      <h1 className={sectionStyles.pageTitle}>I tuoi preferiti</h1>
 
       {likedSongsCount === 0 && savedAlbums.length === 0 ? (
         <p>

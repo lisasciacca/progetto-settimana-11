@@ -13,6 +13,7 @@ import { sortSongs } from '../../utils/sortSongs'
 import type { SongSortCriteria } from '../../utils/sortSongs'
 import sectionStyles from '../../styles/Section.module.css'
 import styles from './SearchResults.module.css'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 
 type SearchFilter = 'songs' | 'artists' | 'albums'
 
@@ -42,6 +43,8 @@ function SearchResults() {
     }
   }, [dispatch, searchQuery])
 
+  useDocumentTitle(searchQuery === '' ? 'Cerca' : `Risultati per “${searchQuery}”`)
+
   if (searchQuery === '') {
     return <p>Scrivi nel campo di ricerca il nome di un brano o di un artista.</p>
   }
@@ -52,7 +55,7 @@ function SearchResults() {
 
   return (
     <section>
-      <h2 className={sectionStyles.pageTitle}>Risultati per “{searchQuery}”</h2>
+      <h1 className={sectionStyles.pageTitle}>Risultati per “{searchQuery}”</h1>
 
       {status === 'loading' && <Spinner animation="border" role="status" />}
 

@@ -149,3 +149,23 @@
       box-shadow: inset -1px 0 0 var(--color-glass-border);
     }
 }
+
+.skipLink {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  transform: translateY(-200%);
+}
+
+.skipLink:focus {
+  transform: translateY(0);
+}
+
+.mainContent:focus {
+  outline: none;
+}
