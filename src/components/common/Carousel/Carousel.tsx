@@ -79,14 +79,14 @@ function Carousel({ label, children, isGrowingList = false }: CarouselProps) {
   }, [rotation])
 
   // Moves the items already scrolled past to the back of the list
-  const rotateForward = (): boolean => {
+  const rotateForward = (maximumItemsToMove = Infinity): boolean => {
     const trackElement = trackRef.current
     if (trackElement === null || pendingScrollLeftRef.current !== null) {
       return false
     }
 
     const itemStride = getItemStride(trackElement)
-    const itemsToMove = Math.floor((trackElement.scrollLeft + 1) / itemStride)
+    const itemsToMove = Math.min(Math.floor((trackElement.scrollLeft + 1) / itemStride), maximumItemsToMove)
     if (itemsToMove < 1) {
       return false
     }
@@ -97,7 +97,7 @@ function Carousel({ label, children, isGrowingList = false }: CarouselProps) {
   }
 
   // Moves the items hidden on the right to the front of the list
-  const rotateBackward = (): boolean => {
+  const rotateBackward = (maximumItemsToMove = Infinity): boolean => {
     const trackElement = trackRef.current
     if (trackElement === null || pendingScrollLeftRef.current !== null) {
       return false
@@ -105,7 +105,7 @@ function Carousel({ label, children, isGrowingList = false }: CarouselProps) {
 
     const itemStride = getItemStride(trackElement)
     const hiddenWidthOnTheRight = trackElement.scrollWidth - trackElement.clientWidth - trackElement.scrollLeft
-    const itemsToMove = Math.floor((hiddenWidthOnTheRight + 1) / itemStride)
+    const itemsToMove = Math.min(Math.floor((hiddenWidthOnTheRight + 1) / itemStride), maximumItemsToMove)
     if (itemsToMove < 1) {
       return false
     }
@@ -150,6 +150,25 @@ function Carousel({ label, children, isGrowingList = false }: CarouselProps) {
     scrollDirectionRef.current = 0
   }
 
+  // The first swipe towards an edge would have nothing to scroll and would be lost: when a finger touches the track
+  // near an edge, half of the cards on the other side are moved to this one, so there is room on both sides
+  const makeRoomOnBothSides = () => {
+    const trackElement = trackRef.current
+    if (trackElement === null || !canScroll) {
+      return
+    }
+
+    const hiddenWidthOnTheLeft = trackElement.scrollLeft
+    const hiddenWidthOnTheRight = trackElement.scrollWidth - trackElement.clientWidth - trackElement.scrollLeft
+    const halfOfTheItems = (hiddenWidth: number) => Math.floor(hiddenWidth / 2 / getItemStride(trackElement))
+
+    if (hiddenWidthOnTheLeft < trackElement.clientWidth * 0.5 && hiddenWidthOnTheRight > trackElement.clientWidth) {
+      rotateBackward(halfOfTheItems(hiddenWidthOnTheRight))
+    } else if (hiddenWidthOnTheRight < trackElement.clientWidth * 0.5 && hiddenWidthOnTheLeft > trackElement.clientWidth) {
+      rotateForward(halfOfTheItems(hiddenWidthOnTheLeft))
+    }
+  }
+
   const handleScroll = () => {
     const trackElement = trackRef.current
     if (trackElement === null) {
@@ -170,7 +189,9 @@ function Carousel({ label, children, isGrowingList = false }: CarouselProps) {
     <div className={styles.carousel} role="group" aria-label={label}>
       <ul
         className={isGrowingList ? `${styles.carouselTrack} ${styles.carouselTrackGrowing}` : styles.carouselTrack}
-        ref={trackRef}         onScroll={handleScroll}
+        ref={trackRef}
+        onScroll={handleScroll}
+        onTouchStart={makeRoomOnBothSides}
       >
         {rotatedItems.map((item, itemIndex) => (
           <li key={isValidElement(item) && item.key !== null ? item.key : itemIndex} className={styles.carouselItemCard}>
