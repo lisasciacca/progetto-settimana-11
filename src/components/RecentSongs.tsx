@@ -1,6 +1,6 @@
-import { Col, Row } from 'react-bootstrap'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import { playQueue } from '../store/playerSlice'
+import Carousel from './Carousel'
 import SongCard from './SongCard'
 
 function RecentSongs() {
@@ -15,16 +15,16 @@ function RecentSongs() {
     <section className="song-section">
       <h2 className="section-title">Ascoltati di recente</h2>
 
-      <Row xs={2} md={3} xl={4} className="g-3">
+      <Carousel label="Ascoltati di recente">
         {recentSongs.map((recentSong, recentSongIndex) => (
-          <Col key={recentSong.id}>
+          <li key={recentSong.id} className="carousel-item-card">
             <SongCard
               song={recentSong}
               onPlay={() => dispatch(playQueue({ songs: recentSongs, startIndex: recentSongIndex }))}
             />
-          </Col>
+          </li>
         ))}
-      </Row>
+      </Carousel>
     </section>
   )
 }

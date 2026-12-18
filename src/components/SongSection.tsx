@@ -1,7 +1,8 @@
-import { Alert, Col, Row, Spinner } from 'react-bootstrap'
+import { Alert, Spinner } from 'react-bootstrap'
 import { useAppDispatch } from '../store/hooks'
 import type { GenreSongsState } from '../store/homeSlice'
 import { playQueue } from '../store/playerSlice'
+import Carousel from './Carousel'
 import SongCard from './SongCard'
 
 interface SongSectionProps {
@@ -22,16 +23,16 @@ function SongSection({ title, genreState }: SongSectionProps) {
         <Alert variant="danger">Non è stato possibile caricare i brani. Riprova più tardi.</Alert>
       )}
 
-      <Row xs={2} md={3} xl={4} className="g-3">
+      <Carousel label={title}>
         {genreState.songs.map((song, songIndex) => (
-          <Col key={song.id}>
+          <li key={song.id} className="carousel-item-card">
             <SongCard
               song={song}
               onPlay={() => dispatch(playQueue({ songs: genreState.songs, startIndex: songIndex }))}
             />
-          </Col>
+          </li>
         ))}
-      </Row>
+      </Carousel>
     </section>
   )
 }

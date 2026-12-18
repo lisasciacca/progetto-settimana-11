@@ -14,7 +14,7 @@ export const homeGenres: HomeGenre[] = [
   { genreId: 'jpop', title: 'J-pop popolari', searchQuery: 'jpop' },
 ]
 
-const songsPerGenre = 8
+const songsPerGenre = 12
 
 export type RequestStatus = 'idle' | 'loading' | 'succeeded' | 'failed'
 
