@@ -1,7 +1,8 @@
-import { LuHeart, LuPlay } from 'react-icons/lu'
+import { LuHeart, LuPause, LuPlay } from 'react-icons/lu'
 import { Link } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import { selectIsSongLiked, toggleLikedSong } from '../store/likedSlice'
+import { selectCurrentSong, togglePlayback } from '../store/playerSlice'
 import type { Song } from '../types/music'
 
 interface SongCardProps {
@@ -12,6 +13,10 @@ interface SongCardProps {
 function SongCard({ song, onPlay }: SongCardProps) {
   const dispatch = useAppDispatch()
   const isLiked = useAppSelector((state) => selectIsSongLiked(state, song.id))
+  const currentSong = useAppSelector(selectCurrentSong)
+  const isPlayerPlaying = useAppSelector((state) => state.player.isPlaying)
+  const isCurrentSong = currentSong?.id === song.id
+  const isSongPlaying = isCurrentSong && isPlayerPlaying
 
   return (
     <article className="song-card">
@@ -22,13 +27,24 @@ function SongCard({ song, onPlay }: SongCardProps) {
           alt={`Copertina dell'album ${song.album.title}`}
           loading="lazy"
         />
+        {isSongPlaying && (
+          <div className="playing-bars" aria-hidden="true">
+            <span className="playing-bar" />
+            <span className="playing-bar" />
+            <span className="playing-bar" />
+          </div>
+        )}
         <button
           type="button"
           className="play-button"
-          aria-label={`Riproduci ${song.title}`}
-          onClick={onPlay}
+          aria-label={isSongPlaying ? `Metti in pausa ${song.title}` : `Riproduci ${song.title}`}
+          onClick={isCurrentSong ? () => dispatch(togglePlayback()) : onPlay}
         >
-          <LuPlay aria-hidden="true" fill="currentColor" />
+          {isSongPlaying ? (
+            <LuPause aria-hidden="true" fill="currentColor" />
+          ) : (
+            <LuPlay aria-hidden="true" fill="currentColor" className="play-button-icon" />
+          )}
         </button>
       </div>
       <h3 className="song-card-title">{song.title}</h3>
