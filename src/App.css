@@ -1498,3 +1498,51 @@
 .favorites-albums-title {
   margin-top: 2rem;
 }
+
+.artist-banner {
+  position: relative;
+  height: 16rem;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.artist-banner-picture {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.artist-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 30%, var(--color-background));
+}
+
+.artist-banner-text {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1rem;
+  left: 1.5rem;
+  z-index: 1;
+}
+
+.artist-banner-title {
+  margin: 0;
+  font-size: 2.5rem;
+}
+
+.artist-banner-details {
+  margin: 0.25rem 0 0;
+  color: var(--color-text-secondary);
+}
+
+.artist-play-button {
+  margin-bottom: 1.5rem;
+}
+
+.artist-albums {
+  margin-top: 2rem;
+}

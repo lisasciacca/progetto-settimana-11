@@ -39,7 +39,7 @@ function AlbumCard({ albumWithArtist }: AlbumCardProps) {
         </Link>
       </h3>
       <p className="song-card-artist">
-        <Link to={`/artista/${encodeURIComponent(artist.name)}`} className="song-card-artist-link">
+        <Link to={`/artista/${artist.id}`} className="song-card-artist-link">
           {artist.name}
         </Link>
       </p>

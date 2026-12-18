@@ -1,6 +1,8 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
-import type { AlbumDetails, Artist, SearchResponse, Song } from '../types/music'
-import { normalizeText, removeAccents } from '../utils/groupSearchResults'
+import type { Album, AlbumDetails, Artist, ArtistDetails, Song } from '../types/music'
+
+// Songs of the artist endpoints come without the artist: the page adds it
+export type ArtistTopSong = Omit<Song, 'artist'>
 
 interface AlbumApiResponse {
   id: number
@@ -18,12 +20,27 @@ export const deezerApi = createApi({
   reducerPath: 'deezerApi',
   baseQuery: fetchBaseQuery({ baseUrl: 'https://striveschool-api.herokuapp.com/api/deezer/' }),
   endpoints: (builder) => ({
-    getArtistSongs: builder.query<Song[], string>({
-      query: (artistName) => `search?q=${encodeURIComponent(removeAccents(artistName))}`,
-      transformResponse: (response: SearchResponse, _meta, artistName) =>
-        response.data.filter(
-          (song) => normalizeText(song.artist.name) === normalizeText(artistName),
-        ),
+    getArtist: builder.query<ArtistDetails, string>({
+      query: (artistId) => `artist/${artistId}`,
+      transformResponse: (response: ArtistDetails & { error?: unknown }) => {
+        // Deezer answers 200 with an "error" field when the artist does not exist
+        if (response.error) {
+          throw new Error('Artist not found')
+        }
+
+        return response
+      },
+    }),
+    getArtistTopSongs: builder.query<ArtistTopSong[], string>({
+      query: (artistId) => `artist/${artistId}/top?limit=10`,
+      transformResponse: (response: { data: ArtistTopSong[] }) => response.data,
+    }),
+    getArtistAlbums: builder.query<Album[], string>({
+      query: (artistId) => `artist/${artistId}/albums?limit=50`,
+      transformResponse: (response: { data: (Album & { release_date: string })[] }) =>
+        response.data
+          .toSorted((firstAlbum, secondAlbum) => secondAlbum.release_date.localeCompare(firstAlbum.release_date))
+          .map((album) => ({ id: album.id, title: album.title, cover_medium: album.cover_medium })),
     }),
     getAlbum: builder.query<AlbumDetails, string>({
       query: (albumId) => `album/${albumId}`,
@@ -60,4 +77,4 @@ export const deezerApi = createApi({
   }),
 })
 
-export const { useGetArtistSongsQuery, useGetAlbumQuery } = deezerApi
+export const { useGetArtistQuery, useGetArtistTopSongsQuery, useGetArtistAlbumsQuery, useGetAlbumQuery } = deezerApi

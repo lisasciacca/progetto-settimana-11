@@ -1,39 +1,80 @@
-import { Alert, Col, Row, Spinner } from 'react-bootstrap'
+import { Alert, Spinner } from 'react-bootstrap'
+import { LuPlay } from 'react-icons/lu'
 import { useParams } from 'react-router-dom'
-import SongCard from '../components/SongCard'
+import AlbumCard from '../components/AlbumCard'
+import Carousel from '../components/Carousel'
+import SongRow from '../components/SongRow'
 import { useAppDispatch } from '../store/hooks'
-import { useGetArtistSongsQuery } from '../store/deezerApi'
+import { useGetArtistAlbumsQuery, useGetArtistQuery, useGetArtistTopSongsQuery } from '../store/deezerApi'
 import { playQueue } from '../store/playerSlice'
+import type { Song } from '../types/music'
 
 function ArtistPage() {
   const dispatch = useAppDispatch()
-  const { artistName = '' } = useParams()
-  const { data: artistSongs = [], isLoading, isError } = useGetArtistSongsQuery(artistName)
+  const { artistId = '' } = useParams()
+  const { data: artist, isLoading, isError } = useGetArtistQuery(artistId)
+  const { data: topSongsWithoutArtist = [] } = useGetArtistTopSongsQuery(artistId)
+  const { data: artistAlbums = [] } = useGetArtistAlbumsQuery(artistId)
+
+  if (isLoading) {
+    return <Spinner animation="border" role="status" />
+  }
+
+  if (isError || !artist) {
+    return <Alert variant="danger">Artista non trovato o non disponibile. Riprova più tardi.</Alert>
+  }
+
+  const topSongs: Song[] = topSongsWithoutArtist.map((topSong) => ({ ...topSong, artist }))
 
   return (
     <section>
-      <h2 className="page-title">{artistName}</h2>
+      <header className="artist-banner">
+        <img className="artist-banner-picture" src={artist.picture_xl} alt={`Foto di ${artist.name}`} />
+        <div className="artist-banner-text">
+          <h2 className="page-title artist-banner-title">{artist.name}</h2>
+          <p className="artist-banner-details">
+            {artist.nb_fan.toLocaleString('it-IT')} fan · {artist.nb_album} album
+          </p>
+        </div>
+      </header>
 
-      {isLoading && <Spinner animation="border" role="status" />}
+      {topSongs.length > 0 && (
+        <>
+          <button
+            type="button"
+            className="action-button action-button-primary artist-play-button"
+            onClick={() => dispatch(playQueue({ songs: topSongs, startIndex: 0 }))}
+          >
+            <LuPlay aria-hidden="true" fill="currentColor" />
+            Riproduci
+          </button>
 
-      {isError && (
-        <Alert variant="danger">Non è stato possibile caricare i brani dell'artista. Riprova più tardi.</Alert>
+          <h3 className="section-title">Brani popolari</h3>
+          <ol className="song-row-list">
+            {topSongs.map((topSong, topSongIndex) => (
+              <SongRow
+                key={topSong.id}
+                song={topSong}
+                songNumber={topSongIndex + 1}
+                onPlay={() => dispatch(playQueue({ songs: topSongs, startIndex: topSongIndex }))}
+              />
+            ))}
+          </ol>
+        </>
       )}
 
-      {!isLoading && !isError && artistSongs.length === 0 && (
-        <p>Nessun brano trovato per questo artista.</p>
+      {artistAlbums.length > 0 && (
+        <section className="song-section artist-albums">
+          <h3 className="section-title">Album</h3>
+          <Carousel label="Album dell'artista">
+            {artistAlbums.map((artistAlbum) => (
+              <li key={artistAlbum.id} className="carousel-item-card">
+                <AlbumCard albumWithArtist={{ album: artistAlbum, artist }} />
+              </li>
+            ))}
+          </Carousel>
+        </section>
       )}
-
-      <Row xs={2} md={3} xl={4} className="g-3">
-        {artistSongs.map((artistSong, artistSongIndex) => (
-          <Col key={artistSong.id}>
-            <SongCard
-              song={artistSong}
-              onPlay={() => dispatch(playQueue({ songs: artistSongs, startIndex: artistSongIndex }))}
-            />
-          </Col>
-        ))}
-      </Row>
     </section>
   )
 }

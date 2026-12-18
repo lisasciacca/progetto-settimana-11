@@ -36,7 +36,7 @@ function AlbumPage() {
           <p className="album-header-label">Album</p>
           <h2 className="page-title album-header-title">{album.title}</h2>
           <p className="album-header-details">
-            <Link to={`/artista/${encodeURIComponent(album.artist.name)}`} className="song-card-artist-link">
+            <Link to={`/artista/${album.artist.id}`} className="song-card-artist-link">
               {album.artist.name}
             </Link>
             {' · '}

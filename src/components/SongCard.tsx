@@ -91,7 +91,7 @@ function SongCard({ song, onPlay }: SongCardProps) {
       </h3>
       <p className="song-card-artist">
         {song.explicit_lyrics && <ExplicitBadge />}
-        <Link to={`/artista/${encodeURIComponent(song.artist.name)}`} className="song-card-artist-link">
+        <Link to={`/artista/${song.artist.id}`} className="song-card-artist-link">
           {song.artist.name}
         </Link>
       </p>

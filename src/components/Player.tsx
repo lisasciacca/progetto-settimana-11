@@ -190,7 +190,7 @@ function Player() {
           </p>
           <p className="player-song-artist">
             {currentSong.explicit_lyrics && <ExplicitBadge />}
-            <Link to={`/artista/${encodeURIComponent(currentSong.artist.name)}`} className="song-card-artist-link">
+            <Link to={`/artista/${currentSong.artist.id}`} className="song-card-artist-link">
               {currentSong.artist.name}
             </Link>
             <span className="player-song-time">

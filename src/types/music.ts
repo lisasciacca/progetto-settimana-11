@@ -10,6 +10,12 @@ export interface Album {
   cover_medium: string
 }
 
+export interface ArtistDetails extends Artist {
+  picture_xl: string
+  nb_fan: number
+  nb_album: number
+}
+
 export interface Song {
   id: number
   title: string

@@ -55,7 +55,7 @@ function SongRow({ song, songNumber, onPlay }: SongRowProps) {
           {song.title}
         </p>
         <p className="song-row-artist">
-          <Link to={`/artista/${encodeURIComponent(song.artist.name)}`} className="song-card-artist-link">
+          <Link to={`/artista/${song.artist.id}`} className="song-card-artist-link">
             {song.artist.name}
           </Link>
         </p>

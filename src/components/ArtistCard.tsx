@@ -7,7 +7,7 @@ interface ArtistCardProps {
 
 function ArtistCard({ artist }: ArtistCardProps) {
   return (
-    <Link to={`/artista/${encodeURIComponent(artist.name)}`} className="artist-card">
+    <Link to={`/artista/${artist.id}`} className="artist-card">
       <img
         className="artist-card-picture"
         src={artist.picture_medium}
