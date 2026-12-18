@@ -139,6 +139,31 @@
   color: var(--color-accent);
 }
 
+@media (hover: hover) {
+  .playerButton:hover {
+    color: var(--color-accent);
+  }
+
+  .playerButtonMain:hover {
+    color: var(--color-on-accent);
+    box-shadow: 0 0 1.25rem var(--color-glow-start);
+    transform: scale(1.08);
+  }
+}
+
+.playerButton:active {
+  transform: scale(0.94);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .playerButton {
+    transition:
+      color 0.2s,
+      transform 0.2s,
+      box-shadow 0.2s;
+  }
+}
+
 .playerProgress {
   --progress-line-height: 0.2rem;
   position: absolute;
