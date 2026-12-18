@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { Form } from 'react-bootstrap'
 import { LuListMusic, LuPause, LuPlay, LuRepeat1, LuShuffle, LuSkipBack, LuSkipForward, LuVolume2 } from 'react-icons/lu'
+import { Link } from 'react-router-dom'
 import ExplicitBadge from './ExplicitBadge'
 import QueuePanel from './QueuePanel'
 import { fetchFreshPreviewUrl } from '../api/deezerApi'
@@ -185,7 +186,9 @@ function Player() {
           <p className="player-song-title">{currentSong.title}</p>
           <p className="player-song-artist">
             {currentSong.explicit_lyrics && <ExplicitBadge />}
-            {currentSong.artist.name}
+            <Link to={`/artista/${encodeURIComponent(currentSong.artist.name)}`} className="song-card-artist-link">
+              {currentSong.artist.name}
+            </Link>
             <span className="player-song-time">
               {' · '}
               {formatTrackTime(currentTime)} / {formatTrackTime(songDuration)}
@@ -265,3 +268,4 @@ function Player() {
 }
 
 export default Player
+
