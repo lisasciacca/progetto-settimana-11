@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { Button, Form, InputGroup } from 'react-bootstrap'
+import { Button, Form } from 'react-bootstrap'
+import { LuSearch } from 'react-icons/lu'
 import { useNavigate } from 'react-router-dom'
 
 function SearchForm() {
@@ -20,18 +21,20 @@ function SearchForm() {
 
   return (
     <Form onSubmit={handleSubmit} role="search" className="search-form">
-      <InputGroup>
+      <div className="search-field">
+        <LuSearch aria-hidden="true" className="search-field-icon" />
         <Form.Control
           type="search"
+          className="search-field-input"
           placeholder="Cerca brani o artisti"
           aria-label="Cerca brani o artisti"
           value={searchText}
           onChange={(event) => setSearchText(event.target.value)}
         />
-        <Button type="submit" variant="outline-light">
+        <Button type="submit" variant="outline-light" className="visually-hidden">
           Cerca
         </Button>
-      </InputGroup>
+      </div>
     </Form>
   )
 }
