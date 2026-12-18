@@ -46,6 +46,25 @@ function Player() {
     }
   }, [currentSongId, volume])
 
+  useEffect(() => {
+    if (!isPlaying) {
+      return
+    }
+
+    let animationFrameId = 0
+
+    const updateCurrentTime = () => {
+      if (audioRef.current !== null) {
+        setCurrentTime(audioRef.current.currentTime)
+      }
+      animationFrameId = requestAnimationFrame(updateCurrentTime)
+    }
+
+    animationFrameId = requestAnimationFrame(updateCurrentTime)
+
+    return () => cancelAnimationFrame(animationFrameId)
+  }, [currentSongId, isPlaying])
+
   if (currentSong === null || currentSong === undefined) {
     return null
   }
@@ -139,7 +158,7 @@ function Player() {
             aria-label="Avanzamento del brano"
             min={0}
             max={songDuration}
-            step={0.1}
+            step={0.01}
             value={currentTime}
             style={{ '--range-progress': `${songProgressPercent}%` } as CSSProperties}
             onChange={(event) => handleProgressChange(Number(event.target.value))}

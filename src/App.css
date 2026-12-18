@@ -238,8 +238,25 @@
   border-top: 0.0625rem solid var(--color-background);
 }
 
+@property --range-progress {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 0%;
+}
+
 .player input[type='range'] {
   accent-color: var(--color-accent);
+  transition: --range-progress 0.15s linear;
+}
+
+.player input[type='range']:active {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player input[type='range'] {
+    transition: none;
+  }
 }
 
 .player .form-range::-webkit-slider-thumb {
