@@ -1,17 +1,41 @@
-# 🎵 MusicHaze
+# ![Logo MusicHaze](https://raw.githubusercontent.com/lisasciacca/progetto-settimana-11/main/public/favicon.svg) MusicHaze - Web app musicale
 
 Applicazione web per la ricerca e l'ascolto di brani musicali, sviluppata con React e Redux. I dati arrivano dall'API di Deezer.
 
 🔗 **Demo online:** [musichaze.vercel.app](https://musichaze.vercel.app)
 
-![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
-![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?logo=bootstrap&logoColor=white)
-![React Router](https://img.shields.io/badge/React_Router-CA4245?logo=reactrouter&logoColor=white)
-![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-764ABC?logo=redux&logoColor=white)
-![Vitest](https://img.shields.io/badge/Vitest-6E9F18?logo=vitest&logoColor=white)
-![Testing Library](https://img.shields.io/badge/Testing_Library-E33332?logo=testinglibrary&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=flat-square&logo=bootstrap&logoColor=white)
+![React Router](https://img.shields.io/badge/React_Router-CA4245?style=flat-square&logo=reactrouter&logoColor=white)
+![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-764ABC?style=flat-square&logo=redux&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white)
+![Testing Library](https://img.shields.io/badge/Testing_Library-E33332?style=flat-square&logo=testinglibrary&logoColor=white)
+![Deezer API](https://img.shields.io/badge/Deezer-API-A238FF?style=flat-square&logo=deezer&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
+
+---
+
+> 🟢 **Stato del progetto:** completato e online su Vercel. Questo file viene aggiornato a mano a mano che il progetto cresce.
+
+## 📑 Indice
+
+- [Aspetto grafico e layout](#-aspetto-grafico-e-layout)
+- [Funzionalità](#-funzionalità)
+- [Extra e dettagli](#-extra-e-dettagli)
+- [Tecnologie utilizzate](#-tecnologie-utilizzate)
+- [Avvio del progetto](#-avvio-del-progetto)
+- [Struttura del progetto](#-struttura-del-progetto)
+- [Architettura, responsive design e media query](#-architettura-responsive-design-e-media-query)
+- [Come funziona](#-come-funziona)
+- [Convenzioni di codice](#-convenzioni-di-codice)
+- [FAQ](#-faq)
+- [Risoluzione dei problemi](#-risoluzione-dei-problemi)
+- [Organizzazione del lavoro](#-organizzazione-del-lavoro)
+- [Realizzato da](#-realizzato-da)
+
+---
 
 ## 🎨 Aspetto grafico e layout
 
@@ -24,6 +48,24 @@ L'interfaccia si ispira alle app di streaming musicale più diffuse: sidebar di 
 | Accento | `oklch(0.76 0.16 330)` | `oklch(0.60 0.18 330)` |
 | Testo | `oklch(0.95 0.012 295)` | `oklch(0.22 0.03 295)` |
 
+---
+
+## ✅ Funzionalità
+
+- **Home per generi**: sezioni di brani popolari (Metalcore, K-pop e Indie italiano) in caroselli, ordinate in base al `rank` di Deezer.
+- **Ricerca**: il form porta su `/search?q=`; la pagina legge il testo con `useSearchParams` e lo cerca con `searchSongs` (`createAsyncThunk`), annullando la ricerca precedente se ne parte una nuova.
+- **Preferiti**: il cuore su ogni brano lo salva in `likedSlice` (il brano intero, non solo l'id). La pagina Preferiti mostra conteggio, durata totale, "Riproduci tutti" e "Svuota".
+- **Persistenza**: preferiti, ascoltati di recente, album salvati e cronologia delle ricerche restano nel `localStorage`, anche dopo aver ricaricato la pagina.
+- **Player**: riproduzione dell'anteprima con un elemento `<audio>`, play/pausa, brano precedente e successivo, passaggio automatico al brano dopo, ripeti, shuffle, barra di avanzamento cliccabile e volume.
+- **Coda di riproduzione**: i brani da suonare, con il brano in corso evidenziato.
+- **Ascoltati di recente**: gli ultimi brani riprodotti, in `recentSlice`.
+- **Pagina Artista e pagina Album**: dati caricati con RTK Query, con brani, album e informazioni dell'artista.
+- **Ordinamento dei risultati**: per rilevanza, popolarità, titolo o durata.
+- **Pagina 404**: per gli indirizzi che non esistono.
+- **Layout responsive**: sidebar su schermi larghi, barra di navigazione in basso sotto i 1200px.
+
+---
+
 ## ✨ Extra e dettagli
 
 - **Filtri della ricerca**: chip Brani, Artisti e Album, come nelle app di streaming. Artisti e album sono ricavati dai brani trovati, senza doppioni.
@@ -35,7 +77,7 @@ L'interfaccia si ispira alle app di streaming musicale più diffuse: sidebar di 
 - **Pagina Album**: copertina, anno, durata totale e "Riproduci album", con l'elenco dei brani a righe.
 - **Shuffle**: ordine casuale senza ripetere brani finché non sono stati suonati tutti; "Indietro" torna al brano suonato prima.
 - **Ripeti brano**: il brano corrente si ripete in loop.
-- **Coda di riproduzione**: pannello nel player con il brano in corso e i prossimi, che si possono far partire con un clic. Si apre anche dalla voce "Coda" della barra laterale, che mostra quanti brani restano; il tasto "+" sulle card e nelle righe dei brani di album e artista aggiunge un brano e "Svuota coda" toglie i prossimi.
+- **Coda di riproduzione**: pannello nel player con il brano in corso e i prossimi, che si possono far partire con un clic. Si apre anche dalla voce "Coda" della barra laterale, che mostra quanti brani restano; il tasto "+" sulle card e nelle righe dei brani di album e artista aggiunge un brano e "Svuota coda" toglie i prossimi. Una ✕ accanto a ogni brano dei "Prossimi" ne toglie uno solo; il brano in riproduzione non si può togliere.
 - **Hero nella home**: in cima alla home un banner con cinque artisti consigliati da MusicHaze, con i pulsanti "Riproduci" e "Vai all'artista". Passa all'artista successivo ogni 7 secondi; si ferma quando il mouse o il focus sono sul banner, ha frecce, puntini e un pulsante di pausa, e non scorre da solo se nel sistema sono ridotte le animazioni.
 - **Album popolari**: un carosello sotto J-pop con gli album dei brani già mostrati nelle sezioni della home.
 - **Album salvati**: si salvano dalla card o dalla pagina dell'album e compaiono nei Preferiti. Le card degli album hanno la copertina "a pila" e l'etichetta "Album", per distinguerle dai brani.
@@ -46,7 +88,8 @@ L'interfaccia si ispira alle app di streaming musicale più diffuse: sidebar di 
 - **Cronologia delle ricerche**: le ultime 8 ricerche compaiono sotto la barra di ricerca e restano anche dopo aver ricaricato la pagina.
 - **Nascondi espliciti**: voce nella barra laterale, sopra il tema, che toglie i brani con il badge "E" da home, ricerca, artista, album e preferiti. La scelta resta salvata. Le righe della home restano piene perché si scelgono i primi 12 brani dopo il filtro.
 - **Scorciatoie da tastiera e tasti multimediali**: Spazio o K per play/pausa, ←/→ per spostarsi di 5 secondi, Shift+←/→ o P/N per brano precedente e successivo, ↑/↓ per il volume, M per il muto, S per lo shuffle, R per il ripeti, Q per la coda. I tasti multimediali e le cuffie funzionano con la Media Session API, che mostra titolo e copertina anche nel sistema.
-- **Layout mobile**: sotto i 1200px la navigazione passa in una barra fissa in basso con icone e scritte sotto; il player resta fisso sopra la barra, la ricerca si apre dall'icona e si chiude dopo l'invio, e tema e filtro espliciti diventano pulsanti con sola icona accanto al logo.
+- **Layout mobile e tablet**: sotto i 1200px (smartphone e tablet) la navigazione passa in una barra fissa in basso con icone e scritte sotto; il player resta fisso sopra la barra, la ricerca si apre dall'icona e si chiude dopo l'invio, e tema e filtro espliciti diventano pulsanti con sola icona accanto al logo.
+- **Messaggi di conferma**: un piccolo messaggio sopra il player, per 2 secondi, quando si aggiunge un brano alla coda o ai preferiti, si salva un album o si rimuove qualcosa (brano dalla coda, coda svuotata, preferiti svuotati). Viene annunciato anche dagli screen reader.
 - **Muto**: pulsante nel player; l'icona cambia anche quando il volume arriva a zero.
 - **Navigazione con le frecce tra le card**: dalla tastiera ci si sposta da una card all'altra, e il focus ha lo stesso effetto del passaggio del mouse.
 - **Schermi molto larghi**: il contenuto si ferma a 100 rem (1600 px) e resta centrato.
@@ -62,6 +105,147 @@ L'interfaccia si ispira alle app di streaming musicale più diffuse: sidebar di 
 - Con il filtro sui contenuti espliciti attivo, la sezione di un genere con più di 13 brani espliciti su 25 mostra meno di 12 brani.
 - Il server non accetta lettere accentate nella ricerca, per questo accenti e dieresi vengono tolti prima di inviarla.
 
+---
+
+## 🛠️ Tecnologie utilizzate
+
+- **React 19** e **TypeScript 7**: interfaccia a componenti, tutta tipizzata.
+- **Vite 8**: server di sviluppo e build.
+- **Redux Toolkit 2** e **React Redux 9**: stato dell'applicazione con `createSlice` e `createAsyncThunk`; **RTK Query** per i dati di artisti e album.
+- **React Router 7**: rotte della pagina, con `Layout` e `<Outlet />`.
+- **Bootstrap 5.3** e **React-Bootstrap 2**: griglia, componenti e temi (`data-bs-theme`).
+- **CSS Modules**: uno stile per ogni componente, con la palette in `oklch()` e variabili CSS.
+- **React Icons** (set Lucide) e font **Figtree**: icone e tipografia.
+- **API di Deezer**: brani, artisti, album e anteprime audio, tramite il proxy `striveschool-api.herokuapp.com/api/deezer`.
+- **Vitest 5** e **Testing Library**: test sugli slice, sulle funzioni di utilità e sul contesto del filtro espliciti.
+- **oxlint**: controllo del codice (`npm run lint`).
+- **Vercel**: pubblicazione, con `vercel.json` che riporta tutte le rotte su `index.html`.
+
+---
+
+## 🚀 Avvio del progetto
+
+```bash
+npm install
+npm run dev
+```
+
+Per eseguire i test (Vitest e Testing Library) si usa `npm test`: sono 21 test su player (coda compresa), preferiti, recenti, cronologia delle ricerche, ordinamento e filtro dei contenuti espliciti.
+
+---
+
+## 📁 Struttura del progetto
+
+```text
+.
+├── public/                  favicon e icone
+├── src/
+│   ├── api/                 richieste a Deezer fuori da Redux (ricerca, anteprima aggiornata)
+│   ├── components/
+│   │   ├── cards/           SongCard, SongRow, AlbumCard, ArtistCard
+│   │   ├── common/          Carousel, CoverImage, ExplicitBadge, SortMenu, Toast...
+│   │   ├── home/            hero e sezioni della home
+│   │   ├── layout/          Layout, sidebar, ricerca, barra mobile
+│   │   └── player/          Player e pannello della coda
+│   ├── context/             tema chiaro/scuro e filtro dei brani espliciti
+│   ├── data/                artisti consigliati nella hero
+│   ├── hooks/               scorciatoie, Media Session, coda, preferiti, titolo pagina
+│   ├── pages/               Home, SearchResults, Favorites, ArtistPage, AlbumPage, NotFound
+│   ├── store/               slice Redux, RTK Query, salvataggio nel localStorage
+│   ├── styles/              stili condivisi e variabili in index.css
+│   ├── test/                dati e impostazioni per i test
+│   ├── types/               tipi di brani, album e artisti
+│   └── utils/               ordinamento, raggruppamento dei risultati, durata, preferenze
+├── index.html               pagina di partenza
+├── vercel.json              rotte per la pubblicazione
+└── README.md                documentazione del progetto
+```
+
+Ogni componente e ogni pagina ha una cartella con `Nome.tsx`, `Nome.module.css` e `index.ts`, che riesporta il componente.
+
+---
+
+## 📱 Architettura, responsive design e media query
+
+L'applicazione è una **single page application**: `Layout` contiene la sidebar, il player e un `<Outlet />` dove cambiano le pagine.
+
+| Rotta | Pagina |
+| :--- | :--- |
+| `/` | Home |
+| `/search?q=` | Risultati della ricerca |
+| `/preferiti` | Preferiti e album salvati |
+| `/artista/:artistId` | Pagina Artista |
+| `/album/:albumId` | Pagina Album |
+| `*` | Pagina 404 |
+
+- **Desktop (≥1200px)**: sidebar a sinistra (si può ridurre alle sole icone), contenuto al centro e player flottante in basso.
+- **Mobile e tablet (<1200px)**: niente sidebar; in alto logo, tema e filtro espliciti, in basso la barra con Home, Cerca, Preferiti e Coda, con il player fisso sopra la barra.
+- **Schermi molto larghi**: il contenuto si ferma a 100 rem e resta centrato; i caroselli usano una container query (`@container`) per adattare le card alla larghezza.
+
+---
+
+## ⚙️ Come funziona
+
+1. **Store (`store/index.ts`)**: unisce gli slice `home`, `search`, `liked`, `player`, `recent`, `savedAlbums`, `searchHistory` e `toast` con `deezerApi`. All'avvio `loadState` riempie `preloadedState` e `store.subscribe` richiama `saveState`, che salva nel `localStorage` solo preferiti, recenti, album salvati e cronologia delle ricerche.
+2. **Richieste (`api/deezerRequests.ts`)**: `searchSongsByQuery` toglie gli accenti dal testo e lo invia con un `AbortSignal`; `fetchFreshPreviewUrl` chiede un nuovo link audio quando quello salvato è scaduto.
+3. **Home (`homeSlice.ts`)**: un `createAsyncThunk` per ogni genere salva tutti i 25 risultati ordinati per `rank`; la sezione ne mostra i primi 12 dopo il filtro dei brani espliciti.
+4. **Ricerca (`searchSlice.ts`)**: tiene testo, brani, stato della richiesta ed errore. `SearchResults` raggruppa i risultati in brani, artisti e album con `groupSearchResults` e li ordina con `sortSongs`.
+5. **Artisti e album (`deezerApi.ts`)**: gli endpoint di RTK Query (`useGetArtistQuery`, `useGetArtistTopSongsQuery`, `useGetArtistAlbumsQuery`, `useGetAlbumQuery`) tengono i dati in cache.
+6. **Player (`playerSlice.ts` e `Player.tsx`)**: lo slice conosce coda, brano corrente, riproduzione, ripeti, shuffle, volume e muto; con lo shuffle `playedSongIndexes` evita di ripetere un brano prima che siano stati suonati tutti. `Player.tsx` collega lo stato all'elemento `<audio>` con `useRef`.
+7. **Preferiti, recenti, album salvati e cronologia (`likedSlice`, `recentSlice`, `savedAlbumsSlice`, `searchHistorySlice`)**: elenchi semplici con le azioni per aggiungere, togliere e svuotare.
+8. **Messaggi (`toastSlice.ts` e `Toast`)**: un'azione `showToast` imposta il testo, e il componente lo nasconde dopo 2 secondi.
+9. **Contesti (`context/`)**: `ThemeProvider` cambia l'attributo `data-bs-theme` e ricorda il tema; `ExplicitFilterProvider` offre `getVisibleSongs`, che toglie i brani espliciti quando il filtro è attivo.
+10. **Hook (`hooks/`)**: `usePlayerShortcuts` (tastiera), `useMediaSession` (tasti multimediali), `useCardArrowNavigation` (frecce tra le card), `useAddSongToQueue` e `useToggleLikedSong` (coda e preferiti con il messaggio di conferma), `useDocumentTitle` (titolo della pagina).
+11. **Utilità (`utils/`)**: ordinamento dei brani, raggruppamento dei risultati, formato della durata e lettura/salvataggio delle preferenze (tema, sidebar, filtro espliciti).
+
+---
+
+## 📝 Convenzioni di codice
+
+- **camelCase** per variabili, funzioni e proprietà, con nomi che si capiscono da soli (per esempio `isJustAddedToQueue`, non `flag`).
+- **PascalCase** per componenti e tipi.
+- **CSS Modules**: un file `.module.css` per ogni componente; gli stili condivisi stanno in `styles/`.
+- **Un componente per cartella**, con `Nome.tsx`, `Nome.module.css` e `index.ts`.
+- **Colori in OKLCH**, definiti come variabili CSS in `styles/index.css`.
+- **Commenti in inglese** dove la logica non è ovvia; controllo del codice con `npm run lint`.
+
+---
+
+## ❓ FAQ
+
+**Serve un account per usare MusicHaze?**
+No. I dati dell'utente (preferiti, recenti, album salvati e cronologia) restano nel browser, nel `localStorage`.
+
+**Perché una ricerca mostra al massimo 25 brani?**
+Il server di Deezer usato dal progetto restituisce sempre 25 risultati e ignora i parametri per la paginazione.
+
+**Perché si sente solo un pezzo di ogni brano?**
+Deezer mette a disposizione soltanto un'anteprima di circa 30 secondi.
+
+**Perché un brano salvato a volte non parte subito?**
+I link delle anteprime scadono dopo circa 15 minuti: il player ne chiede uno nuovo e poi riparte.
+
+**Perché una riga della home ha meno di 12 brani?**
+Succede con il filtro "Nascondi espliciti", se un genere ha troppi brani espliciti tra i 25 risultati.
+
+**Come si usa l'app senza mouse?**
+Con le scorciatoie da tastiera (elenco in "Extra e dettagli") e le frecce per spostarsi tra le card.
+
+---
+
+## 🔧 Risoluzione dei problemi
+
+| Problema | Soluzione |
+| :--- | :--- |
+| `npm run dev` non parte | Controlla di avere una versione recente di Node.js (20.19 o successiva) e di aver eseguito `npm install` |
+| La pagina resta vuota o mostra errori di moduli in sviluppo | Ferma il server e riavvia `npm run dev`, poi ricarica la pagina |
+| La ricerca non restituisce risultati | Controlla la connessione: se il server di Deezer non risponde la pagina mostra un errore, riprova dopo qualche istante |
+| Il brano non si sente | Controlla il tasto del muto nel player e il volume; alcuni browser bloccano l'audio finché non si clicca nella pagina |
+| I preferiti sono spariti | Il `localStorage` è stato cancellato oppure si sta usando la navigazione in incognito, che non salva i dati |
+| Ricaricando una pagina su Vercel compare un 404 | Verifica che `vercel.json` sia presente: riporta tutte le rotte su `index.html` |
+
+---
+
 ## 🗓️ Organizzazione del lavoro
 
 Il progetto è sviluppato in fasi, dalle funzionalità essenziali a quelle avanzate, chiudendo con le funzionalità aggiuntive. Ogni fase corrisponde a un gruppo di feature con il relativo commit.
@@ -74,7 +258,7 @@ Il progetto è sviluppato in fasi, dalle funzionalità essenziali a quelle avanz
 | 1️⃣ Funzionalità essenziali | Navigazione, ricerca e preferiti | Rotte con `Layout` e `<Outlet />`; Home con le sezioni di brani; form di ricerca che porta su `/search?q=`; `SearchResults` con `useSearchParams` e `searchSongs` (`createAsyncThunk`, con annullamento della ricerca precedente); `likedSlice` che salva il brano intero; pagina Preferiti con conteggio, durata totale, "Riproduci tutti" e "Svuota" |
 | 2️⃣ Persistenza e rifiniture | Dati che restano e interfaccia curata | `loadState` in `preloadedState` e `saveState` in `store.subscribe`; badge con il numero di preferiti; ordinamento dei risultati (rilevanza, titolo, durata); pagina 404; layout responsive (sotto i 1200px la sidebar lascia il posto a una barra di navigazione in basso, con il player fisso sopra di essa) |
 | 3️⃣ Player e artista | Riproduzione e pagina artista | Player con `useRef` sull'elemento `<audio>`: coda, Precedente/Successivo, passaggio automatico al brano dopo, ripeti, play/pausa, barra di avanzamento cliccabile, volume; "Ascoltati di recente" con `extraReducers`; pagina Artista `/artista/:nome` con RTK Query |
-| 4️⃣ Funzionalità aggiuntive | Funzioni in più | Riproduzione casuale (shuffle); pagina Album; tema chiaro/scuro con Context; cronologia delle ricerche; filtro sui brani espliciti; scorciatoie da tastiera e tasti multimediali; progetto interamente in TypeScript |
+| 4️⃣ Funzionalità aggiuntive | Funzioni in più | Riproduzione casuale (shuffle); pagina Album; tema chiaro/scuro con Context; cronologia delle ricerche; filtro sui brani espliciti; scorciatoie da tastiera e tasti multimediali; messaggi di conferma; progetto interamente in TypeScript |
 | 5️⃣ Rifinitura | Qualità e pubblicazione | Controllo di accessibilità e UX, verifica dei flussi principali, test con Vitest e Testing Library, pulizia del codice, README finale, pubblicazione online su Vercel |
 
 ### Diagramma di Gantt
@@ -113,14 +297,7 @@ gantt
     Controlli finali e README       :r1, after e2, 30m
 ```
 
-## 🚀 Avvio del progetto
-
-```bash
-npm install
-npm run dev
-```
-
-Per eseguire i test (Vitest e Testing Library) si usa `npm test`: sono 18 test su player, preferiti, recenti, cronologia delle ricerche, ordinamento e filtro dei contenuti espliciti.
+---
 
 ## 👩‍💻 Realizzato da
 
