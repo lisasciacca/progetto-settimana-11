@@ -1581,3 +1581,7 @@
   width: 6rem;
   height: 6rem;
 }
+
+.song-card-playable {
+  cursor: pointer;
+}

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import type { MouseEvent } from 'react'
 import { LuCheck, LuHeart, LuListPlus, LuPause, LuPlay } from 'react-icons/lu'
 import { Link } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
@@ -32,8 +33,19 @@ function SongCard({ song, onPlay }: SongCardProps) {
     addedMessageTimeoutRef.current = window.setTimeout(() => setIsJustAddedToQueue(false), 1500)
   }
 
+  const handlePlayToggle = isCurrentSong ? () => dispatch(togglePlayback()) : onPlay
+
+  // A click on the card background plays the song, while buttons and links keep their own action
+  const handleCardClick = (event: MouseEvent<HTMLElement>) => {
+    if ((event.target as HTMLElement).closest('a, button')) {
+      return
+    }
+
+    handlePlayToggle()
+  }
+
   return (
-    <article className="song-card">
+    <article className="song-card song-card-playable" onClick={handleCardClick}>
       <div className="song-card-cover-wrapper">
         <CoverImage
           className="song-card-cover"
@@ -52,7 +64,7 @@ function SongCard({ song, onPlay }: SongCardProps) {
           type="button"
           className={isCurrentSong ? 'play-button play-button-visible' : 'play-button'}
           aria-label={isSongPlaying ? `Metti in pausa ${song.title}` : `Riproduci ${song.title}`}
-          onClick={isCurrentSong ? () => dispatch(togglePlayback()) : onPlay}
+          onClick={handlePlayToggle}
         >
           {isSongPlaying ? (
             <LuPause aria-hidden="true" fill="currentColor" />
