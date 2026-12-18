@@ -6,8 +6,10 @@
   color: var(--color-text-secondary);
 }
 
+/* The clickable area is taller than the thin track */
 .playerVolume :global(.form-range) {
   width: 6.5rem;
+  height: 2.5rem;
 }
 
 .player {
