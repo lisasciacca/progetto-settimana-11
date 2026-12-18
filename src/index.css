@@ -5,7 +5,8 @@
   --color-text: oklch(0.95 0.012 295);
   --color-text-secondary: oklch(0.75 0.03 295);
 
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --bs-body-font-family: 'Figtree Variable', system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--bs-body-font-family);
   color-scheme: dark;
 }
 
