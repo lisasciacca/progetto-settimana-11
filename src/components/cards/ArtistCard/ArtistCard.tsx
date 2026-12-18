@@ -10,7 +10,7 @@ interface ArtistCardProps {
 
 function ArtistCard({ artist }: ArtistCardProps) {
   return (
-    <Link to={`/artista/${artist.id}`} className={styles.artistCard}>
+    <Link to={`/artista/${artist.id}`} className={styles.artistCard} data-navigable-card>
       <CoverImage
         className={styles.artistCardPicture}
         icon="person"

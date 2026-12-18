@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { LuChevronsLeft, LuChevronsRight, LuSearch } from 'react-icons/lu'
 import { Outlet } from 'react-router-dom'
+import { useCardArrowNavigation } from '../../../hooks/useCardArrowNavigation'
 import { loadIsSidebarCollapsed, saveIsSidebarCollapsed } from '../../../utils/sidebarPreference'
 import Logo from '../Logo'
 import NavigationLinks from '../NavigationLinks'
@@ -9,6 +10,7 @@ import SearchForm from '../SearchForm'
 import styles from './Layout.module.css'
 
 function Layout() {
+  useCardArrowNavigation()
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(loadIsSidebarCollapsed)
   const [isSearchFocusRequested, setIsSearchFocusRequested] = useState(false)
 

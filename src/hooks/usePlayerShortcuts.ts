@@ -66,7 +66,7 @@ export function usePlayerShortcuts({ isActive, audioRef, onPreviousSong }: Playe
     }
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.ctrlKey || event.altKey || event.metaKey || isKeyUsedByFocusedElement(event.target, event)) {
+      if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || isKeyUsedByFocusedElement(event.target, event)) {
         return
       }
 
