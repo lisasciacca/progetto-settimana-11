@@ -15,9 +15,10 @@ import styles from './SearchForm.module.css'
 interface SearchFormProps {
   shouldAutoFocus?: boolean
   className?: string
+  onSearch?: () => void
 }
 
-function SearchForm({ shouldAutoFocus = false, className }: SearchFormProps) {
+function SearchForm({ shouldAutoFocus = false, className, onSearch }: SearchFormProps) {
   const [searchText, setSearchText] = useState('')
   const [isHistoryOpen, setIsHistoryOpen] = useState(false)
   // -1 means that no history entry is highlighted
@@ -52,6 +53,7 @@ function SearchForm({ shouldAutoFocus = false, className }: SearchFormProps) {
     setIsHistoryOpen(false)
     setHighlightedIndex(-1)
     navigate(`/search?q=${encodeURIComponent(trimmedText)}`)
+    onSearch?.()
   }
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {

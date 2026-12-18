@@ -1,0 +1,85 @@
+.bottomNav {
+  display: none;
+}
+
+@media (max-width: 935.98px) {
+  .bottomNav {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 30;
+    display: flex;
+    height: calc(4rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background-color: var(--color-surface);
+    box-shadow: 0 -0.25rem 1rem var(--color-shadow);
+  }
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .bottomNav {
+    background-color: var(--color-glass);
+    backdrop-filter: blur(14px) saturate(140%);
+    box-shadow: inset 0 1px 0 var(--color-glass-border);
+  }
+}
+
+.bottomNavItem {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  border: none;
+  background: none;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 0.7rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bottomNavItem:hover,
+.bottomNavItem:global(.active),
+.bottomNavItemActive {
+  color: var(--color-accent);
+}
+
+.bottomNavItem:focus-visible {
+  outline: 0.125rem solid var(--color-accent);
+  outline-offset: -0.25rem;
+}
+
+.bottomNavItem:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.bottomNavItem:disabled:hover {
+  color: var(--color-text-secondary);
+}
+
+.bottomNavIcon {
+  position: relative;
+  display: flex;
+  font-size: 1.4rem;
+}
+
+.bottomNavBadge {
+  position: absolute;
+  top: -0.3rem;
+  left: 100%;
+  min-width: 1rem;
+  height: 1rem;
+  margin-left: -0.4rem;
+  padding: 0 0.25rem;
+  border-radius: 999px;
+  background: var(--gradient-accent);
+  color: oklch(0.17 0.03 295);
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1rem;
+  text-align: center;
+}

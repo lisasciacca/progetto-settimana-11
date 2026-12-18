@@ -221,7 +221,7 @@
 @media (max-width: 935.98px) {
   .player {
       right: 0.5rem;
-      bottom: 0.5rem;
+      bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
       left: 0.5rem;
       grid-template-columns: 1fr;
       gap: 0.5rem;

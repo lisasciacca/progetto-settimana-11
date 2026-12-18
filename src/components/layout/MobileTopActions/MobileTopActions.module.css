@@ -1,0 +1,22 @@
+.topActions {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.topActionButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--color-background);
+  color: var(--color-text-secondary);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.topActionButton:hover {
+  color: var(--color-accent);
+}

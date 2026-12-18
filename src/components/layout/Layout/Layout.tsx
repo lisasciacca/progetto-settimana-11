@@ -4,6 +4,8 @@ import { Outlet } from 'react-router-dom'
 import { useCardArrowNavigation } from '../../../hooks/useCardArrowNavigation'
 import { loadIsSidebarCollapsed, saveIsSidebarCollapsed } from '../../../utils/sidebarPreference'
 import Logo from '../Logo'
+import MobileBottomNav from '../MobileBottomNav'
+import MobileTopActions from '../MobileTopActions'
 import NavigationLinks from '../NavigationLinks'
 import Player from '../../player/Player'
 import SearchForm from '../SearchForm'
@@ -13,6 +15,7 @@ function Layout() {
   useCardArrowNavigation()
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(loadIsSidebarCollapsed)
   const [isSearchFocusRequested, setIsSearchFocusRequested] = useState(false)
+  const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false)
 
   const changeSidebarCollapsed = (shouldCollapse: boolean, shouldFocusSearch = false) => {
     setIsSidebarCollapsed(shouldCollapse)
@@ -27,8 +30,14 @@ function Layout() {
       </a>
       <header className={styles.mobileBar}>
         <Logo />
-        <NavigationLinks isCollapsed={false} isHorizontal />
-        <SearchForm className={styles.mobileSearch} />
+        <MobileTopActions />
+        {isMobileSearchOpen && (
+          <SearchForm
+            shouldAutoFocus
+            className={styles.mobileSearch}
+            onSearch={() => setIsMobileSearchOpen(false)}
+          />
+        )}
       </header>
       <aside className={isSidebarCollapsed ? `${styles.sidebar} ${styles.sidebarCollapsed}` : styles.sidebar}>
         <div className={styles.sidebarTop}>
@@ -67,6 +76,11 @@ function Layout() {
         <Outlet />
       </main>
       <Player />
+      <MobileBottomNav
+        isSearchOpen={isMobileSearchOpen}
+        onSearchToggle={() => setIsMobileSearchOpen((isOpen) => !isOpen)}
+        onSearchClose={() => setIsMobileSearchOpen(false)}
+      />
     </div>
   )
 }

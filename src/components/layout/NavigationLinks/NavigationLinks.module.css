@@ -61,12 +61,6 @@
   color: var(--color-accent);
 }
 
-@media (max-width: 935.98px) {
-  .navHorizontal {
-      flex-direction: row;
-    }
-}
-
 .navCollapsed .sidebarLink {
   position: relative;
   justify-content: center;

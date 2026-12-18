@@ -11,10 +11,9 @@ import styles from './NavigationLinks.module.css'
 
 interface NavigationLinksProps {
   isCollapsed: boolean
-  isHorizontal?: boolean
 }
 
-function NavigationLinks({ isCollapsed, isHorizontal = false }: NavigationLinksProps) {
+function NavigationLinks({ isCollapsed }: NavigationLinksProps) {
   const dispatch = useAppDispatch()
   const likedSongsCount = useAppSelector(selectLikedSongsCount)
   const savedAlbumsCount = useAppSelector(selectSavedAlbumsCount)
@@ -29,13 +28,7 @@ function NavigationLinks({ isCollapsed, isHorizontal = false }: NavigationLinksP
 
   return (
     <nav
-      className={[
-        styles.sidebarNav,
-        isCollapsed && styles.navCollapsed,
-        isHorizontal && styles.navHorizontal,
-      ]
-        .filter(Boolean)
-        .join(' ')}
+      className={isCollapsed ? `${styles.sidebarNav} ${styles.navCollapsed}` : styles.sidebarNav}
     >
       <NavLink to="/" end className={styles.sidebarLink} title={isCollapsed ? 'Home' : undefined}>
         <span className={styles.sidebarLinkLabel}>
