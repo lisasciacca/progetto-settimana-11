@@ -1180,7 +1180,12 @@
   overflow-y: auto;
   border-radius: 0.75rem;
   background-color: var(--color-surface);
+  scrollbar-width: none;
   box-shadow: 0 0.5rem 1.5rem color-mix(in oklch, var(--color-background) 70%, transparent);
+}
+
+.queue-panel::-webkit-scrollbar {
+  display: none;
 }
 
 .queue-panel-header {
