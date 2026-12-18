@@ -19,7 +19,7 @@ function RecentSongs() {
     <section className={sectionStyles.songSection}>
       <h2 className={sectionStyles.sectionTitle}>Ascoltati di recente</h2>
 
-      <Carousel label="Ascoltati di recente">
+      <Carousel label="Ascoltati di recente" isGrowingList>
         {visibleSongs.map((recentSong, recentSongIndex) => (
           <SongCard
             key={recentSong.id}

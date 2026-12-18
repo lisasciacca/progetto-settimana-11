@@ -20,7 +20,7 @@ function LikedSongs() {
     <section className={sectionStyles.songSection}>
       <h2 className={sectionStyles.sectionTitle}>I tuoi preferiti</h2>
 
-      <Carousel label="I tuoi preferiti">
+      <Carousel label="I tuoi preferiti" isGrowingList>
         {visibleSongs.map((likedSong, likedSongIndex) => (
           <SongCard
             key={likedSong.id}

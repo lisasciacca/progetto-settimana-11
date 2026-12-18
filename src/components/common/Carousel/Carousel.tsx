@@ -6,6 +6,8 @@ import styles from './Carousel.module.css'
 interface CarouselProps {
   label: string
   children: ReactNode
+  // For lists that fill up while the person listens: the cards start from the left and fade in when they are added
+  isGrowingList?: boolean
 }
 
 const scrollFractionPerClick = 0.8
@@ -18,7 +20,7 @@ function getItemStride(trackElement: HTMLElement): number {
   return secondItem === undefined ? firstItem.offsetWidth : secondItem.offsetLeft - firstItem.offsetLeft
 }
 
-function Carousel({ label, children }: CarouselProps) {
+function Carousel({ label, children, isGrowingList = false }: CarouselProps) {
   const trackRef = useRef<HTMLUListElement>(null)
   const [canScroll, setCanScroll] = useState(false)
   // How many items have been moved from the front to the back of the list (negative: from the back to the front)
@@ -166,7 +168,10 @@ function Carousel({ label, children }: CarouselProps) {
 
   return (
     <div className={styles.carousel} role="group" aria-label={label}>
-      <ul className={styles.carouselTrack} ref={trackRef} onScroll={handleScroll}>
+      <ul
+        className={isGrowingList ? `${styles.carouselTrack} ${styles.carouselTrackGrowing}` : styles.carouselTrack}
+        ref={trackRef}         onScroll={handleScroll}
+      >
         {rotatedItems.map((item, itemIndex) => (
           <li key={isValidElement(item) && item.key !== null ? item.key : itemIndex} className={styles.carouselItemCard}>
             {item}
