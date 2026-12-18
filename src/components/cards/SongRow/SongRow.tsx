@@ -1,5 +1,6 @@
-import { LuHeart, LuPause, LuPlay } from 'react-icons/lu'
+import { LuCheck, LuHeart, LuListPlus, LuPause, LuPlay } from 'react-icons/lu'
 import { Link } from 'react-router-dom'
+import { useAddSongToQueue } from '../../../hooks/useAddSongToQueue'
 import { useAppDispatch, useAppSelector } from '../../../store/hooks'
 import { selectIsSongLiked, toggleLikedSong } from '../../../store/likedSlice'
 import { selectCurrentSong, togglePlayback } from '../../../store/playerSlice'
@@ -22,6 +23,7 @@ function SongRow({ song, songNumber, onPlay }: SongRowProps) {
   const isPlayerPlaying = useAppSelector((state) => state.player.isPlaying)
   const isCurrentSong = currentSong?.id === song.id
   const isSongPlaying = isCurrentSong && isPlayerPlaying
+  const { isJustAddedToQueue, handleAddToQueueClick } = useAddSongToQueue(song)
 
   return (
     <li className={isCurrentSong ? `${styles.songRow} ${styles.songRowCurrent}` : styles.songRow}>
@@ -65,7 +67,19 @@ function SongRow({ song, songNumber, onPlay }: SongRowProps) {
 
       <button
         type="button"
-        className={isLiked ? `${styles.songRowLike} ${styles.songRowLikeActive}` : styles.songRowLike}
+        className={isJustAddedToQueue ? `${styles.songRowAction} ${styles.songRowActionActive}` : styles.songRowAction}
+        aria-label={`Aggiungi ${song.title} alla coda`}
+        onClick={handleAddToQueueClick}
+      >
+        {isJustAddedToQueue ? <LuCheck aria-hidden="true" /> : <LuListPlus aria-hidden="true" />}
+      </button>
+      <span className="visually-hidden" role="status">
+        {isJustAddedToQueue ? `${song.title} aggiunto alla coda` : ''}
+      </span>
+
+      <button
+        type="button"
+        className={isLiked ? `${styles.songRowAction} ${styles.songRowActionActive}` : styles.songRowAction}
         aria-pressed={isLiked}
         aria-label={isLiked ? `Rimuovi ${song.title} dai preferiti` : `Aggiungi ${song.title} ai preferiti`}
         onClick={() => dispatch(toggleLikedSong(song))}

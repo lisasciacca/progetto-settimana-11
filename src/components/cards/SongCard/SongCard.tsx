@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
 import { LuCheck, LuHeart, LuListPlus, LuPause, LuPlay } from 'react-icons/lu'
 import { Link } from 'react-router-dom'
+import { useAddSongToQueue } from '../../../hooks/useAddSongToQueue'
 import { useAppDispatch, useAppSelector } from '../../../store/hooks'
 import { selectIsSongLiked, toggleLikedSong } from '../../../store/likedSlice'
-import { addSongToQueue, selectCurrentSong, togglePlayback } from '../../../store/playerSlice'
+import { selectCurrentSong, togglePlayback } from '../../../store/playerSlice'
 import type { Song } from '../../../types/music'
 import CoverImage from '../../common/CoverImage'
 import ExplicitBadge from '../../common/ExplicitBadge'
@@ -22,17 +22,7 @@ function SongCard({ song, onPlay }: SongCardProps) {
   const isPlayerPlaying = useAppSelector((state) => state.player.isPlaying)
   const isCurrentSong = currentSong?.id === song.id
   const isSongPlaying = isCurrentSong && isPlayerPlaying
-  const [isJustAddedToQueue, setIsJustAddedToQueue] = useState(false)
-  const addedMessageTimeoutRef = useRef<number | undefined>(undefined)
-
-  useEffect(() => () => window.clearTimeout(addedMessageTimeoutRef.current), [])
-
-  const handleAddToQueueClick = () => {
-    dispatch(addSongToQueue(song))
-    setIsJustAddedToQueue(true)
-    window.clearTimeout(addedMessageTimeoutRef.current)
-    addedMessageTimeoutRef.current = window.setTimeout(() => setIsJustAddedToQueue(false), 1500)
-  }
+  const { isJustAddedToQueue, handleAddToQueueClick } = useAddSongToQueue(song)
 
   const handlePlayToggle = isCurrentSong ? () => dispatch(togglePlayback()) : onPlay
 
