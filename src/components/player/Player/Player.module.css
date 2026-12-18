@@ -218,7 +218,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 935.98px) {
+@media (max-width: 1199.98px) {
   .player {
       right: 0.5rem;
       bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
@@ -237,7 +237,7 @@
   display: none;
 }
 
-@media (max-width: 935.98px) {
+@media (max-width: 1199.98px) {
   .playerQueueButtonMobile {
       display: flex;
     }

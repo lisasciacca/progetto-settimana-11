@@ -15,7 +15,7 @@ Applicazione web per la ricerca e l'ascolto di brani musicali, sviluppata con Re
 
 ## 🎨 Aspetto grafico e layout
 
-L'interfaccia si ispira alle app di streaming musicale più diffuse: sidebar di navigazione, griglia di brani e player di riproduzione. Il tema scuro è quello predefinito, con un accento rosa; è disponibile anche il tema chiaro. Sotto i 936px la sidebar lascia il posto a una barra di navigazione in basso (Home, Cerca, Preferiti, Coda), con tema e filtro espliciti in alto vicino al logo.
+L'interfaccia si ispira alle app di streaming musicale più diffuse: sidebar di navigazione, griglia di brani e player di riproduzione. Il tema scuro è quello predefinito, con un accento rosa; è disponibile anche il tema chiaro. Sotto i 1200px la sidebar lascia il posto a una barra di navigazione in basso (Home, Cerca, Preferiti, Coda), con tema e filtro espliciti in alto vicino al logo.
 
 | Ruolo | Tema scuro | Tema chiaro |
 |-------|------------|-------------|
@@ -46,7 +46,7 @@ L'interfaccia si ispira alle app di streaming musicale più diffuse: sidebar di 
 - **Cronologia delle ricerche**: le ultime 8 ricerche compaiono sotto la barra di ricerca e restano anche dopo aver ricaricato la pagina.
 - **Nascondi espliciti**: voce nella barra laterale, sopra il tema, che toglie i brani con il badge "E" da home, ricerca, artista, album e preferiti. La scelta resta salvata. Le righe della home restano piene perché si scelgono i primi 12 brani dopo il filtro.
 - **Scorciatoie da tastiera e tasti multimediali**: Spazio o K per play/pausa, ←/→ per spostarsi di 5 secondi, Shift+←/→ o P/N per brano precedente e successivo, ↑/↓ per il volume, M per il muto, S per lo shuffle, R per il ripeti, Q per la coda. I tasti multimediali e le cuffie funzionano con la Media Session API, che mostra titolo e copertina anche nel sistema.
-- **Layout mobile**: sotto i 936px la navigazione passa in una barra fissa in basso con icone e scritte sotto; il player resta fisso sopra la barra, la ricerca si apre dall'icona e si chiude dopo l'invio, e tema e filtro espliciti diventano pulsanti con sola icona accanto al logo.
+- **Layout mobile**: sotto i 1200px la navigazione passa in una barra fissa in basso con icone e scritte sotto; il player resta fisso sopra la barra, la ricerca si apre dall'icona e si chiude dopo l'invio, e tema e filtro espliciti diventano pulsanti con sola icona accanto al logo.
 - **Muto**: pulsante nel player; l'icona cambia anche quando il volume arriva a zero.
 - **Navigazione con le frecce tra le card**: dalla tastiera ci si sposta da una card all'altra, e il focus ha lo stesso effetto del passaggio del mouse.
 - **Schermi molto larghi**: il contenuto si ferma a 100 rem (1600 px) e resta centrato.
@@ -72,7 +72,7 @@ Il progetto è sviluppato in fasi, dalle funzionalità essenziali a quelle avanz
 |------|-----------|------------------|
 | 0️⃣ Setup | Base del progetto | Vite + React + TypeScript, Bootstrap, React Router, Redux Toolkit; struttura cartelle; tipi dei dati (brano, artista) |
 | 1️⃣ Funzionalità essenziali | Navigazione, ricerca e preferiti | Rotte con `Layout` e `<Outlet />`; Home con le sezioni di brani; form di ricerca che porta su `/search?q=`; `SearchResults` con `useSearchParams` e `searchSongs` (`createAsyncThunk`, con annullamento della ricerca precedente); `likedSlice` che salva il brano intero; pagina Preferiti con conteggio, durata totale, "Riproduci tutti" e "Svuota" |
-| 2️⃣ Persistenza e rifiniture | Dati che restano e interfaccia curata | `loadState` in `preloadedState` e `saveState` in `store.subscribe`; badge con il numero di preferiti; ordinamento dei risultati (rilevanza, titolo, durata); pagina 404; layout responsive (sotto i 936px la sidebar lascia il posto a una barra di navigazione in basso, con il player fisso sopra di essa) |
+| 2️⃣ Persistenza e rifiniture | Dati che restano e interfaccia curata | `loadState` in `preloadedState` e `saveState` in `store.subscribe`; badge con il numero di preferiti; ordinamento dei risultati (rilevanza, titolo, durata); pagina 404; layout responsive (sotto i 1200px la sidebar lascia il posto a una barra di navigazione in basso, con il player fisso sopra di essa) |
 | 3️⃣ Player e artista | Riproduzione e pagina artista | Player con `useRef` sull'elemento `<audio>`: coda, Precedente/Successivo, passaggio automatico al brano dopo, ripeti, play/pausa, barra di avanzamento cliccabile, volume; "Ascoltati di recente" con `extraReducers`; pagina Artista `/artista/:nome` con RTK Query |
 | 4️⃣ Funzionalità aggiuntive | Funzioni in più | Riproduzione casuale (shuffle); pagina Album; tema chiaro/scuro con Context; cronologia delle ricerche; filtro sui brani espliciti; scorciatoie da tastiera e tasti multimediali; progetto interamente in TypeScript |
 | 5️⃣ Rifinitura | Qualità e pubblicazione | Controllo di accessibilità e UX, verifica dei flussi principali, test con Vitest e Testing Library, pulizia del codice, README finale, pubblicazione online su Vercel |
