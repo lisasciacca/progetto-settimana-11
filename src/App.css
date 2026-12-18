@@ -1109,6 +1109,7 @@
 
 .carousel-track {
   position: relative;
+  overflow-anchor: none;
   display: flex;
   gap: 1rem;
   margin: 0;

@@ -22,7 +22,7 @@ function Carousel({ label, children }: CarouselProps) {
   const [canScroll, setCanScroll] = useState(false)
   // How many items have been moved from the front to the back of the list (negative: from the back to the front)
   const [rotation, setRotation] = useState(0)
-  const pendingScrollAdjustmentRef = useRef(0)
+  const pendingScrollLeftRef = useRef<number | null>(null)
   const pendingScrollAfterRotationRef = useRef(0)
   const lastScrollLeftRef = useRef(0)
   const scrollDirectionRef = useRef(0)
@@ -55,17 +55,17 @@ function Carousel({ label, children }: CarouselProps) {
 
   useEffect(() => () => window.clearTimeout(idleTimeoutRef.current), [])
 
-  // After the list is rotated, move the scroll position by the same amount so nothing seems to move
+  // After the list is rotated, set the scroll position that keeps the same cards on screen
   useLayoutEffect(() => {
     const trackElement = trackRef.current
-    if (trackElement === null || pendingScrollAdjustmentRef.current === 0) {
+    if (trackElement === null || pendingScrollLeftRef.current === null) {
       return
     }
 
     trackElement.style.scrollBehavior = 'auto'
-    trackElement.scrollLeft += pendingScrollAdjustmentRef.current
+    trackElement.scrollLeft = pendingScrollLeftRef.current
     trackElement.style.scrollBehavior = ''
-    pendingScrollAdjustmentRef.current = 0
+    pendingScrollLeftRef.current = null
     lastScrollLeftRef.current = trackElement.scrollLeft
     scrollDirectionRef.current = 0
 
@@ -78,7 +78,7 @@ function Carousel({ label, children }: CarouselProps) {
   // Moves the items already scrolled past to the back of the list
   const rotateForward = (): boolean => {
     const trackElement = trackRef.current
-    if (trackElement === null || pendingScrollAdjustmentRef.current !== 0) {
+    if (trackElement === null || pendingScrollLeftRef.current !== null) {
       return false
     }
 
@@ -88,7 +88,7 @@ function Carousel({ label, children }: CarouselProps) {
       return false
     }
 
-    pendingScrollAdjustmentRef.current = -itemsToMove * itemStride
+    pendingScrollLeftRef.current = trackElement.scrollLeft - itemsToMove * itemStride
     setRotation((currentRotation) => currentRotation + itemsToMove)
     return true
   }
@@ -96,7 +96,7 @@ function Carousel({ label, children }: CarouselProps) {
   // Moves the items hidden on the right to the front of the list
   const rotateBackward = (): boolean => {
     const trackElement = trackRef.current
-    if (trackElement === null || pendingScrollAdjustmentRef.current !== 0) {
+    if (trackElement === null || pendingScrollLeftRef.current !== null) {
       return false
     }
 
@@ -107,7 +107,7 @@ function Carousel({ label, children }: CarouselProps) {
       return false
     }
 
-    pendingScrollAdjustmentRef.current = itemsToMove * itemStride
+    pendingScrollLeftRef.current = trackElement.scrollLeft + itemsToMove * itemStride
     setRotation((currentRotation) => currentRotation - itemsToMove)
     return true
   }
