@@ -100,6 +100,12 @@ L'interfaccia si ispira alle app di streaming musicale più diffuse: sidebar di 
 - **Anteprime rinnovate**: i link audio di Deezer scadono dopo circa 15 minuti, quindi il player ne chiede uno nuovo quando serve.
 - **Dettagli grafici**: logo animato e favicon, font Figtree, icone Lucide, barre animate sul brano in riproduzione, tasti play e cuore visibili al passaggio del mouse, effetto al passaggio del mouse su pulsanti principali e pulsanti del player, aree di clic più ampie su barra di avanzamento e volume, foto della hero con lieve sfocatura e grana, righe dei brani con effetto glass al passaggio del mouse, player come card flottante e barra laterale che resta fissa mentre si scorre.
 
+### Punteggi Lighthouse
+
+Misurati con Lighthouse sul sito online: Performance 97, Accessibility 96, Best Practices 100 e SEO 100.
+
+![Punteggi Lighthouse: Performance 97, Accessibility 96, Best Practices 100, SEO 100](https://raw.githubusercontent.com/lisasciacca/progetto-settimana-11/main/docs/lighthouse.png)
+
 ### Limiti noti
 
 - L'API di Deezer restituisce al massimo 25 risultati per ricerca e non permette di cercare solo gli artisti. Con un nome molto corto, come "xcx", un artista può quindi non comparire tra i risultati.
