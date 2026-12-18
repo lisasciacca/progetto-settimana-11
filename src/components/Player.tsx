@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { Form } from 'react-bootstrap'
 import { LuPause, LuPlay, LuRepeat, LuSkipBack, LuSkipForward, LuVolume2 } from 'react-icons/lu'
+import ExplicitBadge from './ExplicitBadge'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import {
   pausePlayback,
@@ -117,7 +118,10 @@ function Player() {
         />
         <div className="player-song-text">
           <p className="player-song-title">{currentSong.title}</p>
-          <p className="player-song-artist">{currentSong.artist.name}</p>
+          <p className="player-song-artist">
+            {currentSong.explicit_lyrics && <ExplicitBadge />}
+            {currentSong.artist.name}
+          </p>
         </div>
       </div>
 

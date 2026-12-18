@@ -810,3 +810,19 @@
     grid-template-columns: 1fr;
   }
 }
+
+.explicit-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.35rem;
+  border-radius: 0.2rem;
+  background-color: var(--color-text-secondary);
+  color: var(--color-background);
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: middle;
+}

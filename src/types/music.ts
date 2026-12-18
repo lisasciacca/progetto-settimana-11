@@ -15,6 +15,7 @@ export interface Song {
   title: string
   duration: number
   preview: string
+  explicit_lyrics: boolean
   artist: Artist
   album: Album
 }

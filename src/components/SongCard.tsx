@@ -4,6 +4,7 @@ import { useAppDispatch, useAppSelector } from '../store/hooks'
 import { selectIsSongLiked, toggleLikedSong } from '../store/likedSlice'
 import { selectCurrentSong, togglePlayback } from '../store/playerSlice'
 import type { Song } from '../types/music'
+import ExplicitBadge from './ExplicitBadge'
 
 interface SongCardProps {
   song: Song
@@ -58,6 +59,7 @@ function SongCard({ song, onPlay }: SongCardProps) {
       </div>
       <h3 className="song-card-title">{song.title}</h3>
       <p className="song-card-artist">
+        {song.explicit_lyrics && <ExplicitBadge />}
         <Link to={`/artista/${encodeURIComponent(song.artist.name)}`} className="song-card-artist-link">
           {song.artist.name}
         </Link>
