@@ -8,6 +8,8 @@ Applicazione web per la ricerca e l'ascolto di brani musicali, sviluppata con Re
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?logo=bootstrap&logoColor=white)
 ![React Router](https://img.shields.io/badge/React_Router-CA4245?logo=reactrouter&logoColor=white)
 ![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-764ABC?logo=redux&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-6E9F18?logo=vitest&logoColor=white)
+![Testing Library](https://img.shields.io/badge/Testing_Library-E33332?logo=testinglibrary&logoColor=white)
 
 ## 🎨 Aspetto grafico e layout
 
@@ -39,15 +41,22 @@ L'interfaccia si ispira alle app di streaming musicale più diffuse: sidebar di 
 - **Immagine di ripiego**: quando manca una copertina o la foto di un artista compare un segnaposto con il colore dell'accento.
 - **Carosello nella home**: sezioni con i brani più popolari (in base al `rank` di Deezer), card piccole e frecce per scorrere. Il carosello è infinito: dopo l'ultima card ricomincia dalla prima.
 - **Recenti e preferiti nella home**: le sezioni "Ascoltati di recente" e "I tuoi preferiti" sono caroselli e compaiono solo quando hanno dei brani.
+- **Cronologia delle ricerche**: le ultime 8 ricerche compaiono sotto la barra di ricerca e restano anche dopo aver ricaricato la pagina.
+- **Nascondi espliciti**: voce nella barra laterale, sopra il tema, che toglie i brani con il badge "E" da home, ricerca, artista, album e preferiti. La scelta resta salvata. Le righe della home restano piene perché si scelgono i primi 12 brani dopo il filtro.
+- **Scorciatoie da tastiera e tasti multimediali**: Spazio o K per play/pausa, ←/→ per spostarsi di 5 secondi, Shift+←/→ o P/N per brano precedente e successivo, ↑/↓ per il volume, M per il muto, S per lo shuffle, R per il ripeti, Q per la coda. I tasti multimediali e le cuffie funzionano con la Media Session API, che mostra titolo e copertina anche nel sistema.
+- **Muto**: pulsante nel player; l'icona cambia anche quando il volume arriva a zero.
+- **Navigazione con le frecce tra le card**: dalla tastiera ci si sposta da una card all'altra, e il focus ha lo stesso effetto del passaggio del mouse.
+- **Schermi molto larghi**: il contenuto si ferma a 100 rem (1600 px) e resta centrato.
 - **Tema chiaro e scuro**: il pulsante sotto Preferiti cambia tema e la scelta resta anche dopo aver ricaricato la pagina.
 - **Effetto glass**: barra laterale e player sono semitrasparenti e sfocati, sopra uno sfondo con macchie di colore.
 - **Anteprime rinnovate**: i link audio di Deezer scadono dopo circa 15 minuti, quindi il player ne chiede uno nuovo quando serve.
-- **Dettagli grafici**: logo animato e favicon, font Figtree, icone Lucide, barre animate sul brano in riproduzione, tasti play e cuore visibili al passaggio del mouse, righe dei brani con effetto glass al passaggio del mouse, player come card flottante e barra laterale che resta fissa mentre si scorre.
+- **Dettagli grafici**: logo animato e favicon, font Figtree, icone Lucide, barre animate sul brano in riproduzione, tasti play e cuore visibili al passaggio del mouse, effetto al passaggio del mouse su pulsanti principali e pulsanti del player, aree di clic più ampie su barra di avanzamento e volume, foto della hero con lieve sfocatura e grana, righe dei brani con effetto glass al passaggio del mouse, player come card flottante e barra laterale che resta fissa mentre si scorre.
 
 ### Limiti noti
 
 - L'API di Deezer restituisce al massimo 25 risultati per ricerca e non permette di cercare solo gli artisti. Con un nome molto corto, come "xcx", un artista può quindi non comparire tra i risultati.
 - Anche le sezioni "popolari" della home scelgono tra quei 25 risultati.
+- Con il filtro sui contenuti espliciti attivo, la sezione di un genere con più di 13 brani espliciti su 25 mostra meno di 12 brani.
 - Il server non accetta lettere accentate nella ricerca, per questo accenti e dieresi vengono tolti prima di inviarla.
 
 ## 🗓️ Organizzazione del lavoro
@@ -107,6 +116,8 @@ gantt
 npm install
 npm run dev
 ```
+
+Per eseguire i test (Vitest e Testing Library) si usa `npm test`: sono 18 test su player, preferiti, recenti, cronologia delle ricerche, ordinamento e filtro dei contenuti espliciti.
 
 ## 👩‍💻 Realizzato da
 
