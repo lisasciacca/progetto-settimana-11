@@ -33,6 +33,12 @@ function Favorites() {
               {likedSongsCount} {likedSongsCount === 1 ? 'brano' : 'brani'} ·{' '}
               {formatTotalDuration(likedSongsTotalDuration)}
             </p>
+            <Button
+              variant="outline-light"
+              onClick={() => dispatch(playQueue({ songs: likedSongs, startIndex: 0 }))}
+            >
+              Riproduci tutti
+            </Button>
             <Button variant="outline-light" onClick={() => dispatch(clearLikedSongs())}>
               Svuota
             </Button>
