@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import { selectIsSongLiked, toggleLikedSong } from '../store/likedSlice'
 import type { Song } from '../types/music'
@@ -30,7 +31,11 @@ function SongCard({ song, onPlay }: SongCardProps) {
         </button>
       </div>
       <h3 className="song-card-title">{song.title}</h3>
-      <p className="song-card-artist">{song.artist.name}</p>
+      <p className="song-card-artist">
+        <Link to={`/artista/${encodeURIComponent(song.artist.name)}`} className="song-card-artist-link">
+          {song.artist.name}
+        </Link>
+      </p>
       <button
         type="button"
         className={isLiked ? 'like-button like-button-active' : 'like-button'}

@@ -1,4 +1,5 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit'
+import { deezerApi } from './deezerApi'
 import homeReducer from './homeSlice'
 import likedReducer from './likedSlice'
 import { loadState, saveState } from './localStorage'
@@ -12,11 +13,13 @@ const rootReducer = combineReducers({
   liked: likedReducer,
   player: playerReducer,
   recent: recentReducer,
+  [deezerApi.reducerPath]: deezerApi.reducer,
 })
 
 export const store = configureStore({
   reducer: rootReducer,
   preloadedState: loadState(),
+  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(deezerApi.middleware),
 })
 
 store.subscribe(() => {
