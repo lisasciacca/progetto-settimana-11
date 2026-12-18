@@ -1,11 +1,12 @@
-import { useEffect, useState } from 'react'
-import type { FocusEvent } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import type { FocusEvent, TouchEvent } from 'react'
 import { LuChevronLeft, LuChevronRight, LuPause, LuPlay } from 'react-icons/lu'
 import { heroArtistIds } from '../../../data/heroArtists'
 import HeroSlide from '../HeroSlide'
 import styles from './HeroBanner.module.css'
 
 const slideDurationMilliseconds = 7000
+const minimumSwipeDistancePixels = 50
 
 function HeroBanner() {
   const [activeIndex, setActiveIndex] = useState(0)
@@ -13,6 +14,8 @@ function HeroBanner() {
   const [furthestIndexReached, setFurthestIndexReached] = useState(0)
   const [isPausedByUser, setIsPausedByUser] = useState(false)
   const [isUserInside, setIsUserInside] = useState(false)
+
+  const swipeStartRef = useRef<{ x: number; y: number } | null>(null)
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const isRotating = !isPausedByUser && !isUserInside && !prefersReducedMotion
@@ -40,6 +43,29 @@ function HeroBanner() {
     setActiveIndex((slideIndex + slidesCount) % slidesCount)
   }
 
+  const handleTouchStart = (event: TouchEvent<HTMLElement>) => {
+    const touch = event.touches[0]
+    swipeStartRef.current = { x: touch.clientX, y: touch.clientY }
+  }
+
+  // A horizontal swipe changes the artist; a mostly vertical one is just the page scrolling
+  const handleTouchEnd = (event: TouchEvent<HTMLElement>) => {
+    const swipeStart = swipeStartRef.current
+    swipeStartRef.current = null
+    if (swipeStart === null) {
+      return
+    }
+
+    const touch = event.changedTouches[0]
+    const horizontalDistance = touch.clientX - swipeStart.x
+    const verticalDistance = touch.clientY - swipeStart.y
+    if (Math.abs(horizontalDistance) < minimumSwipeDistancePixels || Math.abs(horizontalDistance) < Math.abs(verticalDistance)) {
+      return
+    }
+
+    goToSlide(horizontalDistance < 0 ? activeIndex + 1 : activeIndex - 1)
+  }
+
   const handleBlur = (event: FocusEvent<HTMLElement>) => {
     if (!event.currentTarget.contains(event.relatedTarget)) {
       setIsUserInside(false)
@@ -55,6 +81,8 @@ function HeroBanner() {
       onMouseLeave={() => setIsUserInside(false)}
       onFocus={() => setIsUserInside(true)}
       onBlur={handleBlur}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
     >
       <div className={styles.heroSlides} aria-live={isRotating ? 'off' : 'polite'}>
         {heroArtistIds.map((artistId, slideIndex) => (

@@ -93,5 +93,12 @@
 @media (max-width: 575.98px) {
   .hero {
       height: 20rem;
+      /* Vertical scrolling stays with the page, the horizontal swipe changes the artist */
+      touch-action: pan-y;
+    }
+
+  /* On a phone the artist changes with a swipe, so the arrows would only cover the photo */
+  .heroArrow {
+      display: none;
     }
 }
