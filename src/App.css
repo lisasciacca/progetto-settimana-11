@@ -4,6 +4,16 @@
   min-height: 100vh;
 }
 
+.app-layout-collapsed {
+  grid-template-columns: 4.5rem 1fr;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-layout {
+    transition: grid-template-columns 0.2s;
+  }
+}
+
 .sidebar {
   background-color: var(--color-surface);
   padding: 1.5rem 1rem;
@@ -12,7 +22,6 @@
 .logo {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
 }
 
 .sidebar .logo {
@@ -32,9 +41,19 @@
 }
 
 .logo-name {
+  margin-left: 0.5rem;
+  max-width: 10rem;
+  overflow: hidden;
+  white-space: nowrap;
   font-size: 1.35rem;
   font-weight: 700;
   color: var(--color-text);
+}
+
+.logo-name-collapsed {
+  margin-left: 0;
+  max-width: 0;
+  opacity: 0;
 }
 
 .logo-name-accent {
@@ -185,7 +204,35 @@
 .sidebar-link-label {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+}
+
+.sidebar-link-text {
+  margin-left: 0.5rem;
+  max-width: 10rem;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.sidebar-collapsed .sidebar-link-text {
+  margin-left: 0;
+  max-width: 0;
+  opacity: 0;
+}
+
+.sidebar {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sidebar,
+  .logo-name,
+  .sidebar-link-text {
+    transition:
+      padding 0.2s,
+      margin-left 0.2s,
+      max-width 0.2s,
+      opacity 0.2s;
+  }
 }
 
 .player-volume {
@@ -688,4 +735,78 @@
 .action-button:focus-visible {
   outline: 0.125rem solid var(--color-accent);
   outline-offset: 0.125rem;
+}
+
+.sidebar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.sidebar .logo {
+  margin-bottom: 0;
+}
+
+.sidebar-toggle,
+.sidebar-search-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 0.5rem;
+  background: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.sidebar-toggle {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+}
+
+.sidebar-toggle:hover,
+.sidebar-search-button:hover {
+  background-color: var(--color-background);
+  color: var(--color-accent);
+}
+
+.sidebar-search-button {
+  width: 100%;
+  height: 2.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 1.25rem;
+}
+
+.sidebar-collapsed {
+  padding: 1.5rem 0.5rem;
+}
+
+.sidebar-collapsed .sidebar-top {
+  flex-direction: column;
+}
+
+.sidebar-collapsed .sidebar-link {
+  position: relative;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.sidebar-collapsed .sidebar-badge {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.5rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--gradient-accent);
+  font-size: 0;
+}
+
+@media (max-width: 935.98px) {
+  .app-layout-collapsed {
+    grid-template-columns: 1fr;
+  }
 }

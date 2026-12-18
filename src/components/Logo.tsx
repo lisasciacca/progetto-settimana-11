@@ -1,6 +1,10 @@
 import { useId } from 'react'
 
-function Logo() {
+interface LogoProps {
+  isNameVisible?: boolean
+}
+
+function Logo({ isNameVisible = true }: LogoProps) {
   const gradientId = `logo-gradient-${useId().replace(/:/g, '')}`
   const gradientFill = `url(#${gradientId})`
 
@@ -27,7 +31,10 @@ function Logo() {
         <rect x="30" y="22" width="4" height="20" rx="2" className="logo-bar" />
         <rect x="35.5" y="25" width="4" height="14" rx="2" className="logo-bar" />
       </svg>
-      <span className="logo-name">
+      <span
+        className={isNameVisible ? 'logo-name' : 'logo-name logo-name-collapsed'}
+        aria-hidden={!isNameVisible}
+      >
         Music<span className="logo-name-accent">Haze</span>
       </span>
     </div>

@@ -4,7 +4,11 @@ import { Button, Form } from 'react-bootstrap'
 import { LuSearch } from 'react-icons/lu'
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 
-function SearchForm() {
+interface SearchFormProps {
+  shouldAutoFocus?: boolean
+}
+
+function SearchForm({ shouldAutoFocus = false }: SearchFormProps) {
   const [searchText, setSearchText] = useState('')
   const navigate = useNavigate()
   const { pathname } = useLocation()
@@ -33,6 +37,7 @@ function SearchForm() {
         <Form.Control
           type="search"
           className="search-field-input"
+          autoFocus={shouldAutoFocus}
           placeholder="Cerca brani o artisti"
           aria-label="Cerca brani o artisti"
           value={searchText}
