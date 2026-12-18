@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { Form } from 'react-bootstrap'
-import { LuPause, LuPlay, LuRepeat1, LuShuffle, LuSkipBack, LuSkipForward, LuVolume2 } from 'react-icons/lu'
+import { LuListMusic, LuPause, LuPlay, LuRepeat1, LuShuffle, LuSkipBack, LuSkipForward, LuVolume2 } from 'react-icons/lu'
 import ExplicitBadge from './ExplicitBadge'
+import QueuePanel from './QueuePanel'
 import { fetchFreshPreviewUrl } from '../api/deezerApi'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import {
   pausePlayback,
   playNextSong,
   playPreviousSong,
+  playQueue,
   selectCurrentSong,
   setVolume,
   togglePlayback,
@@ -25,9 +27,10 @@ function Player() {
   const audioRef = useRef<HTMLAudioElement>(null)
   const refreshedPreviewSongIdRef = useRef<number | null>(null)
   const currentSong = useAppSelector(selectCurrentSong)
-  const { currentSongIndex, isPlaying, isRepeatEnabled, isShuffleEnabled, volume } = useAppSelector(
+  const { queue, currentSongIndex, isPlaying, isRepeatEnabled, isShuffleEnabled, playedSongIndexes, volume } = useAppSelector(
     (state) => state.player,
   )
+  const [isQueueOpen, setIsQueueOpen] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
   const [songDuration, setSongDuration] = useState(0)
   const currentSongId = currentSong?.id
@@ -105,6 +108,24 @@ function Player() {
       .then((freshPreview) => dispatch(updateSongPreview({ songId: currentSong.id, preview: freshPreview })))
       .catch(() => dispatch(pausePlayback()))
   }
+
+  const allSongIndexes = queue.map((_song, songIndex) => songIndex)
+  const upcomingSongIndexes = isShuffleEnabled
+    ? allSongIndexes.filter((songIndex) => !playedSongIndexes.includes(songIndex))
+    : allSongIndexes.slice((currentSongIndex ?? -1) + 1)
+
+  const queueToggleButton = (extraClassName: string) => (
+    <button
+      type="button"
+      className={`player-button ${extraClassName}${isQueueOpen ? ' player-button-active' : ''}`}
+      aria-label="Coda di riproduzione"
+      aria-expanded={isQueueOpen}
+      aria-controls="queue-panel"
+      onClick={() => setIsQueueOpen((wasOpen) => !wasOpen)}
+    >
+      <LuListMusic aria-hidden="true" />
+    </button>
+  )
 
   const handlePreviousClick = () => {
     const audioElement = audioRef.current
@@ -190,6 +211,7 @@ function Player() {
           >
             <LuRepeat1 aria-hidden="true" />
           </button>
+          {queueToggleButton('player-queue-button-mobile')}
         </div>
 
         <div className="player-progress">
@@ -207,7 +229,18 @@ function Player() {
         </div>
       </div>
 
+      {isQueueOpen && currentSongIndex !== null && (
+        <QueuePanel
+          queue={queue}
+          currentSongIndex={currentSongIndex}
+          upcomingSongIndexes={upcomingSongIndexes}
+          onSelectSong={(songIndex) => dispatch(playQueue({ songs: queue, startIndex: songIndex }))}
+          onClose={() => setIsQueueOpen(false)}
+        />
+      )}
+
       <div className="player-volume">
+        {queueToggleButton('player-queue-button')}
         <LuVolume2 aria-hidden="true" />
         <Form.Range
           aria-label="Volume"
