@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { LuTrash2, LuX } from 'react-icons/lu'
 import type { Song } from '../../../types/music'
 import { formatTrackTime } from '../../../utils/formatDuration'
@@ -27,6 +27,20 @@ function QueuePanel({ queue, currentSongIndex, upcomingSongIndexes, onSelectSong
     return () => document.removeEventListener('keydown', closeOnEscape)
   }, [onClose])
 
+  const currentSongButtonRef = useRef<HTMLButtonElement>(null)
+
+  // Moves the focus into the queue when it opens and gives it back to the previous element when it closes
+  useEffect(() => {
+    const previouslyFocusedElement = document.activeElement
+    currentSongButtonRef.current?.focus()
+
+    return () => {
+      if (previouslyFocusedElement instanceof HTMLElement && document.contains(previouslyFocusedElement)) {
+        previouslyFocusedElement.focus()
+      }
+    }
+  }, [])
+
   const currentSong = queue[currentSongIndex]
 
   return (
@@ -42,6 +56,7 @@ function QueuePanel({ queue, currentSongIndex, upcomingSongIndexes, onSelectSong
       <ul className={styles.queuePanelList}>
         <li>
           <button
+            ref={currentSongButtonRef}
             type="button"
             className={`${styles.queuePanelItem} ${styles.queuePanelItemCurrent}`}
             onClick={() => onSelectSong(currentSongIndex)}
