@@ -159,13 +159,16 @@ function Player() {
       />
 
       <div className="player-progress">
+        <div className="player-progress-track" aria-hidden="true">
+          <div className="player-progress-fill" style={{ width: `${songProgressPercent}%` }} />
+        </div>
         <Form.Range
+          className="player-progress-input"
           aria-label="Avanzamento del brano"
           min={0}
           max={songDuration}
           step={0.01}
           value={currentTime}
-          style={{ '--range-progress': `${songProgressPercent}%` } as CSSProperties}
           onChange={(event) => handleProgressChange(Number(event.target.value))}
         />
       </div>
