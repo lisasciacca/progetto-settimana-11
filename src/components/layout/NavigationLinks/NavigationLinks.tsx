@@ -1,5 +1,5 @@
 import { Badge } from 'react-bootstrap'
-import { LuEyeOff, LuHeart, LuHouse, LuListMusic, LuMoon, LuSun } from 'react-icons/lu'
+import { LuEye, LuEyeOff, LuHeart, LuHouse, LuListMusic, LuMoon, LuSun } from 'react-icons/lu'
 import { NavLink } from 'react-router-dom'
 import { useExplicitFilter } from '../../../context/explicitFilterContext'
 import { useTheme } from '../../../context/themeContext'
@@ -24,6 +24,7 @@ function NavigationLinks({ isCollapsed, isHorizontal = false }: NavigationLinksP
   const hasCurrentSong = useAppSelector(selectCurrentSong) !== null
   const { isExplicitHidden, toggleExplicitHidden } = useExplicitFilter()
   const { theme, toggleTheme } = useTheme()
+  const explicitButtonText = isExplicitHidden ? 'Mostra espliciti' : 'Nascondi espliciti'
   const themeButtonText = theme === 'dark' ? 'Tema chiaro' : 'Tema scuro'
 
   return (
@@ -76,18 +77,13 @@ function NavigationLinks({ isCollapsed, isHorizontal = false }: NavigationLinksP
       </button>
       <button
         type="button"
-        className={
-          isExplicitHidden
-            ? `${styles.sidebarLink} ${styles.sidebarButton} active`
-            : `${styles.sidebarLink} ${styles.sidebarButton}`
-        }
-        title={isCollapsed ? 'Nascondi espliciti' : undefined}
-        aria-pressed={isExplicitHidden}
+        className={`${styles.sidebarLink} ${styles.sidebarButton}`}
+        title={isCollapsed ? explicitButtonText : undefined}
         onClick={toggleExplicitHidden}
       >
         <span className={styles.sidebarLinkLabel}>
-          <LuEyeOff aria-hidden="true" />
-          <span className={styles.sidebarLinkText}>Nascondi espliciti</span>
+          {isExplicitHidden ? <LuEye aria-hidden="true" /> : <LuEyeOff aria-hidden="true" />}
+          <span className={styles.sidebarLinkText}>{explicitButtonText}</span>
         </span>
       </button>
       <button
