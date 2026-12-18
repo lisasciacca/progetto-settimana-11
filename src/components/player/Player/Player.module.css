@@ -277,6 +277,7 @@
   position: absolute;
   top: -0.7rem;
   right: 1.25rem;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -297,6 +298,26 @@
   content: '';
   position: absolute;
   inset: -1.3rem -0.75rem -0.1rem;
+}
+
+/* Tablet and phones: a square button inside the top right corner of the player */
+@media (max-width: 1199.98px) {
+  .playerHideButton {
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.625rem;
+    font-size: 1.25rem;
+  }
+
+  .playerHideButton::before {
+    content: none;
+  }
+
+  .playerSong {
+    padding-right: 2.75rem;
+  }
 }
 
 .playerHideButton:hover,
