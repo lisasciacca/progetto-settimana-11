@@ -469,6 +469,7 @@
 }
 
 .player-progress {
+  --progress-line-height: 0.2rem;
   position: absolute;
   top: 0;
   right: 0;
@@ -476,25 +477,29 @@
   height: 0.75rem;
 }
 
+.player-progress:hover,
+.player-progress:focus-within {
+  --progress-line-height: 0.35rem;
+}
+
+/* A box as tall as the corner radius of the player, so the thin bar follows the rounded corners */
 .player-progress-track {
   position: absolute;
   top: 0;
   right: 0;
   left: 0;
-  height: 0.2rem;
+  height: 1rem;
   overflow: hidden;
   border-radius: 1rem 1rem 0 0;
-  background-color: color-mix(in oklch, var(--color-text) 12%, transparent);
-  transition: height 0.15s;
-}
-
-.player-progress:hover .player-progress-track,
-.player-progress:focus-within .player-progress-track {
-  height: 0.35rem;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklch, var(--color-text) 12%, transparent) var(--progress-line-height),
+    transparent var(--progress-line-height)
+  );
 }
 
 .player-progress-fill {
-  height: 100%;
+  height: var(--progress-line-height);
   background: var(--gradient-accent);
 }
 
@@ -506,12 +511,6 @@
   margin: 0;
   opacity: 0;
   cursor: pointer;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .player-progress-track {
-    transition: none;
-  }
 }
 
 .player-song-time {
