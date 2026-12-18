@@ -23,7 +23,11 @@
   padding: 1.5rem 1rem;
 }
 
+/* On very wide screens the content stops growing and stays centered */
 .mainContent {
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
   padding: 2rem;
 }
 
