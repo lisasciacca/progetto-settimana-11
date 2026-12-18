@@ -1,6 +1,7 @@
 .carousel {
   position: relative;
   padding: 0 3rem;
+  container-type: inline-size;
 }
 
 .carouselTrack {
@@ -9,6 +10,7 @@
   display: flex;
   gap: 1rem;
   margin: 0;
+  justify-content: safe center;
   /* Leaves room for the cards that move up on hover, which the scrolling track would otherwise cut */
   padding: 2px 0;
   overflow-x: auto;
@@ -16,12 +18,81 @@
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   scrollbar-width: none;
-  /* Hides the thin sliver of the next card that the right edge would otherwise cut */
-  mask-image: linear-gradient(to right, black calc(100% - 8px), transparent);
 }
 
 .carouselTrack::-webkit-scrollbar {
   display: none;
+}
+
+/* Shows as many whole cards as fit (at least 8.5rem each) and widens them to fill the row exactly */
+.carouselTrack {
+  --cards-per-row: 1;
+}
+
+@container (min-width: 18rem) {
+  .carouselTrack {
+    --cards-per-row: 2;
+  }
+}
+
+@container (min-width: 27.5rem) {
+  .carouselTrack {
+    --cards-per-row: 3;
+  }
+}
+
+@container (min-width: 37rem) {
+  .carouselTrack {
+    --cards-per-row: 4;
+  }
+}
+
+@container (min-width: 46.5rem) {
+  .carouselTrack {
+    --cards-per-row: 5;
+  }
+}
+
+@container (min-width: 56rem) {
+  .carouselTrack {
+    --cards-per-row: 6;
+  }
+}
+
+@container (min-width: 65.5rem) {
+  .carouselTrack {
+    --cards-per-row: 7;
+  }
+}
+
+@container (min-width: 75rem) {
+  .carouselTrack {
+    --cards-per-row: 8;
+  }
+}
+
+@container (min-width: 84.5rem) {
+  .carouselTrack {
+    --cards-per-row: 9;
+  }
+}
+
+@container (min-width: 94rem) {
+  .carouselTrack {
+    --cards-per-row: 10;
+  }
+}
+
+@container (min-width: 103.5rem) {
+  .carouselTrack {
+    --cards-per-row: 11;
+  }
+}
+
+@container (min-width: 113rem) {
+  .carouselTrack {
+    --cards-per-row: 12;
+  }
 }
 
 .carouselItemCard {
@@ -29,8 +100,8 @@
   --song-card-text-overflow: hidden;
   --song-card-text-white-space: nowrap;
   --song-card-text-ellipsis: ellipsis;
-  flex: 0 0 9rem;
-  width: 9rem;
+  flex: 0 0 calc((100% - (var(--cards-per-row) - 1) * 1rem) / var(--cards-per-row));
+  width: calc((100% - (var(--cards-per-row) - 1) * 1rem) / var(--cards-per-row));
   min-width: 0;
   scroll-snap-align: start;
 }
