@@ -4,20 +4,31 @@ import type { Song } from '../types/music'
 
 interface SongCardProps {
   song: Song
+  onPlay: () => void
 }
 
-function SongCard({ song }: SongCardProps) {
+function SongCard({ song, onPlay }: SongCardProps) {
   const dispatch = useAppDispatch()
   const isLiked = useAppSelector((state) => selectIsSongLiked(state, song.id))
 
   return (
     <article className="song-card">
-      <img
-        className="song-card-cover"
-        src={song.album.cover_medium}
-        alt={`Copertina dell'album ${song.album.title}`}
-        loading="lazy"
-      />
+      <div className="song-card-cover-wrapper">
+        <img
+          className="song-card-cover"
+          src={song.album.cover_medium}
+          alt={`Copertina dell'album ${song.album.title}`}
+          loading="lazy"
+        />
+        <button
+          type="button"
+          className="play-button"
+          aria-label={`Riproduci ${song.title}`}
+          onClick={onPlay}
+        >
+          ▶
+        </button>
+      </div>
       <h3 className="song-card-title">{song.title}</h3>
       <p className="song-card-artist">{song.artist.name}</p>
       <button

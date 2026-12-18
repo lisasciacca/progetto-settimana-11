@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router-dom'
 import NavigationLinks from './NavigationLinks'
+import Player from './Player'
 import SearchForm from './SearchForm'
 
 function Layout() {
@@ -17,6 +18,7 @@ function Layout() {
       <main className="main-content">
         <Outlet />
       </main>
+      <Player />
     </div>
   )
 }

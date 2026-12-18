@@ -1,0 +1,156 @@
+import { useEffect, useRef, useState } from 'react'
+import { Form } from 'react-bootstrap'
+import { useAppDispatch, useAppSelector } from '../store/hooks'
+import {
+  pausePlayback,
+  playNextSong,
+  playPreviousSong,
+  selectCurrentSong,
+  setVolume,
+  togglePlayback,
+  toggleRepeat,
+} from '../store/playerSlice'
+import { formatTrackTime } from '../utils/formatDuration'
+
+const secondsBeforeRestartingSong = 3
+
+function Player() {
+  const dispatch = useAppDispatch()
+  const audioRef = useRef<HTMLAudioElement>(null)
+  const currentSong = useAppSelector(selectCurrentSong)
+  const { queue, currentSongIndex, isPlaying, isRepeatEnabled, volume } = useAppSelector(
+    (state) => state.player,
+  )
+  const [currentTime, setCurrentTime] = useState(0)
+  const [songDuration, setSongDuration] = useState(0)
+  const currentSongId = currentSong?.id
+
+  useEffect(() => {
+    const audioElement = audioRef.current
+    if (audioElement === null) {
+      return
+    }
+
+    if (isPlaying) {
+      audioElement.play().catch(() => dispatch(pausePlayback()))
+    } else {
+      audioElement.pause()
+    }
+  }, [currentSongId, isPlaying, dispatch])
+
+  useEffect(() => {
+    if (audioRef.current !== null) {
+      audioRef.current.volume = volume
+    }
+  }, [currentSongId, volume])
+
+  if (currentSong === null || currentSong === undefined) {
+    return null
+  }
+
+  const handleSongEnded = () => {
+    const audioElement = audioRef.current
+    if (audioElement !== null && isRepeatEnabled && queue.length === 1) {
+      audioElement.currentTime = 0
+      audioElement.play()
+      return
+    }
+
+    dispatch(playNextSong())
+  }
+
+  const handlePreviousClick = () => {
+    const audioElement = audioRef.current
+    if (audioElement !== null && (currentSongIndex === 0 || audioElement.currentTime > secondsBeforeRestartingSong)) {
+      audioElement.currentTime = 0
+      return
+    }
+
+    dispatch(playPreviousSong())
+  }
+
+  const handleProgressChange = (newTime: number) => {
+    if (audioRef.current !== null) {
+      audioRef.current.currentTime = newTime
+    }
+    setCurrentTime(newTime)
+  }
+
+  return (
+    <footer className="player">
+      <audio
+        ref={audioRef}
+        src={currentSong.preview}
+        onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}
+        onLoadedMetadata={(event) => setSongDuration(event.currentTarget.duration)}
+        onEnded={handleSongEnded}
+      />
+
+      <div className="player-song">
+        <img
+          className="player-cover"
+          src={currentSong.album.cover_medium}
+          alt={`Copertina dell'album ${currentSong.album.title}`}
+        />
+        <div className="player-song-text">
+          <p className="player-song-title">{currentSong.title}</p>
+          <p className="player-song-artist">{currentSong.artist.name}</p>
+        </div>
+      </div>
+
+      <div className="player-controls">
+        <div className="player-buttons">
+          <button type="button" className="player-button" aria-label="Brano precedente" onClick={handlePreviousClick}>
+            ⏮
+          </button>
+          <button
+            type="button"
+            className="player-button player-button-main"
+            aria-label={isPlaying ? 'Pausa' : 'Riproduci'}
+            onClick={() => dispatch(togglePlayback())}
+          >
+            {isPlaying ? '⏸' : '▶'}
+          </button>
+          <button type="button" className="player-button" aria-label="Brano successivo" onClick={() => dispatch(playNextSong())}>
+            ⏭
+          </button>
+          <button
+            type="button"
+            className={isRepeatEnabled ? 'player-button player-button-active' : 'player-button'}
+            aria-label="Ripeti"
+            aria-pressed={isRepeatEnabled}
+            onClick={() => dispatch(toggleRepeat())}
+          >
+            ↻
+          </button>
+        </div>
+
+        <div className="player-progress">
+          <span className="player-time">{formatTrackTime(currentTime)}</span>
+          <Form.Range
+            aria-label="Avanzamento del brano"
+            min={0}
+            max={songDuration}
+            step={0.1}
+            value={currentTime}
+            onChange={(event) => handleProgressChange(Number(event.target.value))}
+          />
+          <span className="player-time">{formatTrackTime(songDuration)}</span>
+        </div>
+      </div>
+
+      <div className="player-volume">
+        <Form.Range
+          aria-label="Volume"
+          min={0}
+          max={1}
+          step={0.01}
+          value={volume}
+          onChange={(event) => dispatch(setVolume(Number(event.target.value)))}
+        />
+      </div>
+    </footer>
+  )
+}
+
+export default Player

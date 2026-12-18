@@ -2,12 +2,14 @@ import { combineReducers, configureStore } from '@reduxjs/toolkit'
 import homeReducer from './homeSlice'
 import likedReducer from './likedSlice'
 import { loadState, saveState } from './localStorage'
+import playerReducer from './playerSlice'
 import searchReducer from './searchSlice'
 
 const rootReducer = combineReducers({
   home: homeReducer,
   search: searchReducer,
   liked: likedReducer,
+  player: playerReducer,
 })
 
 export const store = configureStore({

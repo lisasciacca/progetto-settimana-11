@@ -157,3 +157,140 @@
     padding: 1rem;
   }
 }
+
+.song-card-cover-wrapper {
+  position: relative;
+}
+
+.play-button {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  color: var(--color-background);
+  cursor: pointer;
+}
+
+.player {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--color-surface);
+  border-top: 0.0625rem solid var(--color-background);
+}
+
+.player input[type='range'] {
+  accent-color: var(--color-accent);
+}
+
+.player-song {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.player-cover {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.5rem;
+  object-fit: cover;
+}
+
+.player-song-text {
+  min-width: 0;
+}
+
+.player-song-title,
+.player-song-artist {
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.player-song-title {
+  font-weight: 600;
+}
+
+.player-song-artist {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.player-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.player-buttons {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.player-button {
+  border: none;
+  background: none;
+  font-size: 1.25rem;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.player-button-main {
+  font-size: 1.75rem;
+}
+
+.player-button-active {
+  color: var(--color-accent);
+}
+
+.player-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.player-time {
+  min-width: 2.5rem;
+  font-size: 0.75rem;
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.main-content {
+  padding-bottom: 8rem;
+}
+
+@media (max-width: 935.98px) {
+  .player {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .player-volume {
+    display: none;
+  }
+
+  .main-content {
+    padding-bottom: 10rem;
+  }
+}

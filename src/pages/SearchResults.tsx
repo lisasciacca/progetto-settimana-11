@@ -3,6 +3,7 @@ import { Alert, Button, ButtonGroup, Col, Row, Spinner } from 'react-bootstrap'
 import { useSearchParams } from 'react-router-dom'
 import SongCard from '../components/SongCard'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
+import { playQueue } from '../store/playerSlice'
 import { searchSongs } from '../store/searchSlice'
 import { songSortOptions, sortSongs } from '../utils/sortSongs'
 import type { SongSortCriteria } from '../utils/sortSongs'
@@ -65,9 +66,12 @@ function SearchResults() {
       )}
 
       <Row xs={2} md={3} xl={4} className="g-3">
-        {sortedSongs.map((song) => (
+        {sortedSongs.map((song, songIndex) => (
           <Col key={song.id}>
-            <SongCard song={song} />
+            <SongCard
+              song={song}
+              onPlay={() => dispatch(playQueue({ songs: sortedSongs, startIndex: songIndex }))}
+            />
           </Col>
         ))}
       </Row>

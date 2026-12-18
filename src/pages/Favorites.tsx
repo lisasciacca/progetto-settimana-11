@@ -8,6 +8,7 @@ import {
   selectLikedSongsCount,
   selectLikedSongsTotalDuration,
 } from '../store/likedSlice'
+import { playQueue } from '../store/playerSlice'
 import { formatTotalDuration } from '../utils/formatDuration'
 
 function Favorites() {
@@ -38,9 +39,12 @@ function Favorites() {
           </div>
 
           <Row xs={2} md={3} xl={4} className="g-3">
-            {likedSongs.map((likedSong) => (
+            {likedSongs.map((likedSong, likedSongIndex) => (
               <Col key={likedSong.id}>
-                <SongCard song={likedSong} />
+                <SongCard
+                  song={likedSong}
+                  onPlay={() => dispatch(playQueue({ songs: likedSongs, startIndex: likedSongIndex }))}
+                />
               </Col>
             ))}
           </Row>

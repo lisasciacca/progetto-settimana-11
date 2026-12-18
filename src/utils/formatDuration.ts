@@ -9,3 +9,10 @@ export function formatTotalDuration(totalSeconds: number): string {
 
   return `${minutes} min ${seconds} s`
 }
+
+export function formatTrackTime(totalSeconds: number): string {
+  const minutes = Math.floor(totalSeconds / 60)
+  const seconds = Math.floor(totalSeconds % 60)
+
+  return `${minutes}:${seconds.toString().padStart(2, '0')}`
+}
