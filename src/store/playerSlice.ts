@@ -16,7 +16,7 @@ const initialState: PlayerState = {
   currentSongIndex: null,
   isPlaying: false,
   isRepeatEnabled: false,
-  volume: 0.7,
+  volume: 0.25,
 }
 
 const playerSlice = createSlice({
