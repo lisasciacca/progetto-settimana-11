@@ -341,17 +341,18 @@
 
 .player {
   position: fixed;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
   z-index: 20;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 1rem;
-  padding: 0.75rem 1.5rem;
+  padding: 1rem 1.25rem 0.75rem;
+  border-radius: 1rem;
   background-color: var(--color-surface);
-  border-top: 0.0625rem solid var(--color-background);
+  box-shadow: 0 0.5rem 1.5rem color-mix(in oklch, var(--color-background) 70%, transparent);
 }
 
 .player input[type='range'] {
@@ -401,9 +402,9 @@
 }
 
 .player-cover {
-  width: 3rem;
-  height: 3rem;
-  border-radius: 0.5rem;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 0.75rem;
   object-fit: cover;
 }
 
@@ -454,7 +455,13 @@
 }
 
 .player-button-main {
-  font-size: 1.75rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--gradient-accent);
+  font-size: 1.25rem;
+  color: var(--color-background);
 }
 
 .player-button-active {
@@ -462,28 +469,61 @@
 }
 
 .player-progress {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  width: 100%;
+  position: absolute;
+  top: 0;
+  right: 1rem;
+  left: 1rem;
+  height: 0.75rem;
 }
 
-.player-time {
-  min-width: 2.5rem;
-  font-size: 0.75rem;
-  text-align: center;
-  color: var(--color-text-secondary);
+.player-progress .form-range {
+  height: 0.75rem;
+}
+
+.player-progress .form-range::-webkit-slider-runnable-track {
+  height: 0.2rem;
+}
+
+.player-progress .form-range::-moz-range-track,
+.player-progress .form-range::-moz-range-progress {
+  height: 0.2rem;
+}
+
+.player-progress .form-range::-webkit-slider-thumb {
+  margin-top: -0.4rem;
+  opacity: 0;
+}
+
+.player-progress .form-range::-moz-range-thumb {
+  opacity: 0;
+}
+
+.player-progress .form-range:hover::-webkit-slider-thumb,
+.player-progress .form-range:focus-visible::-webkit-slider-thumb {
+  opacity: 1;
+}
+
+.player-progress .form-range:hover::-moz-range-thumb,
+.player-progress .form-range:focus-visible::-moz-range-thumb {
+  opacity: 1;
+}
+
+.player-song-time {
+  font-variant-numeric: tabular-nums;
 }
 
 .main-content {
-  padding-bottom: 8rem;
+  padding-bottom: 9rem;
 }
 
 @media (max-width: 935.98px) {
   .player {
+    right: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.5rem;
     grid-template-columns: 1fr;
     gap: 0.5rem;
-    padding: 0.5rem 1rem;
+    padding: 1rem 1rem 0.5rem;
   }
 
   .player-volume {
@@ -491,7 +531,7 @@
   }
 
   .main-content {
-    padding-bottom: 10rem;
+    padding-bottom: 11rem;
   }
 }
 

@@ -158,6 +158,18 @@ function Player() {
         }}
       />
 
+      <div className="player-progress">
+        <Form.Range
+          aria-label="Avanzamento del brano"
+          min={0}
+          max={songDuration}
+          step={0.01}
+          value={currentTime}
+          style={{ '--range-progress': `${songProgressPercent}%` } as CSSProperties}
+          onChange={(event) => handleProgressChange(Number(event.target.value))}
+        />
+      </div>
+
       <div className="player-song">
         <img
           className="player-cover"
@@ -169,6 +181,10 @@ function Player() {
           <p className="player-song-artist">
             {currentSong.explicit_lyrics && <ExplicitBadge />}
             {currentSong.artist.name}
+            <span className="player-song-time">
+              {' · '}
+              {formatTrackTime(currentTime)} / {formatTrackTime(songDuration)}
+            </span>
           </p>
         </div>
       </div>
@@ -212,20 +228,6 @@ function Player() {
             <LuRepeat1 aria-hidden="true" />
           </button>
           {queueToggleButton('player-queue-button-mobile')}
-        </div>
-
-        <div className="player-progress">
-          <span className="player-time">{formatTrackTime(currentTime)}</span>
-          <Form.Range
-            aria-label="Avanzamento del brano"
-            min={0}
-            max={songDuration}
-            step={0.01}
-            value={currentTime}
-            style={{ '--range-progress': `${songProgressPercent}%` } as CSSProperties}
-            onChange={(event) => handleProgressChange(Number(event.target.value))}
-          />
-          <span className="player-time">{formatTrackTime(songDuration)}</span>
         </div>
       </div>
 
