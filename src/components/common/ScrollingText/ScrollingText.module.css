@@ -1,0 +1,20 @@
+/* Overflow, wrapping and ellipsis come from the element around it, so a title that wraps keeps wrapping */
+.scrollingText {
+  display: block;
+  min-width: 0;
+  overflow: inherit;
+  white-space: inherit;
+  text-overflow: inherit;
+}
+
+/* While it scrolls there is no ellipsis, the text just slides out of view */
+.scrollingTextActive {
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+/* A transform needs a box: the text becomes one only while it scrolls */
+.scrollingTextMoving {
+  display: inline-block;
+  white-space: nowrap;
+}

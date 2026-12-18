@@ -30,6 +30,7 @@ import {
 import { showToast } from '../../../store/toastSlice'
 import { formatTrackTime } from '../../../utils/formatDuration'
 import CoverImage from '../../common/CoverImage'
+import ScrollingText from '../../common/ScrollingText'
 import cardStyles from '../../../styles/Card.module.css'
 import styles from './Player.module.css'
 
@@ -229,9 +230,11 @@ function Player() {
         />
         <div className={styles.playerSongText}>
           <p className={styles.playerSongTitle}>
-            <Link to={`/album/${currentSong.album.id}`} className={cardStyles.songCardArtistLink}>
-              {currentSong.title}
-            </Link>
+            <ScrollingText scrollKey={currentSong.id}>
+              <Link to={`/album/${currentSong.album.id}`} className={cardStyles.songCardArtistLink}>
+                {currentSong.title}
+              </Link>
+            </ScrollingText>
           </p>
           <p className={styles.playerSongArtist}>
             {currentSong.explicit_lyrics && <ExplicitBadge />}

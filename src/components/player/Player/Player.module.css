@@ -231,6 +231,24 @@
   .playerVolume {
       display: none;
     }
+
+  /* Title, artist and time on one line: the title gives way first and scrolls when it is too long */
+  .playerSongText {
+      display: flex;
+      flex: 1;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+  .playerSongTitle {
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+
+  .playerSongArtist {
+      flex: 0 0 auto;
+      max-width: 55%;
+    }
 }
 
 @supports (backdrop-filter: blur(1px)) {
